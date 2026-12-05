@@ -43,8 +43,8 @@ inputs or upgrade any implementation/acceptance requirement to passing.
 Create recovery is a separate proposed contract in
 ../docs/architecture/0002-create-recovery.txt. Its candidate input manifest is
 create-recovery.candidate.json; it is not yet registered in the protected gate.
-Local parser and independent row comparison covered 36 states, 900 rows and ten
-removed-guard controls. Generated Bend inputs are retained outside Git. No Bend
+Local parser and independent row comparison covered 36 states, 900 rows and fourteen
+removed-guard controls (including all four required starting states). Generated Bend inputs are retained outside Git. No Bend
 kernel run, provider implementation correspondence or CLI acceptance is claimed.
 The effect field is an abstract marker, not a count of HTTP/storage effects.
 Principal authority, unique claim binding, atomicity, incarnation key derivation

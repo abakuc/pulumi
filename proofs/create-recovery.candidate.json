@@ -93,6 +93,26 @@
         "rule": "Remove",
         "remove": "    requires: safe = yes\n",
         "bend_rejects": false
+      },
+      {
+        "rule": "Commit",
+        "remove": "    requires: creation.resource = absent\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Resolve",
+        "remove": "    requires: creation.resource = ready\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Retry",
+        "remove": "    requires: creation.resource = ready\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Remove",
+        "remove": "    requires: creation.resource = ready\n",
+        "bend_rejects": false
       }
     ]
   }

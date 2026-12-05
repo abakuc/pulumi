@@ -3,12 +3,29 @@
   "specification": "specs/create-recovery.allium",
   "contract": "docs/architecture/0002-create-recovery.txt",
   "manifest": "proofs/create-recovery.candidate.json",
-  "requirements": ["PUL-RECOVERY-001", "PUL-RECOVERY-002", "PUL-RECOVERY-003", "PUL-RECOVERY-004", "PUL-RECOVERY-005", "PUL-RECOVERY-006"],
+  "requirements": [
+    "PUL-RECOVERY-001",
+    "PUL-RECOVERY-002",
+    "PUL-RECOVERY-003",
+    "PUL-RECOVERY-004",
+    "PUL-RECOVERY-005",
+    "PUL-RECOVERY-006"
+  ],
   "model_scope": "Single-key admission, observation and interruption; abstract authority and effects",
-  "local_check": {"states": 36, "transition_rows": 900, "guard_controls": 10},
+  "local_check": {
+    "states": 36,
+    "transition_rows": 900,
+    "guard_controls": 14
+  },
   "bend_kernel": "BLOCKED: protected registration required",
   "lean": "NOT_APPLICABLE: no unbounded theorem claimed by this finite candidate",
   "implementation": "BLOCKED: authoritative create claim and lookup contract required",
   "acceptance": "BLOCKED: provider and actual CLI failure injection required",
-  "limitations": ["No cryptographic proof", "No HTTP or SQL model", "No unbounded incarnation proof", "No Pulumi checkpoint model", "Abstract effect marker does not count real mutations"]
+  "limitations": [
+    "No cryptographic proof",
+    "No HTTP or SQL model",
+    "No unbounded incarnation proof",
+    "No Pulumi checkpoint model",
+    "Abstract effect marker does not count real mutations"
+  ]
 }
