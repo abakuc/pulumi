@@ -25,11 +25,13 @@ two mismatched artifacts were rejected and retained. The complete platform workf
 still failed at an older contract checkout; the ARM job is implementation evidence
 only. No deployed public API or end-to-end Pulumi acceptance is implied.
 
-BLOCKED: shared provider admission/observation qualification passed both evaluators
+CONFIRMED FAILURE: shared provider admission/observation qualification passed both evaluators
 and separation controls in run 47501343028, then failed in evidence projection's
 four-repository allowlist. The overall run is failed. An explicit registration repair
 adds pulumi to both evidence projections while preserving exact source binding,
-freshness, cleanup and complete model coverage. Its baseline bootstrap is pending.
+freshness, cleanup and complete model coverage. Its baseline bootstrap passed in
+run 47502807964; all retained bytes were verified before the repair merged. The
+32-model provider rerun 47504241867 is pending, not yet qualifying evidence.
 
 PROPOSED: authenticated Project configuration capabilities and the tenant controller
 are implemented privately as candidates; they are not production-qualified contracts.
