@@ -30,7 +30,7 @@ jobs:
           test -z "$(gofmt -l .)"
       - name: Preserve runtime ownership
         run: |
-          if git ls-files '*.py' | grep -q .; then
+          if git ls-files '*.py' ':!sdk/python/**' | grep -q .; then
             echo 'New provider Python scripts are not permitted; use Go/Rust.'
             exit 1
           fi

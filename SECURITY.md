@@ -1,8 +1,9 @@
 # Security
 
 No provider is released. Do not use this scaffold against customer resources.
-Public vulnerability reporting and a monitored private reporting destination must
-be configured before publication; no support address is invented here.
+Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/abakuc/pulumi/security/advisories/new).
+Private reporting is enabled. Maintainer response procedures must be established
+before a production release; no response-time commitment is claimed.
 
 Provider contributions must use public authenticated contracts, preserve tenant
 isolation, avoid secrets in diagnostics/state and keep privileged acceptance and

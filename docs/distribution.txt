@@ -12,5 +12,18 @@ Use exact-SHA verified actions, minimal job permissions, dependency/secret/stati
 scans and protected release environment. Untrusted PRs receive no privileged tokens.
 Acceptance is an explicitly authorised isolated environment. Release is separately
 approved for the exact candidate, never triggered solely by an API/schema change.
-Public vulnerability-reporting contact must be established before publication.
+Private GitHub vulnerability reporting is enabled; maintainer response procedures remain required before release.
 No placeholder CI or disabled checks are presented as passing release gates.
+
+2026-12-05 naming validation
+CONFIRMED: the official executable-plugin documentation supports an explicit GitHub
+repository in pluginDownloadURL. Use github://api.github.com/abakuc/pulumi; omitting
+the repository would default to pulumi-abakuc and violate our repository convention.
+Source: https://www.pulumi.com/docs/iac/guides/building-extending/packages/executable-plugin/
+REQUIRES_DECISION: public Registry onboarding documentation still prescribes the
+pulumi-<name> repository convention. Explicit plugin download support does not prove
+Registry listing acceptance. Validate the listing's source mapping before submission;
+do not create a second repository or rename abakuc/pulumi on assumption.
+Source: https://www.pulumi.com/docs/iac/guides/building-extending/packages/publishing-packages/
+CONFIRMED: generated language SDKs do not change the Rust/Go runtime ownership rule.
+Python remains a required generated customer SDK, with no handwritten provider engine.

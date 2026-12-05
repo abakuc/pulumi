@@ -1,0 +1,24 @@
+Provider foundation progress — bounded evidence, not release readiness
+
+CONFIRMED: abakuc/pulumi is public. The native provider remains unimplemented.
+CONFIRMED: the deterministic session adapter is Go; public x64/ARM Go tests and Go
+CodeQL passed on PR1. Existing shared Python verification tooling is still reused.
+CONFIRMED: authoritative Project lifecycle/recovery models passed protected ARM
+qualification run 47496457142 for docs commit 545fe169d883504798d189686c007045bf3b1c3c.
+The two models contributed 55 finite obligations, 960 transition rows and 21 detected
+negative controls. This is finite-model evidence, not API or Pulumi acceptance.
+CONFIRMED: a private shared Rust decision candidate matches all 960 rows in its actual
+compiled Wasm. Twelve corrupted-IR controls were rejected. The retained Vinculum run
+pulumi-project-core-2 binds source f868649 (full revision in its external packet).
+Its first attempt failed on a legacy Go launcher toolchain download; the repair pinned
+the installed Go executable and kept the failed attempt. No requirement was weakened.
+PROPOSED: protected ARM reproduction of that implementation comparison, after the
+separate coordinator change is qualified. No production controller imports it yet.
+PROPOSED: public admission/observation models are being qualified through the shared
+gate. Duplicate per-resource admission abstractions are not independent coverage.
+MISSING: managed Project API controller, native Go provider, generated SDKs, actual
+preview/up/refresh/drift/import/destroy evidence and signed distribution artifacts.
+No resource or vertical slice satisfies the definition of done yet.
+
+Original discovery and session inputs remain frozen historical evidence. This update
+does not overwrite their digests or reinterpret an earlier blocked session as success.
