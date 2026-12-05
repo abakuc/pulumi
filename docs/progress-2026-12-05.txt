@@ -43,3 +43,32 @@ No resource or vertical slice satisfies the definition of done yet.
 
 Original discovery and session inputs remain frozen historical evidence. Updates do
 not overwrite their digests or reinterpret failed or blocked sessions as success.
+
+Later qualification — 2026-12-05
+CONFIRMED: protected ARM run 47508699594 passed all 32 registered models, isolated
+runtime/conformance, interruption recovery and Project Rust row comparison using a
+frozen compatibility input. The verified archive SHA256 is
+30a13e99f92d42110b9fd24aaf9ce451efc0a1c1306969e9fc2334ef835a780c.
+Its source-lock update was admitted through the existing checked-merge gate with
+disclosed bootstrap self-review. The compatibility input was not merged or deployed.
+
+CONFIRMED: subsequent protected ARM run 47509978444 passed against the actual current
+Project controller source, including all registered models and implementation checks.
+The entire downloaded evidence archive was verified; its SHA256 is
+77e6f7d896f2ffe760ddec24a4502b8fbd644f676463693d5180f62c1d6d80b2.
+Both receipts report checked inputs and confirmed cleanup. These results do not
+qualify later source changes or grant deployment/release authority.
+
+CONFIRMED: the complete tenant-controller workflow 47506345600 passed its applicable
+proof, runtime, canonical-artifact and ARM jobs. The retained ARM artifact digest
+matches the admitted 4c05fa3a... Wasm above. Nineteen tenant tests passed; the browser
+report records 68 passing assertions. Optional external mail-provider testing was
+skipped, not counted as passed. The controller and tenant-storage changes are merged;
+no production deployment is claimed. Earlier failed runs remain failed evidence.
+
+PROPOSED: recovery of uncertain create outcomes still needs an authenticated lookup
+of retained create claims, uniqueness across changed principals and explicit
+incarnation handling after deletion. The proposed contract and its model extension
+are separate from the successful source tuples above. Native provider implementation,
+generated SDKs and actual Pulumi CLI acceptance remain missing. The Project vertical
+slice is not complete, and the provider is not ready for release.
