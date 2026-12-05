@@ -32,3 +32,10 @@ previous local effectful-preview diagnostic remains retained as historical evide
 The six admission candidates instantiate the same abstraction; only shared provider
 admission and observation are proposed for initial protected registration, not six
 independent full resource proofs. Domain lifecycle models remain separate.
+
+Current bounded model evidence: provider-model-check-2026-12-05.json records the
+successful protected run 47504241867 at public source a3c6499. Admission and
+observation contributed 24 obligations, 152 rows and six detected negative controls.
+The earlier evidence-status.json remains the historical discovery attempt, not the
+current model verdict. This sanitised projection does not publish private platform
+inputs or upgrade any implementation/acceptance requirement to passing.

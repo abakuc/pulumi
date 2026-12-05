@@ -29,3 +29,15 @@ infrastructure -> rig; compatibility -> migration. Never weaken requirements as 
 The session graph is acyclic and stops on failure. Future bounded repairs use existing
 Evolution/governed-node (maximum 3 reviewed attempts), preserving each failed packet.
 Changing an invariant/evaluator/financial or authority gate requires explicit review.
+
+P5 recovery prerequisite (source review, not verified provider behaviour): the
+v1.8.1 inferred SDK requires a nonempty resource ID even on partial Create failure.
+Pulumi v3.278.0 retains pending inputs on interruption, but completes the pending
+operation on an ordinary Create error; a later deployment can issue a new Check seed.
+A random per-process/per-Check request key alone therefore does not establish restart
+idempotency after a lost successful response. Define public, authorised operation
+recovery and durable logical creation identity, including destroy/recreate and
+credential/principal changes. Reject unknown outcomes safely; do not manufacture an
+ID or report success without authoritative state. Prove the engine/API composition
+with actual lost-response, restart, repeated-up and replacement acceptance tests.
+The checked server receipt model is not evidence for that composition.
