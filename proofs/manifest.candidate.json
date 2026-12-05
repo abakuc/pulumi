@@ -202,14 +202,40 @@
     "repo": "pulumi",
     "source": "specs/observation.allium",
     "initial": "specs/observation.initial.json",
-    "source_sha256": "sha256:f69e39bdddaff776d87766742fcc4893cc0b4d9c6c9988526b3bd81c085c771e",
+    "source_sha256": "sha256:e720065bf78971687fa988dc282de9f245ed51d4771afee275985d6b0114b4d7",
     "initial_sha256": "sha256:03905505a7e72385c0eb78f2b3f0d7136e36ca30d1a1eb71d04814c695ec1a2e",
-    "required_yes": {},
+    "required_yes": {
+      "Preview": [
+        "readOnly"
+      ],
+      "Import": [
+        "readOnly"
+      ],
+      "Refresh": [
+        "readOnly"
+      ]
+    },
     "stutter": [
       "Preview",
       "Import",
       "Refresh"
     ],
-    "mutations": []
+    "mutations": [
+      {
+        "rule": "Preview",
+        "remove": "    requires: readOnly = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Import",
+        "remove": "    requires: readOnly = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Refresh",
+        "remove": "    requires: readOnly = yes\n",
+        "bend_rejects": false
+      }
+    ]
   }
 ]

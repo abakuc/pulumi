@@ -22,3 +22,13 @@ was not confirmed; the existing Lean-built BendTT kernel is a separate use of Le
 
 No provider implementation, conformance suite, live acceptance, release approval or
 universal idempotency proof exists at this stage. See evidence-status.json.
+
+Observation candidate revision: Preview, Import and Refresh now carry an explicit
+readOnly admission fact and matching required_yes/guard-removal controls. This lets
+the existing full checker exercise each event's denial, rather than admitting a
+manifest with no negative controls. readOnly is an adapter obligation, not proof
+that a real HTTP call has no effects. The stutter requirement is unchanged. The
+previous local effectful-preview diagnostic remains retained as historical evidence.
+The six admission candidates instantiate the same abstraction; only shared provider
+admission and observation are proposed for initial protected registration, not six
+independent full resource proofs. Domain lifecycle models remain separate.
