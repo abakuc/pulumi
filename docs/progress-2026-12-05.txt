@@ -1,24 +1,41 @@
 Provider foundation progress — bounded evidence, not release readiness
 
 CONFIRMED: abakuc/pulumi is public. The native provider remains unimplemented.
-CONFIRMED: the deterministic session adapter is Go; public x64/ARM Go tests and Go
-CodeQL passed on PR1. Existing shared Python verification tooling is still reused.
+The deterministic session adapter is Go; public x64/ARM Go tests and Go CodeQL passed
+on PR1. Existing shared Python verification tooling is reused, with no new Python
+provider runtime. Shared domain decisions are implemented in Rust.
+
 CONFIRMED: authoritative Project lifecycle/recovery models passed protected ARM
 qualification run 47496457142 for docs commit 545fe169d883504798d189686c007045bf3b1c3c.
 The two models contributed 55 finite obligations, 960 transition rows and 21 detected
 negative controls. This is finite-model evidence, not API or Pulumi acceptance.
-CONFIRMED: a private shared Rust decision candidate matches all 960 rows in its actual
-compiled Wasm. Twelve corrupted-IR controls were rejected. The retained Vinculum run
-pulumi-project-core-2 binds source f868649 (full revision in its external packet).
-Its first attempt failed on a legacy Go launcher toolchain download; the repair pinned
-the installed Go executable and kept the failed attempt. No requirement was weakened.
-PROPOSED: protected ARM reproduction of that implementation comparison, after the
-separate coordinator change is qualified. No production controller imports it yet.
-PROPOSED: public admission/observation models are being qualified through the shared
-gate. Duplicate per-resource admission abstractions are not independent coverage.
-MISSING: managed Project API controller, native Go provider, generated SDKs, actual
-preview/up/refresh/drift/import/destroy evidence and signed distribution artifacts.
+
+CONFIRMED: Vinculum run pulumi-project-core-3 checked all 960 model rows against the
+actual Rust Wasm and rejected twelve corrupted-IR controls. Its frozen candidate is
+96272d3 and artifact SHA256 is
+4c05fa3a3c57e2f1313183a8c91ee3d8576d2f352313a68f47b25aa1ffb72078.
+The full source revision, packet, tools and logs remain in retained private evidence.
+
+CONFIRMED: the candidate tenant controller passed all 19 real Worker/SQLite tests
+on GitHub ARM, plus eight native Rust tests, in run 47502628122 (controller d410545).
+These exercise concurrent duplicates, stale revisions, current authority, replay,
+restart, deletion retention and transaction rollback. The ARM job tested the exact
+pinned x64-built Wasm. Cross-host compilation byte equality was not established;
+two mismatched artifacts were rejected and retained. The complete platform workflow
+still failed at an older contract checkout; the ARM job is implementation evidence
+only. No deployed public API or end-to-end Pulumi acceptance is implied.
+
+BLOCKED: shared provider admission/observation qualification passed both evaluators
+and separation controls in run 47501343028, then failed in evidence projection's
+four-repository allowlist. The overall run is failed. An explicit registration repair
+adds pulumi to both evidence projections while preserving exact source binding,
+freshness, cleanup and complete model coverage. Its baseline bootstrap is pending.
+
+PROPOSED: authenticated Project configuration capabilities and the tenant controller
+are implemented privately as candidates; they are not production-qualified contracts.
+MISSING: native Go provider, generated SDKs, actual preview/up/refresh/drift/import/
+destroy evidence, failure-recovery acceptance and signed distribution artifacts.
 No resource or vertical slice satisfies the definition of done yet.
 
-Original discovery and session inputs remain frozen historical evidence. This update
-does not overwrite their digests or reinterpret an earlier blocked session as success.
+Original discovery and session inputs remain frozen historical evidence. Updates do
+not overwrite their digests or reinterpret failed or blocked sessions as success.
