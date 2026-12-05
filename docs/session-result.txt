@@ -1,7 +1,7 @@
 Initial-session deliverable ledger
 1 Discovery report: produced with inspected input hashes; production not probed.
 2 Native provider ADR: proposed, official SDK/boilerplate/Registry consulted.
-3 Repository bootstrap plan: produced; private abakuc/pulumi created using nkhine.
+3 Repository bootstrap plan: produced; public abakuc/pulumi created using nkhine.
 4 Resource catalogue: validated against source, all managed capabilities blocked.
 5 API matrix: produced; none of the five has required public managed lifecycle.
 6 Provider Allium: bounded admission/observation candidates syntax-validated only;
@@ -16,7 +16,7 @@ Initial-session deliverable ledger
 11 Graph: session executed through existing Vinculum Workflow/Journal. Full delivery
   graph is a candidate with uninstalled ports, not an executable release pipeline.
 12 Backlog: explicit dependencies and repository owners proposed.
-13 Scaffold: private remote created using nkhine after the initial ohme-devops denial.
+13 Scaffold: public remote created using nkhine after the initial ohme-devops denial.
 14 Verified Project slice: BLOCKED, not implemented or claimed. No SDKs generated,
   no pulumi preview/up/refresh/import/destroy, no release.
 
@@ -40,6 +40,6 @@ provider proof manifest with the protected evaluator and qualify ARM64. Provider
 implementation follows those gates; release additionally needs licence and approval.
 
 Repository follow-up: user directed use of nkhine. GitHub CLI stored account was
-switched and inherited token overrides omitted for these commands. Confirmed private
-https://github.com/abakuc/pulumi creation. This resolves repository creation only;
+switched and inherited token overrides omitted for these commands. Confirmed public
+https://github.com/abakuc/pulumi visibility after the user corrected the private setting. This resolves repository creation only;
 public API, model qualification, lifecycle acceptance and release gates are unchanged.

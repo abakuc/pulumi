@@ -1,8 +1,8 @@
 Dependency backlog / repository bootstrap plan
 P0 DONE (source discovery only): pin inspected heads/files; classify API and auth gaps.
-P1 PROPOSED: review ADR, public sanitisation boundary and Apache 2.0 licence. Create
-abakuc/pulumi private for bootstrap; public visibility waits for provenance/security
-review and licence approval. Do not create extra SDK/auth repositories.
+P1 PROPOSED: review ADR, public sanitisation boundary and Apache 2.0 licence. The user directed
+abakuc/pulumi to be public; public repository visibility is confirmed. Licence and
+release readiness remain open. Do not create extra SDK/auth repositories.
 P2 BLOCKED on owning decision: docs + Alcove + Vinculum define/publish sanitised Project
 CRUD and organisation reference, tenant scopes, idempotency, revisions, status, audit,
 retention and errors. Decide controller ownership; no provider-specific control plane.
