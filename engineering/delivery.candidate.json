@@ -1,0 +1,326 @@
+{
+  "goal": "Provider lifecycle delivery; ports and approvals not installed",
+  "max_nodes": 18,
+  "max_parallel": 1,
+  "nodes": [
+    {
+      "id": "discovery",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_discovery",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute discovery through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {},
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "contracts",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_contracts",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute contracts through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "specification",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_specification",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute specification through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "syntax",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_syntax",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute syntax through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "bend",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_bend",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute bend through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "lean",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_lean",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute lean through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "implementation",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_implementation",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute implementation through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "compile",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_compile",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute compile through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "unit-property",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_unit_property",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute unit-property through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "api-contract",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_api_contract",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute api-contract through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "disposable-acceptance",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_disposable_acceptance",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute disposable-acceptance through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "security",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_security",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute security through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "sdk",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_sdk",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute sdk through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "compatibility",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_compatibility",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute compatibility through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "evidence",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_evidence",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute evidence through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "pull-request",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_pull_request",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute pull-request through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "approval",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_approval",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute approval through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    },
+    {
+      "id": "release",
+      "kind": "worker",
+      "provider": "REQUIRES_INSTALLED_release",
+      "model": "deterministic-or-approved-reasoning-profile",
+      "job": "Execute release through existing qualified Vinculum/owner ports; refuse missing prerequisites",
+      "input_schema": {
+        "packet": "object"
+      },
+      "output_schema": {
+        "packet": "object"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "discovery",
+      "to": "contracts",
+      "artifact": "packet"
+    },
+    {
+      "from": "contracts",
+      "to": "specification",
+      "artifact": "packet"
+    },
+    {
+      "from": "specification",
+      "to": "syntax",
+      "artifact": "packet"
+    },
+    {
+      "from": "syntax",
+      "to": "bend",
+      "artifact": "packet"
+    },
+    {
+      "from": "bend",
+      "to": "lean",
+      "artifact": "packet"
+    },
+    {
+      "from": "lean",
+      "to": "implementation",
+      "artifact": "packet"
+    },
+    {
+      "from": "implementation",
+      "to": "compile",
+      "artifact": "packet"
+    },
+    {
+      "from": "compile",
+      "to": "unit-property",
+      "artifact": "packet"
+    },
+    {
+      "from": "unit-property",
+      "to": "api-contract",
+      "artifact": "packet"
+    },
+    {
+      "from": "api-contract",
+      "to": "disposable-acceptance",
+      "artifact": "packet"
+    },
+    {
+      "from": "disposable-acceptance",
+      "to": "security",
+      "artifact": "packet"
+    },
+    {
+      "from": "security",
+      "to": "sdk",
+      "artifact": "packet"
+    },
+    {
+      "from": "sdk",
+      "to": "compatibility",
+      "artifact": "packet"
+    },
+    {
+      "from": "compatibility",
+      "to": "evidence",
+      "artifact": "packet"
+    },
+    {
+      "from": "evidence",
+      "to": "pull-request",
+      "artifact": "packet"
+    },
+    {
+      "from": "pull-request",
+      "to": "approval",
+      "artifact": "packet"
+    },
+    {
+      "from": "approval",
+      "to": "release",
+      "artifact": "packet"
+    }
+  ]
+}

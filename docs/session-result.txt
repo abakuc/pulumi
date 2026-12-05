@@ -1,0 +1,40 @@
+Initial-session deliverable ledger
+1 Discovery report: produced with inspected input hashes; production not probed.
+2 Native provider ADR: proposed, official SDK/boilerplate/Registry consulted.
+3 Repository bootstrap plan: produced; local repo exists; remote creation denied.
+4 Resource catalogue: validated against source, all managed capabilities blocked.
+5 API matrix: produced; none of the five has required public managed lifecycle.
+6 Provider Allium: bounded admission/observation candidates syntax-validated only;
+  full provider behaviour Allium coverage remains incomplete (requirements.txt).
+7 Resource Allium: six admission instantiations include five resource candidates;
+  concrete fields/lifecycle models are blocked on owning public contracts.
+8 Traceability register: produced, no implementation/acceptance links invented.
+9 Bend artefacts: emitted by existing compiler outside source control; NOT checked
+  by qualified kernel. Guard-removal and effectful-preview controls were detected.
+10 Lean decision: finite models need no extra theorem; general delegation and financial
+  refinement deferred until domains/adapter exist. Kernel's Lean build is separate.
+11 Graph: session executed through existing Vinculum Workflow/Journal. Full delivery
+  graph is a candidate with uninstalled ports, not an executable release pipeline.
+12 Backlog: explicit dependencies and repository owners proposed.
+13 Scaffold: local only. GitHub CreateRepository denied for authenticated ohme-devops.
+14 Verified Project slice: BLOCKED, not implemented or claimed. No SDKs generated,
+  no pulumi preview/up/refresh/import/destroy, no release.
+
+Vinculum run pulumi-discovery-20261205 failed on observation AST/compiler shape.
+The original input and failure remain in local-evidence/pulumi-session-20261205.
+Attempt 2 passed syntax and independent finite enumeration, then deliberately failed
+at readiness because public contracts are missing. It did not report graph success.
+Spec repair changed no existing platform behaviour or protected evaluator.
+Bootstrap review was self-reviewed automation under docs/github/approval-policy.json;
+there is no claim of independent candidate review or production release approval.
+
+Evidence includes tool installation digest verification, source/initial digests,
+parser logs, generated Bend files, independent transition rows, negative-control
+inputs, journal reservations and both run packets. No model calls occurred: model
+usage/tokens are zero for this deterministic harness; execution cost was not measured.
+Actual provider/schema/API acceptance revisions are not available, not fabricated.
+
+Next critical path: decide and specify persistent Project ownership + public lifecycle
+and scoped provider authority in the owning platform repositories, then register the
+provider proof manifest with the protected evaluator and qualify ARM64. Provider Go
+implementation follows those gates; release additionally needs licence and approval.

@@ -1,0 +1,16 @@
+Distribution readiness: BLOCKED
+Native provider executable: pulumi-resource-abakuc; Registry name abakuc.
+Proposed SDK identities: @abakuc/pulumi; github.com/abakuc/pulumi/sdk/go/abakuc;
+pulumi-abakuc; Abakuc.Pulumi; com.abakuc:pulumi. Validate all through actual generators
+and package registry ownership before freezing. Public GitHub home remains abakuc/pulumi.
+Apache 2.0 requires approval; no licence grant is fabricated in this scaffold.
+
+Release work must produce supported OS/architecture binaries, five SDKs, schema,
+examples, resource/auth docs, checksums, SBOM, signatures, provenance and sanitised
+layered evidence. Decide supported targets from Pulumi tooling and acceptance matrix.
+Use exact-SHA verified actions, minimal job permissions, dependency/secret/static
+scans and protected release environment. Untrusted PRs receive no privileged tokens.
+Acceptance is an explicitly authorised isolated environment. Release is separately
+approved for the exact candidate, never triggered solely by an API/schema change.
+Public vulnerability-reporting contact must be established before publication.
+No placeholder CI or disabled checks are presented as passing release gates.

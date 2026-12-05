@@ -1,0 +1,12 @@
+Provider-specific discovery adapter contract — candidate, self-reviewed bootstrap
+Use abakuc.provider/v1 via Vinculum's existing pinned program transport. No model,
+network, platform mutation, release authority or scheduler is added.
+Discovery verifies every recorded source file hash and returns report + digest.
+Syntax verifies the pinned host tool tree, runs the existing portable compile_case
+(parser, finite compiler, independent interpreter, Bend file emission), and checks
+all guard-removal controls with the existing guard_errors detector. Generated evidence
+remains outside source control. Syntax success never implies a BendTT kernel result.
+Readiness refuses implementation when any initial resource lacks a public managed
+contract. Exhaustion/failure blocks the graph with retained prior outputs; no retry.
+Accept only declared node IDs and exact known model records, never arbitrary commands.
+This adapter is a new explicit judging surface, not an independently approved evaluator.

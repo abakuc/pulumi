@@ -1,0 +1,215 @@
+[
+  {
+    "name": "pulumi-provider-admission",
+    "repo": "pulumi",
+    "source": "specs/provider-admission.allium",
+    "initial": "specs/provider-admission.initial.json",
+    "source_sha256": "sha256:6b25c2ed0156b80f9878913883ce91516ef092ae9d4d72df5aeb646f51a00788",
+    "initial_sha256": "sha256:0d7e528682c50ac3475564988ebd543b918b913b6a70c4b2a422fa89d1e7306a",
+    "required_yes": {
+      "Accept": [
+        "authorised",
+        "valid",
+        "current"
+      ]
+    },
+    "stutter": [],
+    "mutations": [
+      {
+        "rule": "Accept",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: valid = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: current = yes\n",
+        "bend_rejects": true
+      }
+    ]
+  },
+  {
+    "name": "pulumi-organisation-admission",
+    "repo": "pulumi",
+    "source": "specs/organisation-admission.allium",
+    "initial": "specs/organisation-admission.initial.json",
+    "source_sha256": "sha256:6b25c2ed0156b80f9878913883ce91516ef092ae9d4d72df5aeb646f51a00788",
+    "initial_sha256": "sha256:0d7e528682c50ac3475564988ebd543b918b913b6a70c4b2a422fa89d1e7306a",
+    "required_yes": {
+      "Accept": [
+        "authorised",
+        "valid",
+        "current"
+      ]
+    },
+    "stutter": [],
+    "mutations": [
+      {
+        "rule": "Accept",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: valid = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: current = yes\n",
+        "bend_rejects": true
+      }
+    ]
+  },
+  {
+    "name": "pulumi-project-admission",
+    "repo": "pulumi",
+    "source": "specs/project-admission.allium",
+    "initial": "specs/project-admission.initial.json",
+    "source_sha256": "sha256:6b25c2ed0156b80f9878913883ce91516ef092ae9d4d72df5aeb646f51a00788",
+    "initial_sha256": "sha256:0d7e528682c50ac3475564988ebd543b918b913b6a70c4b2a422fa89d1e7306a",
+    "required_yes": {
+      "Accept": [
+        "authorised",
+        "valid",
+        "current"
+      ]
+    },
+    "stutter": [],
+    "mutations": [
+      {
+        "rule": "Accept",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: valid = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: current = yes\n",
+        "bend_rejects": true
+      }
+    ]
+  },
+  {
+    "name": "pulumi-repository-admission",
+    "repo": "pulumi",
+    "source": "specs/repository-admission.allium",
+    "initial": "specs/repository-admission.initial.json",
+    "source_sha256": "sha256:6b25c2ed0156b80f9878913883ce91516ef092ae9d4d72df5aeb646f51a00788",
+    "initial_sha256": "sha256:0d7e528682c50ac3475564988ebd543b918b913b6a70c4b2a422fa89d1e7306a",
+    "required_yes": {
+      "Accept": [
+        "authorised",
+        "valid",
+        "current"
+      ]
+    },
+    "stutter": [],
+    "mutations": [
+      {
+        "rule": "Accept",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: valid = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: current = yes\n",
+        "bend_rejects": true
+      }
+    ]
+  },
+  {
+    "name": "pulumi-harness-admission",
+    "repo": "pulumi",
+    "source": "specs/harness-admission.allium",
+    "initial": "specs/harness-admission.initial.json",
+    "source_sha256": "sha256:6b25c2ed0156b80f9878913883ce91516ef092ae9d4d72df5aeb646f51a00788",
+    "initial_sha256": "sha256:0d7e528682c50ac3475564988ebd543b918b913b6a70c4b2a422fa89d1e7306a",
+    "required_yes": {
+      "Accept": [
+        "authorised",
+        "valid",
+        "current"
+      ]
+    },
+    "stutter": [],
+    "mutations": [
+      {
+        "rule": "Accept",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: valid = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: current = yes\n",
+        "bend_rejects": true
+      }
+    ]
+  },
+  {
+    "name": "pulumi-budget-admission",
+    "repo": "pulumi",
+    "source": "specs/budget-admission.allium",
+    "initial": "specs/budget-admission.initial.json",
+    "source_sha256": "sha256:6b25c2ed0156b80f9878913883ce91516ef092ae9d4d72df5aeb646f51a00788",
+    "initial_sha256": "sha256:0d7e528682c50ac3475564988ebd543b918b913b6a70c4b2a422fa89d1e7306a",
+    "required_yes": {
+      "Accept": [
+        "authorised",
+        "valid",
+        "current"
+      ]
+    },
+    "stutter": [],
+    "mutations": [
+      {
+        "rule": "Accept",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: valid = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Accept",
+        "remove": "    requires: current = yes\n",
+        "bend_rejects": true
+      }
+    ]
+  },
+  {
+    "name": "pulumi-observation",
+    "repo": "pulumi",
+    "source": "specs/observation.allium",
+    "initial": "specs/observation.initial.json",
+    "source_sha256": "sha256:f69e39bdddaff776d87766742fcc4893cc0b4d9c6c9988526b3bd81c085c771e",
+    "initial_sha256": "sha256:03905505a7e72385c0eb78f2b3f0d7136e36ca30d1a1eb71d04814c695ec1a2e",
+    "required_yes": {},
+    "stutter": [
+      "Preview",
+      "Import",
+      "Refresh"
+    ],
+    "mutations": []
+  }
+]

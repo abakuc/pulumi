@@ -1,0 +1,40 @@
+-- allium: 3
+-- Finite admission abstraction; facts must be derived by trusted adapters.
+enum Flag { no | yes }
+enum Stage { idle | accepted }
+entity Admission {
+    stage: Stage
+    authorised: Flag
+    valid: Flag
+    current: Flag
+}
+given { admission: Admission }
+rule Accept {
+    when: Accept(authorised, valid, current)
+    requires: authorised = yes
+    requires: valid = yes
+    requires: current = yes
+    ensures: admission.stage = accepted
+    ensures: admission.authorised = authorised
+    ensures: admission.valid = valid
+    ensures: admission.current = current
+}
+invariant AcceptedAuthorised {
+    admission.stage != accepted or admission.authorised = yes
+}
+invariant AcceptedValid {
+    admission.stage != accepted or admission.valid = yes
+}
+invariant AcceptedCurrent {
+    admission.stage != accepted or admission.current = yes
+}
+surface AdmissionSurface {
+    facing view: Admission
+    exposes:
+        view.stage
+        view.authorised
+        view.valid
+        view.current
+    provides:
+        Accept(authorised: Flag, valid: Flag, current: Flag)
+}

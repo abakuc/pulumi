@@ -1,0 +1,35 @@
+-- allium: 3
+-- Bounded remote-state observation only; not a model of transport effects.
+enum State { absent | present }
+enum Effect { none | emitted }
+entity Remote {
+    state: State
+    effect: Effect
+}
+given { remote: Remote }
+rule Preview {
+    when: Preview()
+    ensures: remote.state = remote.state
+    ensures: remote.effect = remote.effect
+}
+rule Import {
+    when: Import()
+    ensures: remote.state = remote.state
+    ensures: remote.effect = remote.effect
+}
+rule Refresh {
+    when: Refresh()
+    ensures: remote.state = remote.state
+    ensures: remote.effect = remote.effect
+}
+invariant NoEffects { remote.effect = none }
+surface Observation {
+    facing view: Remote
+    exposes:
+        view.state
+        view.effect
+    provides:
+        Preview()
+        Import()
+        Refresh()
+}

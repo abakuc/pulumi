@@ -1,0 +1,24 @@
+# Verification status
+
+Candidate finite contracts only. Use the pinned `abakuc/docs/proofs/portable` gate;
+no new Bend runtime or checker is included. Allium files and initial valuations
+live in `specs/`, with `manifest.candidate.json` here. Full generated MODEL.bend,
+PROOF.bend, REFERENCE.bend, counterexamples and tool digests stay outside Git.
+
+The observation model establishes only finite stuttering for preview/import/refresh.
+It does not model HTTP or secret flows. Admission models establish only conjunctions
+of externally supplied facts; authentication, revisions, crypto, finance, async
+completion and production implementation remain separate obligations.
+
+Full qualification requires pinned Linux ARM64 tools and BendTT kernel. A local
+Allium/independent-enumeration pass on x86-64 is not MODEL_CHECKED or FORMALLY_PROVEN.
+Adding this repository to the shared gate is an explicit evaluator registration
+change; do not disguise it as a customer or weaken the repository allowlist.
+
+Lean decision: no additional theorem needed for these finite guard/stutter models.
+General delegation composition, arbitrary DAG properties and financial refinement
+will need deductive treatment when those contracts exist. A general Lean primitive
+was not confirmed; the existing Lean-built BendTT kernel is a separate use of Lean.
+
+No provider implementation, conformance suite, live acceptance, release approval or
+universal idempotency proof exists at this stage. See evidence-status.json.

@@ -1,0 +1,112 @@
+Abakuc provider discovery — 2026-12-05
+Scope: local sibling source checkouts. Source presence is not production activation.
+Exact heads, dirty paths and selected input digests: discovery-inputs.json.
+MISSING means absent from the inspected public contract, not absent everywhere.
+No live credentials or customer resources were exercised.
+
+Confirmed capabilities
+CONFIRMED: versionless GET /api/capabilities, GET /api/projects and POST
+/api/capabilities/<name>/invoke are routed by vinculum/runtime/capability-http.ts.
+GET projects is a people-only projection of installed {id,tenant,machine,name}
+registrations, filtered by current grants. It is not a persistent Project controller.
+CONFIRMED: capability-contracts.json declares project.list, run status/cancellation,
+usage/budget reads and approved workflow execution plus workload release review.
+These operations are not generic configuration CRUD. Financial reads are shadow,
+non-payable, exact nano-unit quantities; not monthly minor-unit budget management.
+CONFIRMED: Alcove owns native identity, tenant membership/Cedar, role appointment,
+SSO and SCIM; tenant is the organisation isolation boundary. Organisation creation
+uses authenticated native HTML/passkey/CSRF, not the proposed SaaS JSON API.
+CONFIRMED: native OAuth uses code + S256 PKCE, exact registered resource/client,
+ES256 and maximum five-minute tokens. Resource audience remains abakuc.com/mcp,
+even on /api transport. No refresh or password grant is available.
+CONFIRMED: workload token exchange is implemented, disabled by default per owning
+spec. Immutable GitHub repository/owner IDs, workflow/ref/event and scope policy,
+live binding checks and replay quotas apply. Only explicitly workload-enabled
+capabilities qualify. Project discovery is currently people-only.
+
+Existing reusable components
+CONFIRMED: Vinculum Workflow validates typed DAGs, bounds nodes/parallelism, freezes
+advisory context, reserves calls durably and rejects automatic replay of unknown
+outcomes. Verifier provider independence and explicit approval are checked.
+CONFIRMED: Evolution and governed-node provide bounded repair and authority pins;
+release/controlled-promotion use exact candidate/packet approval. These are existing
+mechanisms, not permission to publish this provider.
+CONFIRMED: docs/proofs/portable owns finite compilation, independent interpretation,
+BendTT qualification and guard-removal controls. Allium 3.0.3 / Bend 2.0.37 / Lean
+4.34.0 are its pinned tools. Lean builds the kernel; this is not a general registered
+Lean theorem execution adapter.
+CONFIRMED: Holomatrix owns disposable rigs; Holodeck owns protected scenarios and
+repair qualification. Existing machine/identity/remote-Python profiles are reusable
+patterns, not a qualified Go/Pulumi lifecycle profile.
+CONFIRMED: infra owns independent Cloudflare/Pulumi foundations and recovery state;
+Starbase owns same-domain routing. Private platform code stays in its current home.
+
+Missing capabilities
+MISSING: public Project create/get-by-id/update/delete/import projection, revision,
+idempotency retention and readiness contract. Installed names cannot be managed by
+editing access policy through the provider.
+MISSING: public managed Repository, Harness and Budget contracts. Internal machine
+bundles/registrations and immutable period budget policy are not these abstractions.
+MISSING: scoped provider deployment service/principal and renewal contract; native
+browser sessions cannot be repurposed as unattended credentials.
+MISSING: public organisation read/adoption contract sufficient for an IaC function.
+MISSING: IaC ownership enforcement, canonical applied digest, transfer and break-glass
+contracts. A label cannot establish any of these.
+
+Architectural gaps
+CONFIRMED: proposed API-only separation matches existing ownership. The prompt's
+Holodeck management description is incomplete: Alcove/Starbase currently host native
+identity/dashboard; Holodeck is the qualification authority. Do not move ownership.
+REQUIRES_DECISION: persistent Project controller owner and its relationship to the
+one-project-per-tenant/machine installed mapping. Public multi-project sharing needs
+an explicit migration; the current uniqueness check protects run isolation.
+REQUIRES_DECISION: whether configuration operations extend capability invocation or
+use additional /api routes; URL versions are not a substitute for compatibility.
+
+Security constraints
+CONFIRMED: current membership, SSO, scope, entitlement, tenant and project are checked;
+workload principals have a separate live authority and never inherit person grants.
+MISSING: reseller/delegation hierarchy contract. Never infer parent authority.
+CONFIRMED: native audit/tenant receipt and Quark immutable accounting boundaries exist.
+REQUIRES_DECISION: sanitised provider mutation attribution and audit retention contract.
+BLOCKED: direct API-key provider authentication; none was confirmed. Do not invent it.
+PROPOSED: explicit provider tenant required; resource tenant must match; no ambient
+cross-tenant defaults. Reject credential-forwarding redirects and untrusted endpoints.
+
+Specification gaps
+PROPOSED: provider requirements and five initial resource contract candidates in
+specs/. Only the bounded admission/observation models are machine-readable Allium
+candidates in this increment; the complete behavioural set is not yet formalised.
+BLOCKED: concrete fields/defaults/import format and managed-resource Allium models
+until the authoritative public contracts are approved. Illustrative hrn/prj prefixes
+and resource envelopes are not established facts.
+
+Verification gaps
+CONFIRMED: host x86-64 has pinned-tool directories and a working Allium binary;
+qualified full gate is Linux ARM64 only. Default shell Python is too old; use
+/usr/bin/python3.14 with VINCULUM_PYTHON for the existing launcher.
+BLOCKED: full BendTT gate, independently approved provider evaluator, Pulumi rig,
+API acceptance credentials and disposable resource contract are not established.
+MISSING: provider-specific implementation conformance and real lifecycle evidence.
+REQUIRES_DECISION: deductive Lean adapter for general authorisation composition and
+financial preservation. Existing finite proofs do not establish unbounded properties.
+
+Required platform changes
+PROPOSED: Alcove identity authority defines provider principal/scopes/revocation and
+public organisation reference; docs owns sanitised resource-contract publication and
+compatibility; controller ownership must be decided before implementing Project.
+PROPOSED: Vinculum exposes only approved public configuration adapters and readback;
+Quark defines budget mutation/retention semantics before managed Budget is exposed.
+PROPOSED: Holodeck/Holomatrix add a reviewed disposable Pulumi acceptance profile;
+infra wires services only after review. No production deployment is requested here.
+
+Proposed provider resources
+See catalogue.txt and api-matrix.json. None of the five initial resources is ready
+for a managed public provider. A people-only project listing function is technically
+possible but cannot substitute for the requested Project CRUD/import vertical slice.
+
+Unresolved decisions
+REQUIRES_DECISION: Project ownership, configuration vs execution model, opaque import
+identity format, scoped auth/renewal, API errors distinguishing absence from denial
+without leaking existence, retention periods, licence and Registry custom repository
+mapping. Public release approval is separate from this bootstrap session.

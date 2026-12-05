@@ -1,0 +1,24 @@
+Catalogue validation — no managed resource advertised yet
+All initial resources: authoritative public CRUD is MISSING; see api-matrix.json.
+Organisation: CONFIRMED tenant authority; management surface needs public contract.
+Project: CONFIRMED installed discovery; PROPOSED first managed slice after controller.
+Repository: CONFIRMED GitHub installation integration; PROPOSED attachment resource.
+Harness: CONFIRMED machine compiler/runtime; REQUIRES_DECISION resource semantics.
+Budget: CONFIRMED shadow allowance reads; REQUIRES_DECISION mutable period semantics.
+
+Other namespaces (not initial implementation):
+identity Team/Membership/Role/RoleBinding: CONFIRMED groups and roles in native UI,
+PROPOSED public resources; Team equivalence to Group requires a domain decision.
+ServiceAccount/OIDCTrust: CONFIRMED installed workload bindings; PROPOSED management.
+Environment: MISSING confirmed public domain contract.
+GitHubConnection/Runner: CONFIRMED internal integration/execution boundaries;
+PROPOSED public configuration. ModelProvider/SecretReference: PROPOSED, secrets by
+reference only. Agent/Primitive/Pipeline/Schedule: CONFIRMED internal execution
+concepts, PROPOSED public managed abstractions. Specification/Proof/QualityGate,
+Policy/ApprovalRule: CONFIRMED private engineering artefacts/authority;
+PROPOSED configuration only, never mutable verification history or self-approval.
+CostAllocation/UsageAlert, CustomDomain/Theme: PROPOSED; no public resource contract
+confirmed. Reseller/enterprise hierarchy: REQUIRES_DECISION explicit delegation.
+
+Excluded managed objects: executions, traces, ledger entries, invoices, historical
+usage/audit/verification. Read-only functions require a sanitised public contract.

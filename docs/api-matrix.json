@@ -1,0 +1,37 @@
+[
+  {
+    "resource": "Organisation",
+    "confirmed": "Alcove native tenant identity/HTML creation",
+    "status": "MISSING",
+    "gap": "Public read/import and scoped creation/update/delete, retention",
+    "managed_ready": false
+  },
+  {
+    "resource": "Project",
+    "confirmed": "Installed public project.list projection",
+    "status": "MISSING",
+    "gap": "Persistent controller, CRUD, revision/idempotency/readiness, tenancy",
+    "managed_ready": false
+  },
+  {
+    "resource": "Repository",
+    "confirmed": "GitHub installation and execution bindings",
+    "status": "MISSING",
+    "gap": "Public declarative repository attachment/controller and deletion semantics",
+    "managed_ready": false
+  },
+  {
+    "resource": "Harness",
+    "confirmed": "Machine compiler/registered workflows; not generic Harness CRUD",
+    "status": "MISSING",
+    "gap": "Public configuration schema and configuration-only lifecycle",
+    "managed_ready": false
+  },
+  {
+    "resource": "Budget",
+    "confirmed": "budget.get, Quark scoped immutable-period shadow policy",
+    "status": "MISSING",
+    "gap": "Mutable budget contract, currency/unit migration and history retention",
+    "managed_ready": false
+  }
+]

@@ -1,0 +1,46 @@
+ADR 0001 — Native provider consuming public Abakuc contracts
+Status: PROPOSED; discovery-backed architecture, no production approval.
+
+Use github.com/abakuc/pulumi, native Go and pulumi-go-provider/infer. Infer is
+preferred because it provides lifecycle interfaces and schema derivation without
+manual gRPC. Evaluate explicit Check/Diff/Read/Update overrides for unknown values,
+immutable ownership, refresh/import and missing-resource semantics once the API is
+fixed. Preserve context cancellation and recover committed operations by identity.
+
+Current official release observed 2026-12-05: pulumi-go-provider v1.8.1.
+https://github.com/pulumi/pulumi-go-provider/releases/tag/v1.8.1
+Official boilerplate evaluated as a reference, not copied platform implementation:
+https://github.com/pulumi/pulumi-provider-boilerplate
+No dependency is selected/installed yet; verify its Go requirement and transitive
+Pulumi schema generator versions together before committing go.mod/go.sum.
+
+One generated schema produces Go, Node, Python, .NET and Java SDKs; YAML consumes
+the same schema and plugin. Do not create a separate YAML SDK or hand-code languages.
+Candidate package names remain those in the request; registry naming/publishing
+must be tested. Official publishing guidance recommends pulumi-<name> repositories:
+https://www.pulumi.com/docs/iac/guides/building-extending/packages/publishing-packages/
+Keep abakuc/pulumi; resolve pluginDownloadURL/registry source mapping with Pulumi,
+not a silent repository rename. Package availability/ownership are not confirmed.
+
+Provider is L2. Foundation stacks and platform deployment stay independently usable
+without Abakuc API. Customer owns code, state and runners. No private DO/storage,
+internal RPC, execution engine or business-rule copy enters this repository.
+
+Project is first managed slice only after public CRUD, scope, revision, idempotency,
+readiness and retention contracts exist. Do not turn an installed access-policy
+entry into a fake CRUD resource. Existing organisation must be referenced explicitly.
+
+Readiness requires authoritative observed configuration; HTTP 202 is pending.
+Timeouts retain operation identity; no blind retry of uncertain mutations. Replays
+must reauthorise. All external mutations are audited by the control plane.
+
+Management modes require control-plane enforcement. IaC-managed permits external
+drift; enforced mode requires explicitly authorised writes/exceptions. Store the
+last accepted canonical configuration digest via the public controller, not by
+reading customer state. Ownership transfer and break-glass require current authority,
+audit and a new accepted digest; no provider-local ownership lock is authoritative.
+
+Bootstrap/recovery: restore L0 through infra's independent state/credentials, restore
+L1 services/identity and persistence, verify the public API, then refresh/import L2.
+Never run this provider to recover its own issuer/control-plane service. Any break-
+glass process uses an existing authorised operator route and retained audit evidence.

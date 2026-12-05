@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/abakuc/docs",
+  "files": {
+    "specs/work-item-lifecycle.allium": "sha256:f0745b899c921905cd7f7bb747b5aef715c604e29a7dcad58740018a9230289b",
+    "specs/work-item-lifecycle.initial.json": "sha256:e09a117ace666858cd7f351e226f58d360d176d60c5cc66a2ca5bb835e907061"
+  }
+}

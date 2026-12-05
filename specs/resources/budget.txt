@@ -1,0 +1,29 @@
+Budget resource contract candidate — PROPOSED / BLOCKED
+Authoritative evidence: budget.get, Quark scoped immutable-period shadow policy.
+Public contract gap: Mutable budget contract, currency/unit migration and history retention.
+
+Identity: immutable control-plane ID; concrete format unresolved. Ownership: explicit
+organisation; caller must hold current resource operation permission. Parent relation
+must come from the owning contract, not illustrative SDK examples. Project is the
+proposed parent for Repository/Harness/Budget; Organisation is root, Project references
+an existing organisation. No reseller inheritance is assumed.
+Required/optional/default/immutable/computed/sensitive properties: BLOCKED pending
+published owning schema. Do not generate resource tokens or SDK properties yet.
+Valid state means owning schema validation + current scope + existing dependencies;
+invalid or inaccessible configurations fail before mutation. No client business rules.
+
+Create: pre authorisation/valid config/dependencies; post stable ID and accepted config.
+Update: pre authorisation/existing ID/expected revision; post same ID and new revision.
+Delete: pre current authorisation/dependency/protection checks; post documented absence
+or retained tombstone, preserving required financial and audit history.
+Import/read/refresh: authoritatively read scoped canonical state without changing it;
+wrong scope fails, equivalent import yields no diff. No absent-on-denied conversion.
+Mutation retries reuse a server-supported logical operation identity; uncertain outcomes
+remain pending until readback/reconciliation. Revision conflict never silently overwrites.
+Audit records bind accepted writes. Drift remains visible; ownership enforcement lives
+in the controller. Cancellation must preserve recoverability after remote commit.
+
+Applies: PUL-AUTHZ-001, PUL-CREATE-001, PUL-READ-001, PUL-UPDATE-001,
+PUL-DELETE-001, PUL-IMPORT-001, PUL-IDEMPOTENCY-001, PUL-CONCURRENCY-001,
+PUL-DRIFT-001, PUL-AUDIT-001, PUL-FINANCIAL-001, PUL-SECRET-001.
+Allium resource admission is an abstract candidate only, not this complete contract.

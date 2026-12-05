@@ -1,0 +1,76 @@
+{
+  "docs": {
+    "commit": "0a58fe136ae17e6ee1d238809376cc8cc262bc2d",
+    "dirty": [],
+    "files": {
+      "architecture.md": "sha256:e6fe8088f490caacd6a018eefccaaba5bee2ab97032c3c514a371457d43df009",
+      "development.md": "sha256:6dd6026b8f9ce9ab433079dd97b02db261375146c1ef7b293ebf26b636c764e9",
+      "github-process.md": "sha256:33335ba89c0781cea43fc5bd1907a898a07e4a8ca788b243e48e70521d9600d8",
+      "proofs/portable/README.md": "sha256:e884517763125414ee1ea4ffec44f6bac6dcb4d2029f8a165df32bfea944a042",
+      "proofs/portable/toolchain.lock.json": "sha256:22b3ac648fd62dca57b38857ab79f98041b208d1645b6ebbafc44aaae4551162"
+    }
+  },
+  "vinculum": {
+    "commit": "39669aeafbc9c63dc624262b0a6cce1a63878c27",
+    "dirty": [
+      "?? .worktrees/"
+    ],
+    "files": {
+      "README.md": "sha256:ddc1453a0973a169a8ac24ff7d9d2e8d8abc6f35d7d2c27cac9f985a936a6582",
+      "specs/capability-interface.txt": "sha256:7048364a46a3a771991f72937bb5a4666cbd79a75fa6ef8e411807bed61ebc35",
+      "runtime/capability-http.ts": "sha256:6c6e144b113c53238fa2d8f5ab84b803954d28877f15eda13615fdf0ce92c870",
+      "runtime/capability-auth.ts": "sha256:c052eb6555708e10dfaf1f1036bd8ddc76e784e83e9c14c9e0af8de1bb97ebe1",
+      "config/capability-contracts.json": "sha256:412c549fe9ab35a2e06a42e4010d5662d45de31dcb5b771a331dc9f7314e1648",
+      "src/vinculum/workflow.py": "sha256:ef0874e2c5d413441cf7e21cc893b8200394c1eeb19936225b9c520fbeb2add4",
+      "specs/operator-services.txt": "sha256:a213ce33e923b1704d212b33863d89d9c636f656df88c2d1c2a1b91bd07f5761"
+    }
+  },
+  "alcove": {
+    "commit": "84b82ff567708e721c02d186af0053bf90247cfa",
+    "dirty": [],
+    "files": {
+      "contracts/api.md": "sha256:5c51519edf3d0ea51a425d3c1d4fb79b7a526559ae7e6a1f9c604528b0e737d6",
+      "specs/workload-identity.md": "sha256:b9d7f9f8e1809396804cbab6d76e9326fbf7cd1a423e5509610199363a444ccd",
+      "specs/resource-authorization.md": "sha256:ad7f208118ec294abcbd39120e6010e91ea5d0879d200c249985c2a5c3d8fad7",
+      "specs/tenant-authority.md": "sha256:b88fd9184fcf53d9a25afddd1a21afc999772a6df127a6403edf519453c27247",
+      "specs/organisation-console.md": "sha256:b241a5eb4a02433126bd279919c1780bf17bffebbb48a38af373813f4485ccb7"
+    }
+  },
+  "quark": {
+    "commit": "488a9ea62c7b935bdafe55426c7a6bf0b9436e5f",
+    "dirty": [
+      "?? scripts/__pycache__/",
+      "?? tests/__pycache__/"
+    ],
+    "files": {
+      "specs/accounting.md": "sha256:91ca4278e921695c2a8bf50671f14fafbba4d2fe474c1cff06c31001825e30d8"
+    }
+  },
+  "holodeck": {
+    "commit": "c79364959b40273009a0d26b4073be158520b812",
+    "dirty": [
+      "?? .worktrees/"
+    ],
+    "files": {
+      "README.md": "sha256:d602a11c209af381e5f9f36c761ec39bbaead4e6605b74a6e6e111440f8e84ba"
+    }
+  },
+  "holomatrix": {
+    "commit": "b0086871f8ddf9c2bc1d3d4b3f7adcfa7634c04f",
+    "dirty": [
+      "?? .worktrees/"
+    ],
+    "files": {
+      "README.md": "sha256:dd4508845c73b5fb2d4897ffab05f58b3bb48aa81a0a3d6fdd0f6dd018d98e75"
+    }
+  },
+  "infra": {
+    "commit": "9aec4ae7499de9c62f3d88abc1bb26cd20529263",
+    "dirty": [
+      "?? tests/__pycache__/test_github_policy.cpython-37.pyc"
+    ],
+    "files": {
+      "README.md": "sha256:98389afd7463acf5bbe51f7ba4c72dac048d21b88075571e7bbf96381f0480fc"
+    }
+  }
+}

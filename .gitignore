@@ -1,0 +1,8 @@
+bin/
+.tools/
+.evidence/
+state/
+.pulumi/
+.env
+*.tfstate*
+__pycache__/

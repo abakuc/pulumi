@@ -1,0 +1,18 @@
+{
+  "session": "pulumi-discovery-20261205-attempt-2",
+  "packet": "sha256:6e79d287882b9475f0bece41de04c7a9ae4d5fce94e48054b97fae9c5a6869a0",
+  "outcome": "BLOCKED",
+  "syntax": "PASSED",
+  "independent_finite_enumeration": "PASSED",
+  "transition_rows": 780,
+  "negative_controls_detected": 19,
+  "model_checked": "BLOCKED",
+  "formally_proven": "BLOCKED",
+  "implementation_tested": "BLOCKED",
+  "acceptance_verified": "BLOCKED",
+  "remote_repository": "BLOCKED: GitHub CreateRepository denied for ohme-devops",
+  "scope": "Six instantiations of one finite admission abstraction plus observation model. Not six full domain proofs. No provider lifecycle implemented.",
+  "evidence_directory": "/home/khine/go/src/github.com/abakuc/local-evidence/pulumi-session-20261205",
+  "failed_attempt_retained": "pulumi-discovery-20261205",
+  "failure_repair": "observation surface gained explicit external-effect field to satisfy supported multi-field exposes shape; no compiler or gate changed"
+}

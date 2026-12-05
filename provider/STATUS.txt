@@ -1,0 +1,1 @@
+BLOCKED: no provider implementation before approved public contracts and finite qualification. No fake CRUD or private API adapter.

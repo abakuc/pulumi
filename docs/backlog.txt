@@ -1,0 +1,31 @@
+Dependency backlog / repository bootstrap plan
+P0 DONE (source discovery only): pin inspected heads/files; classify API and auth gaps.
+P1 PROPOSED: review ADR, public sanitisation boundary and Apache 2.0 licence. Create
+abakuc/pulumi private for bootstrap; public visibility waits for provenance/security
+review and licence approval. Do not create extra SDK/auth repositories.
+P2 BLOCKED on owning decision: docs + Alcove + Vinculum define/publish sanitised Project
+CRUD and organisation reference, tenant scopes, idempotency, revisions, status, audit,
+retention and errors. Decide controller ownership; no provider-specific control plane.
+P3 depends P2: owning Allium resource models + initial states + negative controls;
+complete provider behaviour models, run syntax/finite checker, obtain exact spec review.
+P4 depends P3: protected ARM64 BendTT qualification, implementation correspondence plan;
+Lean on general delegation/financial refinement if introduced. Keep failures.
+P5 depends P2/P4: select/pin official Go infer SDK and generator; implement config/auth,
+read-only foundations then Project lifecycle; unit/property/contract/security checks.
+P6 depends P5: schema + five generated SDKs; YAML and examples from same schema.
+P7 depends P2/P5: approved Holomatrix Pulumi profile + protected Holodeck acceptance;
+execute full real lifecycle/fault matrix, record cleanup and accounting retention.
+P8 depends P6/P7: compatibility corpus, schema migration controls, dependencies/security
+scanning, least-privilege CI pinned to verified action SHAs, trusted acceptance isolation.
+P9 depends P1/P8: signing/provenance/SBOM/checksums, registry custom source mapping,
+package ownership, vulnerability reporting destination, exact release approval.
+P10 follows complete Project: Repository/Harness/Budget contracts; Organisation creation
+only after public authority exists. Expansion not in this session.
+
+Repair target: spec syntax -> spec; contradiction -> human; counterexample -> model/
+requirement analysis; proof -> model/assumptions; compile/unit -> implementation;
+contract -> owner/provider; acceptance -> integration; security -> architecture;
+infrastructure -> rig; compatibility -> migration. Never weaken requirements as repair.
+The session graph is acyclic and stops on failure. Future bounded repairs use existing
+Evolution/governed-node (maximum 3 reviewed attempts), preserving each failed packet.
+Changing an invariant/evaluator/financial or authority gate requires explicit review.

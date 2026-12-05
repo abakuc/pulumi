@@ -1,0 +1,57 @@
+{
+  "goal": "Discover and validate Abakuc provider foundation; stop at missing public contracts",
+  "repository": "abakuc/pulumi",
+  "max_nodes": 3,
+  "max_parallel": 1,
+  "nodes": [
+    {
+      "id": "discovery",
+      "kind": "worker",
+      "provider": "local-checks",
+      "model": "deterministic",
+      "job": "Execute discovery according to specs/session-adapter.txt; never claim full proof or authority",
+      "input_schema": {},
+      "output_schema": {
+        "discovery": "object"
+      }
+    },
+    {
+      "id": "syntax",
+      "kind": "worker",
+      "provider": "local-checks",
+      "model": "deterministic",
+      "job": "Execute syntax according to specs/session-adapter.txt; never claim full proof or authority",
+      "input_schema": {
+        "discovery": "object"
+      },
+      "output_schema": {
+        "syntax": "object"
+      }
+    },
+    {
+      "id": "readiness",
+      "kind": "worker",
+      "provider": "local-checks",
+      "model": "deterministic",
+      "job": "Execute readiness according to specs/session-adapter.txt; never claim full proof or authority",
+      "input_schema": {
+        "syntax": "object"
+      },
+      "output_schema": {
+        "readiness": "object"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "discovery",
+      "to": "syntax",
+      "artifact": "discovery"
+    },
+    {
+      "from": "syntax",
+      "to": "readiness",
+      "artifact": "syntax"
+    }
+  ]
+}

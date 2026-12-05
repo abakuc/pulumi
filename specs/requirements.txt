@@ -1,0 +1,60 @@
+Provider behavioural requirements — PROPOSED, not approved or verified
+Each ID is stable. A finite model covers only the exact abstraction recorded in
+traceability.json. Unmodelled requirements remain BLOCKED, never implicitly passed.
+
+PUL-CONFIG-001: resolve explicit configuration before documented environment values;
+require explicit organisation and fixed trusted API origin. Reject invalid/mismatched
+scope before network activity. Multiple provider instances have disjoint credentials.
+PUL-AUTH-001: authenticate with documented native issuer/resource semantics only;
+reject expired/revoked/wrong-audience credentials. No username/password flow.
+PUL-CREDENTIAL-001: credentials are short-lived/revocable; renew through the supported
+broker before expiry, preserving operation identity. Missing renewal fails clearly.
+PUL-AUTHZ-001: every read/write/replay checks current authority for exact tenant and
+operation; delegated parenthood alone grants nothing. Failure causes no effect.
+PUL-PREVIEW-001: Check, Diff and preview leave resources, integrations, workload
+executions and billable effects unchanged, including when values are unknown.
+PUL-CREATE-001: valid input, authorised tenant and existing dependencies precede
+creation; committed success yields unique immutable remote identity and accepted spec.
+PUL-READ-001: Read/refresh returns authoritative canonical state; inaccessible is
+never treated as absent. Clear state only on authoritative documented absence.
+PUL-UPDATE-001: mutable updates preserve identity; stale revisions cannot overwrite.
+PUL-DELETE-001: enforce dependencies, protection and retention; repeat absence succeeds
+only under the documented authorised absence contract. Uncertain deletion is recoverable.
+PUL-IMPORT-001: import validates scope and canonical identity without mutation; an
+equivalent configuration yields a subsequent no-change preview. Avoid dual ownership.
+PUL-REPLACE-001: only immutable fields require replacement; retain identity otherwise.
+PUL-DRIFT-001: refresh detects external accepted changes; reconcile only accepted desired
+configuration. Never silently overwrite a newer revision or treat pending as Ready.
+PUL-RECONCILIATION-001: under eventual availability and bounded transient faults reach
+Ready or explicit failure. Report accurate timeout; 202 alone is never success.
+PUL-RETRY-001: respect cancellation/deadline, bounded retries and Retry-After; do not
+retry auth/validation/conflict as transient. Uncertain commits recover by identity.
+PUL-IDEMPOTENCY-001: same logical operation/payload/key has one relevant effect across
+lost replies, restarts and concurrent delivery; changed payload conflicts. Durable key
+scope/retention must be established server-side, not guessed by the provider.
+PUL-CONCURRENCY-001: expected revision mismatch rejects or safely reconciles with a
+new read; no lost updates. Parallel independent tenants share no mutable client state.
+PUL-DEPENDENCY-001: parents precede creation, dependants precede deletion; reject cycles
+and missing parents. Any cascade is separately specified and approved.
+PUL-COMPAT-001: schema/API upgrades preserve IDs/tokens/replacement/default semantics;
+explicit migration precedes incompatible state change. Platform deployment does not
+force customer provider upgrade. Compare old and new schemas before release.
+PUL-SECRET-001: credentials never enter ordinary outputs, plaintext state, errors or
+examples. Mark secret inputs and derived sensitive outputs; redact response bodies.
+PUL-AUDIT-001: accepted mutation binds principal, tenant, logical operation, input
+revision and resulting revision; retained audit does not grant authority.
+PUL-FINANCIAL-001: resource removal preserves immutable financial/audit history;
+replayed operations cannot duplicate charges. No shadow allowance claims real cost cap.
+PUL-OWNERSHIP-001: managed/enforced modes, transfer and break-glass are authoritative
+controller behaviours. Record accepted canonical digest for independent drift reporting.
+PUL-DIAGNOSTIC-001: report safe operation/status/correlation information and distinguish
+retryable, denial, missing, conflict, pending and failure without leaking secrets.
+
+Failure-injection acceptance for each initial resource: timeout; lost committed reply;
+429/5xx; expired/revoked/invalid credentials; duplicate and concurrent writes; stale
+revision; missing parent; interrupted reconciliation; process kill; unavailable
+integration; partial external provisioning; foreign tenant read/write.
+Actual lifecycle: create/read/refresh/no-change preview/update/refresh/authorised
+external drift/detect/reconcile/import in isolated state/no-change preview/delete/
+cleanup and retention. Temporarily relinquish management before import; never leave
+two active stacks. Existing customer production resources are not acceptance fixtures.
