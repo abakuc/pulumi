@@ -1,5 +1,6 @@
 -- allium: 3
 -- Bounded remote-state observation only; not a model of transport effects.
+enum Flag { no | yes }
 enum State { absent | present }
 enum Effect { none | emitted }
 entity Remote {
@@ -8,17 +9,20 @@ entity Remote {
 }
 given { remote: Remote }
 rule Preview {
-    when: Preview()
+    when: Preview(readOnly)
+    requires: readOnly = yes
     ensures: remote.state = remote.state
     ensures: remote.effect = remote.effect
 }
 rule Import {
-    when: Import()
+    when: Import(readOnly)
+    requires: readOnly = yes
     ensures: remote.state = remote.state
     ensures: remote.effect = remote.effect
 }
 rule Refresh {
-    when: Refresh()
+    when: Refresh(readOnly)
+    requires: readOnly = yes
     ensures: remote.state = remote.state
     ensures: remote.effect = remote.effect
 }
@@ -29,7 +33,7 @@ surface Observation {
         view.state
         view.effect
     provides:
-        Preview()
-        Import()
-        Refresh()
+        Preview(readOnly: Flag)
+        Import(readOnly: Flag)
+        Refresh(readOnly: Flag)
 }
