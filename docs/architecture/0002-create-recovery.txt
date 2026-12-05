@@ -1,0 +1,63 @@
+Create recovery across Pulumi deployments — PROPOSED
+
+Problem
+A committed create may lose its response. An ordinary failed Pulumi Create can clear
+its pending checkpoint; a later deployment may supply a different Check seed. A key
+randomly generated per provider process or Check call cannot prevent duplicate Projects.
+The provider must neither fabricate a remote ID nor report Ready before observing it.
+
+Proposed contract
+PUL-RECOVERY-001: persist the logical identity in customer configuration, using an
+explicit deploymentNamespace plus the Pulumi URN and organisation. Hash a versioned,
+unambiguous encoding; never include credentials. The namespace must be unique among
+independent stacks that can have identical URNs. Preserve it when retrying failed up.
+Changing namespace must not replace an existing remote ID. Import does not create a
+claim. Configuration must explain namespace recovery and collision consequences.
+
+PUL-RECOVERY-002: the authoritative controller owns an atomic, tenant-scoped unique
+create claim. A key names at most one committed resource incarnation regardless of
+principal rotation. Original mutation receipts and attribution remain immutable.
+Different-principal collisions cannot silently perform another create. Any recovery
+read requires current explicit authority in the same tenant; no parent/reseller
+inheritance and no stale credential authority. Existing per-principal receipt replay
+requirements remain intact. Claim admission is a new platform contract, not client
+business logic or a provider-owned journal.
+
+PUL-RECOVERY-003: a documented, authenticated read-only lookup resolves a logical
+create key to Absent, Ready with current canonical resource, or Deleted with retained
+immutable identity. Denial, transport failure and unknown outcome are never Absent.
+Lookup never allocates, reserves, executes a workload or changes remote configuration.
+No endpoint is claimed available until its platform contract is admitted and tested.
+
+PUL-RECOVERY-004: retry an absent claim using exactly the same key. Recover a Ready
+claim using its authoritative ID. If its current configuration differs from desired,
+return that actual partial state with an explicit diagnostic; do not pretend the
+requested configuration was applied or overwrite drift as part of recovery.
+
+PUL-RECOVERY-005: a Deleted claim is retained. Derive the next incarnation key from
+an unambiguous encoding of the preceding key and its immutable deleted resource ID.
+Repeat resolution under the operation deadline, retaining cancellation and refusing
+cycles or malformed results. A destroyed resource cannot be returned as Ready.
+No receipt deletion or financial/audit history deletion is permitted. Digest collision
+resistance and identity uniqueness are explicit implementation assumptions.
+
+PUL-RECOVERY-006: Check/preview derive identity without remote mutations. Update and
+Delete derive keys from resource ID, expected revision and canonical desired payload.
+An optimistic conflict is explicit; recovery cannot silently adopt a newer revision
+and overwrite an intervening change. Secrets never enter public state or diagnostics.
+
+Implementation order
+Specify and qualify claims and lookup in the authoritative platform controller first.
+Implement the Go provider against its approved public contract. Retain actual CLI
+failure evidence: lost successful response followed by failed up and second up;
+provider kill/restart; concurrent duplicates; changed principal; revoked authority;
+destroy/recreate; differing recovered configuration; import/no-change preview.
+The existing single-operation receipt model does not prove this composition.
+
+Verification boundary
+The candidate create-recovery Allium model covers one key/incarnation, abstract
+current authority and a trustworthy read result. It excludes key derivation,
+unbounded incarnation chains, HTTP, SQLite, Pulumi checkpoints and cryptography.
+Its negative controls must reject removal of admission requirements. Model results,
+implementation conformance and actual lifecycle evidence remain separate. This ADR
+is proposed, not approval, a deployed capability or a passing acceptance result.

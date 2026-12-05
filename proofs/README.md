@@ -39,3 +39,16 @@ observation contributed 24 obligations, 152 rows and six detected negative contr
 The earlier evidence-status.json remains the historical discovery attempt, not the
 current model verdict. This sanitised projection does not publish private platform
 inputs or upgrade any implementation/acceptance requirement to passing.
+
+Create recovery is a separate proposed contract in
+../docs/architecture/0002-create-recovery.txt. Its candidate input manifest is
+create-recovery.candidate.json; it is not yet registered in the protected gate.
+Local parser and independent row comparison covered 36 states, 900 rows and ten
+removed-guard controls. Generated Bend inputs are retained outside Git. No Bend
+kernel run, provider implementation correspondence or CLI acceptance is claimed.
+The effect field is an abstract marker, not a count of HTTP/storage effects.
+Principal authority, unique claim binding, atomicity, incarnation key derivation
+and retained tombstone truth remain explicit platform and implementation duties.
+The full central manifest already uses its 32-model limit; admission must preserve
+all existing required models and reviewed execution bounds. Do not substitute this
+candidate for previously qualified models or relabel it as a customer contract.
