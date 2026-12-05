@@ -1,0 +1,37 @@
+{
+  "status": "MODEL_CHECKED",
+  "scope": "Two bounded finite models only; no provider implementation or acceptance claim",
+  "source_commit": "a3c649942e1d90dddc0129b218859b77616c71d5",
+  "qualification_run": 47504241867,
+  "protected_evaluator_sha256": "sha256:b38c1372602f1f281f38382dd931c94afe9097eea434a09f18020eaa815fc9ce",
+  "toolchain_sha256": "sha256:22b3ac648fd62dca57b38857ab79f98041b208d1645b6ebbafc44aaae4551162",
+  "manifest_sha256": "sha256:3547b44b67d9d2d580ef7d913f4df06885ffe58934e94149fa1137abd3725592",
+  "retained_bundle_sha256": "sha256:7fcdaab54779244c57c1c9598b996a8269682ff27ad92aade69b41d3cc722ad5",
+  "cleanup": "confirmed",
+  "models": [
+    {
+      "mutants": 3,
+      "name": "pulumi-provider-admission",
+      "obligations": 11,
+      "semantic_hash": "sha256:97db44e3f718615a1bdd93e7768264d691b8ee11c2a58bcd7162bbe0a004411c",
+      "source_sha256": "sha256:6b25c2ed0156b80f9878913883ce91516ef092ae9d4d72df5aeb646f51a00788",
+      "transitions": 128
+    },
+    {
+      "mutants": 3,
+      "name": "pulumi-observation",
+      "obligations": 13,
+      "semantic_hash": "sha256:44a3d4df27e17fc4d7abf1c89a7dc762ed1aa234c99a12ac03df2197d20c9cf6",
+      "source_sha256": "sha256:e720065bf78971687fa988dc282de9f245ed51d4771afee275985d6b0114b4d7",
+      "transitions": 24
+    }
+  ],
+  "implementation": "NOT_VERIFIED",
+  "acceptance": "NOT_VERIFIED",
+  "limitations": [
+    "Admission facts are assumed inputs; this does not prove authentication or public API semantics.",
+    "Observation proves finite stuttering; actual HTTP preview/import/refresh non-mutation requires implementation tests.",
+    "The private complete bundle contains platform evidence and is not published here; this is a sanitised projection.",
+    "No successful Pulumi lifecycle or release is claimed."
+  ]
+}

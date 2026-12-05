@@ -31,7 +31,9 @@ four-repository allowlist. The overall run is failed. An explicit registration r
 adds pulumi to both evidence projections while preserving exact source binding,
 freshness, cleanup and complete model coverage. Its baseline bootstrap passed in
 run 47502807964; all retained bytes were verified before the repair merged. The
-32-model provider rerun 47504241867 is pending, not yet qualifying evidence.
+32-model provider rerun 47504241867 passed; its entire bundle was verified. The two
+public models contributed 24 obligations, 152 transition rows and six negative
+controls. See proofs/provider-model-check-2026-12-05.json for bounded coverage.
 
 PROPOSED: authenticated Project configuration capabilities and the tenant controller
 are implemented privately as candidates; they are not production-qualified contracts.
