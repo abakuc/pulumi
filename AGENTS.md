@@ -7,3 +7,8 @@ Keep requirements, finite inputs, negative controls and implementation conforman
 together. A parser pass is not a Bend proof. A mock lifecycle is not acceptance.
 Preserve failed evidence outside source control. No release without exact-candidate
 approval, completed lifecycle evidence, public contract and licence approval.
+
+Runtime ownership: Rust for shared platform decisions, Go for provider and host
+integration, existing TypeScript for Workers/Durable Objects. Use existing Python
+verification tooling only where still required; add no new Python scripts/modules.
+Never rewrite a protected evaluator merely to remove its current language dependency.

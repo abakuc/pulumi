@@ -1,0 +1,36 @@
+name: Provider engineering checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engineering:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Test and inspect Go integration
+        working-directory: engineering
+        run: |
+          go test -race ./...
+          go vet ./...
+          test -z "$(gofmt -l .)"
+      - name: Preserve runtime ownership
+        run: |
+          if git ls-files '*.py' | grep -q .; then
+            echo 'New provider Python scripts are not permitted; use Go/Rust.'
+            exit 1
+          fi

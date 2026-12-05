@@ -1,12 +1,27 @@
-Provider-specific discovery adapter contract — candidate, self-reviewed bootstrap
+Provider-specific discovery adapter contract — Go bootstrap revision
 Use abakuc.provider/v1 via Vinculum's existing pinned program transport. No model,
-network, platform mutation, release authority or scheduler is added.
+network, platform mutation, release authority or scheduler is added. Host integration
+is Go; shared platform decisions remain Rust. No new Python module is permitted.
+
 Discovery verifies every recorded source file hash and returns report + digest.
-Syntax verifies the pinned host tool tree, runs the existing portable compile_case
-(parser, finite compiler, independent interpreter, Bend file emission), and checks
-all guard-removal controls with the existing guard_errors detector. Generated evidence
-remains outside source control. Syntax success never implies a BendTT kernel result.
-Readiness refuses implementation when any initial resource lacks a public managed
-contract. Exhaustion/failure blocks the graph with retained prior outputs; no retry.
+Syntax pins the Allium executable and model inputs, runs Allium check and parse,
+retains outputs in a fresh external directory, and explicitly reports model_checked
+false. Files and process output are bounded, timeout is thirty seconds, inherited
+credentials are absent. Changed input/tool digests, failed tools and cancellation fail.
+Readiness refuses implementation: this discovery-only packet has no lifecycle authority.
 Accept only declared node IDs and exact known model records, never arbitrary commands.
-This adapter is a new explicit judging surface, not an independently approved evaluator.
+
+Explicit scope change from the early Python prototype: independent enumeration,
+Bend generation, invariant proof, false-proof and guard-removal controls belong to
+the existing protected shared ARM64 gate, not this local syntax adapter. They remain
+mandatory delivery stages. No syntax result substitutes for them. This is not a
+claim of full behavioural equivalence to the Python prototype's syntax node.
+The shared checker is not rewritten or copied into the public provider repository.
+
+The Go discovery output was compared with the retained Python prototype on the frozen
+real discovery inventory and matched. Go negative tests reject stale source/report/
+tool pins, escaping paths, failed tools, cancellation, excessive output and reuse of
+an evidence directory. Missing lifecycle contracts still block the same session DAG.
+The original prototype and failed attempts remain in the external evidence archive.
+The owner explicitly directed replacement with Go; review is self-reviewed bootstrap,
+not independent evaluator approval or production qualification.

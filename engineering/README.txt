@@ -1,6 +1,8 @@
 Existing harness integration
+Build the Go port with `cd engineering && go build -o EXTERNAL_PATH ./cmd/session-adapter`.
+Supply its pinned operator configuration JSON and configuration SHA256 as arguments.
 Session: engineering/session.json uses Vinculum Workflow, Journal, pinned program
-transport and frozen context. session-adapter.py is a provider-specific deterministic
+transport and frozen context. session-adapter-go is a provider-specific deterministic
 check adapter, not an execution engine. Install an immutable reviewed copy outside
 candidate source, pin it and supply root/workspace/external evidence arguments.
 The operator must also pin its interpreter and the shared evaluator/tool environment
@@ -24,3 +26,8 @@ actual protected adapters; the graph is not advertised as runnable or qualified.
 Bounded repair uses existing Evolution/governed-node with separate attempt packets,
 not cyclic workflow edges. Discovery findings are a typed input to subsequent nodes.
 No model provider was called by the session; model tokens and model charges are zero.
+
+The Go port performs discovery and parser checks only. Finite enumeration, generated
+Bend artefacts, negative controls and kernel verdicts remain in the protected shared
+ARM64 workflow. The earlier Python prototype was removed from the public source;
+its discovery output was compared exactly and its historical evidence is retained.
