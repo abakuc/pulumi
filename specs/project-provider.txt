@@ -1,0 +1,57 @@
+Project native adapter specification — implementation candidate
+
+Owning domain: docs/specs/project-resource.txt and project-create-resolution.txt.
+The public capability schemas are consumed verbatim as a sanitised contract export.
+This adapter never imports private platform code. Existing provider-admission,
+observation and create-recovery Allium models own the abstract safety obligations;
+this specification refines their adapter duties, not their finite proof scope.
+
+PUL-HTTP-001: production calls use only https://abakuc.com/api/capabilities/ with
+closed project_config operation names. A separately configured loopback HTTP endpoint
+is permitted only with an explicit testing switch, never inferred from credentials.
+No redirects; no ambient HTTP proxy; no cookies; credentials only in Authorization.
+Bound every request by the caller's deadline and a 30-second transport timeout.
+Report fixed diagnostics without raw body, headers, URL, input or token content.
+
+PUL-HTTP-002: 200 is the only successful response. Reject async acceptance and invalid,
+oversized or wrong-tenant result bodies. Only an authorised get returning 404 with
+exact error code not_found establishes absence. Neither denial nor gateway 404 does.
+Transport failure leaves mutation outcome unknown. Retry 429/502/503/504 at most
+three times with identical request bytes/key, cancellation and bounded Retry-After.
+Never retry validation, authority or revision conflict as a transient failure.
+
+PUL-PROJECT-001: inputs organisationId, name and optional deletionProtection=false;
+computed resourceVersion and phase. IDs are opaque lowercase UUIDs. Provider tenant
+must match resource tenant. Organisation change replaces; name/protection update.
+No other configuration, execution, dependency or financial operations are exposed.
+Import accepts only the remote UUID within the explicitly configured provider tenant.
+Read restores all canonical inputs. Missing authorised get clears state, denial fails.
+
+PUL-PROJECT-002: preview Check/Diff/Create/Update performs no remote mutations.
+Check preserves unknown values through the inferred SDK. Create uses the full URN,
+provider deploymentNamespace and tenant in the specified v1 key. It resolves before
+creation; Ready returns the actual identity, differing configuration is partial-state
+failure, Deleted derives Next, and Absent permits create with the resolved key.
+Bound the incarnation walk to 100 and the operation deadline; reject repeated IDs.
+A lost create reply can be retried or resolved by the next deployment using the same
+logical key. Never manufacture an ID. Existing resource updates do not derive create
+keys, even when the provider namespace changes.
+
+PUL-PROJECT-003: update/delete use the recorded expected resourceVersion. Derive
+their stable key with SHA-256 of a versioned JSON array containing operation, tenant,
+ID, revision and complete desired mutable properties (empty payload for delete).
+Do not reread a new revision and overwrite it after conflict. Delete retains all
+controller history and obeys server protection/dependency checks. Authorised absence
+after delete is harmless; malformed or denied responses are failures.
+
+PUL-CONFIG-002: organisationId and deploymentNamespace are explicit provider fields;
+accessToken is secret and may default from ABAKUC_ACCESS_TOKEN. Token renewal is not
+invented: an expired credential fails explicitly until the documented issuer flow is
+integrated. A supplied token is an existing short-lived access token, not a new API
+key authentication scheme. Preview does not exchange or mint a credential.
+
+Verification layers: public request/response contract tests; inferred provider tests
+including preview, import, partial-state and unknown inputs; actual CLI journeys
+against disposable real gateway/tenant storage; live issuer/workload tests separately.
+Synthetic credentials do not establish live identity acceptance. Existing model proofs
+do not establish these concrete HTTP, SDK, crypto or checkpoint obligations.
