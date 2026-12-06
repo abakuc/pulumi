@@ -1,6 +1,6 @@
 # Verification status
 
-Candidate finite contracts only. Use the pinned `abakuc/docs/proofs/portable` gate;
+Bounded finite-contract evidence only. Use the pinned `abakuc/docs/proofs/portable` gate;
 no new Bend runtime or checker is included. Allium files and initial valuations
 live in `specs/`, with `manifest.candidate.json` here. Full generated MODEL.bend,
 PROOF.bend, REFERENCE.bend, counterexamples and tool digests stay outside Git.
