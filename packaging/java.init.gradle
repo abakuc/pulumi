@@ -9,7 +9,7 @@ allprojects {
                 pom.name = 'Abakuc Pulumi'
             }
             tasks.register('verifyAbakucCoordinates') {
-                dependsOn 'generatePomFileForMainPublication'
+                dependsOn tasks.withType(org.gradle.api.publish.maven.tasks.GenerateMavenPom)
                 doLast {
                     def pom = file('build/publications/mainPublication/pom-default.xml').text
                     assert pom.contains('<groupId>com.abakuc</groupId>')
