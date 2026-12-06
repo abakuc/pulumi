@@ -20,6 +20,11 @@ The same CLI journey passes inside the existing sealed Holomatrix identity rig i
 run 47620953816. Its receipt confirms cleanup, denied egress and absent deployment
 credentials; the retained source manifest and changed input files were verified.
 Candidate cross-platform binaries also have equal repeat builds, SBOMs and checksums.
+Run 47624387532 signed and verified provenance for all six target archives at exact
+main source 7c3793037b56687be0efb1ca12adace530785fd7. Independent downloaded-artifact
+verification passed; a wrong source digest was rejected. Negative dispatch run
+47624351806 rejected all six builds before checkout and skipped signing. These are
+experimental candidate attestations, not production release approval.
 
 Remaining qualification/release work:
 - Activate an approved public contract and disposable workload identity through the
