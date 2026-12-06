@@ -137,3 +137,13 @@ func TestSchemaSecrets(t *testing.T) {
 		t.Fatal("credential leaked")
 	}
 }
+
+func TestNamespaceChangeDoesNotReplaceProvider(t *testing.T) {
+	s := server(t, "http://127.0.0.1:1")
+	old := property.NewMap(map[string]property.Value{"organisationId": property.New("org_a"), "deploymentNamespace": property.New("before")})
+	new := old.Set("deploymentNamespace", property.New("after"))
+	diff, err := s.DiffConfig(p.DiffRequest{State: old, Inputs: new})
+	if err != nil || diff.DetailedDiff["deploymentNamespace"].Kind != p.Update {
+		t.Fatalf("namespace caused replacement: %+v %v", diff, err)
+	}
+}

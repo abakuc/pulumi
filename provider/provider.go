@@ -245,5 +245,20 @@ func New() p.Provider {
 	provider.Create = func(ctx context.Context, r p.CreateRequest) (p.CreateResponse, error) {
 		return create(context.WithValue(ctx, urnKey{}, string(r.Urn)), r)
 	}
+	// infer's default replaces the provider for every configuration change. Token
+	// renewal and namespace changes must not cascade into resource replacement.
+	provider.DiffConfig = func(ctx context.Context, r p.DiffRequest) (p.DiffResponse, error) {
+		diffs := map[string]p.PropertyDiff{}
+		for _, field := range []string{"organisationId", "deploymentNamespace", "accessToken", "apiOrigin", "allowLoopback", "version"} {
+			if !r.State.Get(field).Equals(r.Inputs.Get(field)) {
+				kind := p.Update
+				if field == "organisationId" || field == "apiOrigin" {
+					kind = p.UpdateReplace
+				}
+				diffs[field] = p.PropertyDiff{Kind: kind, InputDiff: true}
+			}
+		}
+		return p.DiffResponse{HasChanges: len(diffs) > 0, DetailedDiff: diffs}, nil
+	}
 	return provider
 }
