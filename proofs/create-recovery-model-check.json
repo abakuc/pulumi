@@ -1,0 +1,38 @@
+{
+  "status": "MODEL_CHECKED",
+  "scope": "Bounded create-recovery model only; no provider implementation or lifecycle acceptance claim",
+  "source_commit": "014a1d42aab3dbc52b9390d46c4771099f82d31b",
+  "qualification_run": 47563621602,
+  "qualification_url": "https://github.com/abakuc/docs/actions/runs/47563621602",
+  "protected_evaluator_sha256": "sha256:96904c02099e81f7cf6dbffcfc89dee65d5cb0be538ff92ded43712917ff2dd2",
+  "toolchain_sha256": "sha256:22b3ac648fd62dca57b38857ab79f98041b208d1645b6ebbafc44aaae4551162",
+  "manifest_sha256": "sha256:531139a97210c6392692a39847d700f854edb2b0f2fa78dd00bd29c46518ba65",
+  "retained_bundle_sha256": "sha256:169c5d5405b17f321f259e25184f7609ef6643abe876d53d8b81449921a04338",
+  "cleanup": "confirmed",
+  "total_models_checked": 33,
+  "models": [
+    {
+      "mutants": 14,
+      "name": "pulumi-create-recovery",
+      "obligations": 43,
+      "semantic_hash": "sha256:9c54e59f978a9833d15b91fae62ff492e822520b411e0b8ce3d3d29514eb5d1c",
+      "source_sha256": "sha256:1e0f8a2e1d9c25ae610ce1717ac90ca9b3c92e1647c852603d756030347c7c90",
+      "transitions": 900
+    }
+  ],
+  "invariants": [
+    "NoDuplicate",
+    "KnownReady",
+    "AdmittedCommit",
+    "RetainedEffect"
+  ],
+  "implementation": "NOT_VERIFIED",
+  "acceptance": "NOT_VERIFIED",
+  "limitations": [
+    "One logical key/incarnation with externally validated authority and trustworthy observations.",
+    "The effect marker is abstract; storage atomicity, actual duplicate effects, identity and cryptography are not established by this model.",
+    "Key derivation, unbounded incarnation chains, HTTP behavior and Pulumi checkpoints require implementation and lifecycle tests.",
+    "The complete private evidence bundle is retained; this public record omits platform internals and is a sanitised projection.",
+    "No provider release or successful Pulumi lifecycle is claimed."
+  ]
+}
