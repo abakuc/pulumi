@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"reflect"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -148,5 +150,21 @@ func TestNamespaceChangeDoesNotReplaceProvider(t *testing.T) {
 	diff, err := s.DiffConfig(p.DiffRequest{State: old, Inputs: new})
 	if err != nil || diff.DetailedDiff["deploymentNamespace"].Kind != p.Update {
 		t.Fatalf("namespace caused replacement: %+v %v", diff, err)
+	}
+}
+
+func TestSchemaSnapshot(t *testing.T) {
+	s := server(t, "http://127.0.0.1:1")
+	actual, err := s.GetSchema(p.GetSchemaRequest{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	expected, err := os.ReadFile("../schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var a, b any
+	if json.Unmarshal([]byte(actual.Schema), &a) != nil || json.Unmarshal(expected, &b) != nil || !reflect.DeepEqual(a, b) {
+		t.Fatal("provider schema differs from SDK generation input")
 	}
 }
