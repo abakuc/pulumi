@@ -1,5 +1,5 @@
 {
-  "status": "PROPOSED",
+  "status": "MODEL_CHECKED",
   "specification": "specs/create-recovery.allium",
   "contract": "docs/architecture/0002-create-recovery.txt",
   "manifest": "proofs/create-recovery.candidate.json",
@@ -17,9 +17,9 @@
     "transition_rows": 900,
     "guard_controls": 14
   },
-  "bend_kernel": "BLOCKED: protected registration required",
+  "bend_kernel": "MODEL_CHECKED: protected ARM run 47563621602; bounded model only",
   "lean": "NOT_APPLICABLE: no unbounded theorem claimed by this finite candidate",
-  "implementation": "BLOCKED: authoritative create claim and lookup contract required",
+  "implementation": "NOT_VERIFIED: provider implementation and model correspondence pending",
   "acceptance": "BLOCKED: provider and actual CLI failure injection required",
   "limitations": [
     "No cryptographic proof",
@@ -27,5 +27,7 @@
     "No unbounded incarnation proof",
     "No Pulumi checkpoint model",
     "Abstract effect marker does not count real mutations"
-  ]
+  ],
+  "evidence": "proofs/create-recovery-model-check.json",
+  "requirement_satisfaction": "NOT_VERIFIED: finite model evidence does not satisfy every listed requirement"
 }
