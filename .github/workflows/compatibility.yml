@@ -58,9 +58,9 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/sdk-python"
           runtime="$RUNNER_TEMP/sdk-python/bin/python"
-          "$runtime" -m pip install pip==26.3 setuptools==84.2.1 wheel==0.48.0
+          "$runtime" -m pip install -r packaging/python-validation-requirements.txt
           "$runtime" -m pip wheel --no-build-isolation --no-deps --wheel-dir "$RUNNER_TEMP/python-evidence" ./sdk/python
-          "$runtime" -m pip install pulumi==3.278.0 "$RUNNER_TEMP"/python-evidence/*.whl
+          "$runtime" -m pip install --no-deps "$RUNNER_TEMP"/python-evidence/*.whl
           "$runtime" -m pip check
           unzip -Z1 "$RUNNER_TEMP"/python-evidence/*.whl | grep -E 'dist-info/licenses/LICENSE$'
           "$runtime" -m pip freeze --all > "$RUNNER_TEMP/python-evidence/dependencies.txt"
@@ -77,7 +77,8 @@ jobs:
         if: matrix.language == 'dotnet'
         working-directory: sdk/dotnet
         run: |
-          dotnet pack --configuration Release --output "$RUNNER_TEMP/dotnet-sdk"
+          test "$(dotnet --version)" = 8.0.416
+          dotnet build --configuration Release -p:PackageOutputPath="$RUNNER_TEMP/dotnet-sdk"
           unzip -Z1 "$RUNNER_TEMP"/dotnet-sdk/*.nupkg | grep -x LICENSE
       - name: Compile generated Java SDK
         if: matrix.language == 'java'

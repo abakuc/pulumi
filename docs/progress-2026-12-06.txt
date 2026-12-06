@@ -7,7 +7,7 @@ capability schemas. It references an existing organisation. No other proposed
 resource is claimed complete.
 
 Provider/engineering tests pass on ARM64 and x64. CodeQL passes. Go, Node, .NET and
-Java SDK compilation passes; Python syntax passes. All SDK sources derive from the
+Java SDK compilation passes; Python wheel build, installation and imports pass. All SDK sources derive from the
 checked provider schema. The Java packaging init script produces com.abakuc:pulumi
 without modifying generated resource implementations.
 

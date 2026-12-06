@@ -37,3 +37,8 @@ PUL-LICENCE-001: the public provider and its generated SDK distributions use MIT
 explicitly selected by the user. Schema and generated package metadata identify
 MIT. Candidate binary archives and SDK packages retain the licence notice. This
 does not relicense dependencies or proprietary platform repositories.
+
+SDK validation selects its exact .NET SDK explicitly; installing an SDK without
+selecting it is insufficient. Python validation pins the complete resolved runtime
+and build-tool inventory, installs the generated wheel without dependency changes,
+and checks consistency. Customer SDK dependency constraints remain generated.
