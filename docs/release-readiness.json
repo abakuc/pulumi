@@ -1,0 +1,51 @@
+{
+  "status": "BLOCKED",
+  "scope": "First experimental Project release; other resource namespaces remain out of scope",
+  "gates": [
+    {
+      "id": "live-workload-acceptance",
+      "status": "BLOCKED",
+      "dependency": "Reviewed iac workload service, exact trusted workflow revision and explicitly authorised disposable tenant binding",
+      "required_evidence": "Real GitHub OIDC exchange followed by the complete public API Pulumi lifecycle and cleanup",
+      "restriction": "Do not reuse an unrelated customer's binding or substitute synthetic credentials"
+    },
+    {
+      "id": "credential-renewal",
+      "status": "MISSING",
+      "dependency": "Public exchange contract, scoped workload admission and renewal semantics",
+      "required_evidence": "Fresh subject tokens for exchange, bounded renewal, expiry and revocation tests, secret isolation",
+      "current_behavior": "Existing access token supplied externally per invocation; expiry fails explicitly"
+    },
+    {
+      "id": "fault-qualification",
+      "status": "IN_PROGRESS",
+      "dependency": "Actual process termination, engine recovery and sealed-rig evidence",
+      "required_evidence": "Exact tested revisions, ARM64/x64 results, unique effects and retained failure attempts"
+    },
+    {
+      "id": "licence",
+      "status": "REQUIRES_DECISION",
+      "proposal": "Apache-2.0",
+      "restriction": "No licence grant has been approved"
+    },
+    {
+      "id": "publisher-ownership",
+      "status": "BLOCKED",
+      "required_evidence": "Verified authority for npm, PyPI, NuGet and Maven namespaces; Go release tag strategy"
+    },
+    {
+      "id": "registry-mapping",
+      "status": "REQUIRES_DECISION",
+      "repository": "abakuc/pulumi",
+      "required_evidence": "Accepted Registry source mapping while preserving the repository name",
+      "restriction": "Explicit pluginDownloadURL does not establish Registry listing acceptance"
+    },
+    {
+      "id": "production-release",
+      "status": "BLOCKED",
+      "dependency": "All qualification, licence and publishing gates satisfied",
+      "required_evidence": "Approval bound to exact version, source, schema, SDKs, signed binaries, SBOMs and checksums",
+      "restriction": "Experimental candidate attestations and merge approval are not production release approval"
+    }
+  ]
+}

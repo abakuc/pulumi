@@ -25,3 +25,10 @@ PUL-SUPPLY-001: the pinned Go vulnerability checker must report known reachable
 provider vulnerabilities as a failing gate and retain its machine-readable findings.
 The vulnerability database is evaluated at scan time; a passing result is not proof
 that unknown vulnerabilities or all SDK-language dependencies are safe.
+
+PUL-SDK-001: validate generated Python as an installable wheel, not syntax alone.
+Use pinned interpreter, build tools and Pulumi runtime; build without editing
+generated SDK sources. Install the wheel into an isolated environment, check
+dependency consistency and import its Provider and Project types. Retain the wheel
+and resolved dependency inventory. This checks packaging/importability on the tested
+interpreter; it does not establish full lifecycle support on every Python version.
