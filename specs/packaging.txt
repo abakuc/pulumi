@@ -14,7 +14,8 @@ PUL-PACKAGE-003: the workflow produces experimental CI artifacts. Untrusted buil
 have read repository permission only. A separate job, restricted to manual runs on
 main after all target builds pass, may sign and publish candidate provenance using
 GitHub OIDC. It must verify archive checksums and provenance bound to the exact source
-and signer workflow commit. It has no deployment credentials, package registry
+and signer workflow commit. Manual dispatch requires the reviewed expected commit;
+a mismatch must fail before build and prevent signing. It has no deployment credentials, package registry
 publishing authority or release creation. Version remains 0.0.0-dev. Production
 release signatures, registry submission, licence approval and exact release approval
 are separate gates. Candidate provenance does not grant deployment or release approval.

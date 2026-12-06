@@ -6,6 +6,11 @@ on:
       - specs/packaging.txt
       - .github/workflows/package.yml
   workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Exact reviewed main commit to build and attest
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -18,6 +23,11 @@ jobs:
         os: [linux, darwin, windows]
         arch: [amd64, arm64]
     steps:
+      - name: Refuse a changed dispatch candidate
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+        run: test "$GITHUB_SHA" = "$EXPECTED_COMMIT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
