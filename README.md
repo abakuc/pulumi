@@ -4,6 +4,8 @@ Specification-led native Go provider candidate. **The Project implementation is
 experimental; no released or fully acceptance-qualified provider is available.** The initial
 discovery report is historical; later bounded qualification is recorded in proofs/.
 Deployed public API and provider-compatible authority acceptance remain outstanding.
+Current implementation and qualification evidence are summarised in
+`docs/progress-2026-12-06.txt` and `proofs/native-project-qualification.json`.
 
 Start with `docs/discovery.txt`, `docs/architecture/0001-native-provider.txt`,
 `docs/backlog.txt`, and `specs/requirements.txt`. Finite candidate models are in

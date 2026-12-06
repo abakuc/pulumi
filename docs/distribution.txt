@@ -27,3 +27,24 @@ do not create a second repository or rename abakuc/pulumi on assumption.
 Source: https://www.pulumi.com/docs/iac/guides/building-extending/packages/publishing-packages/
 CONFIRMED: generated language SDKs do not change the Rust/Go runtime ownership rule.
 Python remains a required generated customer SDK, with no handwritten provider engine.
+
+2026-12-06 candidate preparation
+CONFIRMED: generated Go, Node, .NET and Java SDKs compile; Python syntax passes. Java's
+reviewed Gradle init script supplies com.abakuc:pulumi without editing generated
+resources. Package namespace ownership is still not established.
+CONFIRMED: packaging run 47621281849 produced Linux/macOS/Windows amd64/arm64
+candidates, equal repeated binary builds, checksums and CycloneDX SBOMs including
+Go std. This is cross-compilation, not native macOS/Windows lifecycle acceptance.
+CONFIRMED: dependency scan and CodeQL pass on the candidate; full logs are retained
+outside Git. Native Go test/CLI implementation evidence remains separate.
+PROPOSED: the main-only manual packaging job signs candidate provenance and verifies
+its source and signer commit. Pull requests cannot run that privileged job. It needs
+an actual post-merge run before any signed-provenance claim.
+BLOCKED: production release, licence grant, package publisher ownership and Registry
+mapping remain unresolved. CI candidate artifacts are not an approved production
+release. No package registry upload or release creation is configured.
+
+Tool provenance: CycloneDX Go module tool v1.12.0, archive SHA-256 checked in workflow;
+https://github.com/CycloneDX/cyclonedx-gomod/releases/tag/v1.12.0
+GitHub actions/attest v4.2.2 is pinned to its verified release commit;
+https://github.com/actions/attest/releases/tag/v4.2.2

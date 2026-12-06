@@ -1,6 +1,6 @@
 # Contributing
 
-This is a pre-implementation contract candidate. Read AGENTS.md and the pinned
+This is an experimental native provider candidate. Read AGENTS.md and the pinned
 shared development contract before changes. New resources require a published public
 API, Allium requirements, bounded model controls where applicable and separate
 implementation/real-lifecycle evidence. Use the existing Vinculum execution graph.

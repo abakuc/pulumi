@@ -1,0 +1,34 @@
+Native Project foundation — current candidate
+
+The earlier discovery, backlog and evidence-status files remain historical. The
+native Go provider now implements Project configuration, preview, create recovery,
+read/import, revision-aware update and retained deletion against the sanitised public
+capability schemas. It references an existing organisation. No other proposed
+resource is claimed complete.
+
+Provider/engineering tests pass on ARM64 and x64. CodeQL passes. Go, Node, .NET and
+Java SDK compilation passes; Python syntax passes. All SDK sources derive from the
+checked provider schema. The Java packaging init script produces com.abakuc:pulumi
+without modifying generated resource implementations.
+
+Actual Pulumi CLI lifecycle and recovery checks pass on GitHub ARM64 and x64 runners
+against the actual gateway, pinned Rust core and real workerd SQLite. See
+proofs/native-project-qualification.json for exact source and evidence identities.
+Environment credentials are ephemeral per invocation; explicit token inputs are
+secret. Tests retain failed attempts and distinguish authority denial from absence.
+The same CLI journey passes inside the existing sealed Holomatrix identity rig in
+run 47620953816. Its receipt confirms cleanup, denied egress and absent deployment
+credentials; the retained source manifest and changed input files were verified.
+Candidate cross-platform binaries also have equal repeat builds, SBOMs and checksums.
+
+Remaining qualification/release work:
+- Activate an approved public contract and disposable workload identity through the
+  authoritative platform workflow; do not manufacture live authority or bypass trust.
+- Complete remaining process-termination/interruption and financial-effect scenarios.
+- Complete applicable specification/model correspondence beyond the recorded bounded
+  abstractions; retain unmodelled obligations rather than declaring universal proof.
+- Prepare and qualify release binaries, SBOMs, provenance, signatures, compatibility
+  and registry/package publication. Licence and exact release approval remain gates.
+
+No production deployment, public package publication, live workload acceptance or
+whole-resource completion is claimed. The foundation remains experimental.

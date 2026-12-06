@@ -1,0 +1,95 @@
+{
+  "status": "IMPLEMENTATION_TESTED",
+  "scope": "Experimental native Project provider; not production or release acceptance",
+  "provider_implementation": "f76ef87822d5e0329bef78635bf4660a703f5f38",
+  "sdk_packaging_candidate": "e9b435a",
+  "cli_qualification": {
+    "repository": "abakuc/alcove",
+    "run": 47619470858,
+    "submitted_source": "00b2619ecf66ce09c8100eb7fcdca816da36b01e",
+    "tested_checkout": "8b13fb7960fa9b37328b0a78953268dddc64afde",
+    "identical_source_tree": "4c8b0f23e99640fc300442a6d2c0ffe15dc76a96",
+    "provider_cli": "3.278.0",
+    "architectures": [
+      "linux-amd64",
+      "linux-arm64"
+    ],
+    "identity": "synthetic signed credentials",
+    "control_plane": "actual public gateway, workerd SQLite and pinned Rust core",
+    "operations": [
+      "preview without writes",
+      "create",
+      "read",
+      "refresh",
+      "no-change preview",
+      "update preserving identity",
+      "external drift",
+      "reconciliation",
+      "revoked and invalid credentials",
+      "environment token absent from checkpoint",
+      "relinquish old stack ownership",
+      "import without writes",
+      "destroy",
+      "retention",
+      "deleted-incarnation recreation with lost committed response"
+    ],
+    "artifact_digests": {
+      "project-resource-ubuntu-24.04-47619470858-1": "sha256:68133775a75d0c88eb96dfd91c46dd6a493db39db95810288d578c8e45c7a59f",
+      "project-resource-ubuntu-24.04-arm-47619470858-1": "sha256:71e4ee202a4376b2fd1605519f031f012baef8938bdd0500cad9012cdfbb1b8e"
+    }
+  },
+  "public_checks": {
+    "provider_and_engineering_arm_x64": 47621281816,
+    "sdk_builds_and_python_syntax": 47621281796,
+    "codeql_and_dependency_scan": 47621281843
+  },
+  "bounded_models": [
+    "provider-model-check-2026-12-05.json",
+    "create-recovery-model-check.json"
+  ],
+  "sealed_rig": {
+    "status": "ACCEPTANCE_VERIFIED",
+    "scope": "Disposable sealed Project CLI journey with synthetic identity; not live workload enrolment or production release",
+    "run": 47620953816,
+    "submitted_source": "0db27961564b9b450296426a1849943a8a209e5b",
+    "passed": true,
+    "cleanup": "confirmed",
+    "image": "sha256:3953fb937344c80595d4abab524dd4dfc037e86cc0723ff0704c2f150202504a",
+    "source_sha256": "sha256:381bdfc0b24bac9ddc5d91a817374be1fe25c0cc6371ee4af3fbac60a49d5260",
+    "manifest_files": 599,
+    "profile_sha256": "sha256:31bb68818c45cc9f92df1a598fbbee9d53837ec5906a9c8c7f325e342803a546",
+    "receipt_sha256": "sha256:7d925be4301a7be530830f0f86769ea528b3eb56bb2f13a85155ecfc91cf3f4e",
+    "container_log_sha256": "sha256:f48436f2a5450888b26327e9db75f7b47a18a537f86bc97c478160475d927cd6",
+    "failed_preparation_run": 47619470858
+  },
+  "live_identity": "BLOCKED: no activated reviewed iac service and disposable workload binding",
+  "limitations": [
+    "Model proof is not implementation refinement or a universal distributed-system proof",
+    "The complete process-termination, interruption and financial-effect fault matrix is not established",
+    "Automatic issuer exchange and renewal during an invocation are not implemented",
+    "No published API activation, licence approval, package ownership or production release approval is established"
+  ],
+  "review": "Self-reviewed automation under standing bootstrap authority; no independent human review claimed",
+  "evidence_storage": "Full logs, failed attempts and artifacts retained outside source control; private implementation artifacts are not published here",
+  "candidate_packaging": {
+    "run": 47621281849,
+    "source": "df5fe3418d1df2c0581a0cce14ba701470139f9d",
+    "source_tree": "ba4a809176db022819b81fec113d28ca1ad42d8f",
+    "targets": [
+      "linux/amd64",
+      "linux/arm64",
+      "darwin/amd64",
+      "darwin/arm64",
+      "windows/amd64",
+      "windows/arm64"
+    ],
+    "status": "IMPLEMENTATION_TESTED",
+    "checks": [
+      "equal repeat binary builds",
+      "SBOM including Go std",
+      "checksums"
+    ],
+    "native_platform_acceptance": "Linux only; cross-compilation is not macOS/Windows lifecycle acceptance"
+  },
+  "candidate_provenance": "CONFIGURED_NOT_EXECUTED: isolated main-only manual job"
+}

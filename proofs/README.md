@@ -20,8 +20,10 @@ General delegation composition, arbitrary DAG properties and financial refinemen
 will need deductive treatment when those contracts exist. A general Lean primitive
 was not confirmed; the existing Lean-built BendTT kernel is a separate use of Lean.
 
-No provider implementation, conformance suite, live acceptance, release approval or
-universal idempotency proof exists at this stage. See evidence-status.json.
+At initial discovery no provider implementation, conformance suite, live acceptance,
+release approval or universal idempotency proof existed. evidence-status.json retains
+that historical result. Current implementation evidence is recorded separately in
+native-project-qualification.json; it does not upgrade the bounded model proof scope.
 
 Observation candidate revision: Preview, Import and Refresh now carry an explicit
 readOnly admission fact and matching required_yes/guard-removal controls. This lets
