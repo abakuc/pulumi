@@ -1,0 +1,80 @@
+-- allium: 3
+-- One stable logical key and one incarnation; key derivation is an adapter duty.
+enum Flag { no | yes }
+enum Resource { absent | ready | deleted }
+enum Knowledge { unknown | observed }
+enum Effect { none | once | duplicate }
+entity Creation {
+    resource: Resource
+    knowledge: Knowledge
+    effect: Effect
+    admitted: Flag
+}
+given { creation: Creation }
+rule Commit {
+    when: Commit(authorised, valid, unclaimed)
+    requires: creation.resource = absent
+    requires: authorised = yes
+    requires: valid = yes
+    requires: unclaimed = yes
+    ensures: creation.resource = ready
+    ensures: creation.knowledge = unknown
+    ensures: creation.effect = once
+    ensures: creation.admitted = authorised
+}
+rule Resolve {
+    when: Resolve(authorised, bound)
+    requires: creation.resource = ready
+    requires: authorised = yes
+    requires: bound = yes
+    ensures: creation.knowledge = observed
+    ensures: creation.resource = creation.resource
+    ensures: creation.effect = creation.effect
+    ensures: creation.admitted = creation.admitted
+}
+rule Retry {
+    when: Retry(authorised, same)
+    requires: creation.resource = ready
+    requires: authorised = yes
+    requires: same = yes
+    ensures: creation.resource = creation.resource
+    ensures: creation.knowledge = creation.knowledge
+    ensures: creation.effect = creation.effect
+    ensures: creation.admitted = creation.admitted
+}
+rule Interrupt {
+    when: Interrupt()
+    ensures: creation.knowledge = unknown
+    ensures: creation.resource = creation.resource
+    ensures: creation.effect = creation.effect
+    ensures: creation.admitted = creation.admitted
+}
+rule Remove {
+    when: Remove(authorised, current, safe)
+    requires: creation.resource = ready
+    requires: authorised = yes
+    requires: current = yes
+    requires: safe = yes
+    ensures: creation.resource = deleted
+    ensures: creation.knowledge = unknown
+    ensures: creation.effect = creation.effect
+    ensures: creation.admitted = creation.admitted
+}
+invariant NoDuplicate { creation.effect != duplicate }
+invariant KnownReady { creation.knowledge != observed or creation.resource = ready }
+invariant AdmittedCommit { creation.resource = absent or creation.admitted = yes }
+invariant RetainedEffect { creation.resource = absent or creation.effect = once }
+surface RecoverCreate {
+    facing view: Creation
+    exposes:
+        view.resource
+        view.knowledge
+        view.effect
+        view.admitted
+    provides:
+        Commit(authorised: Flag, valid: Flag, unclaimed: Flag)
+        Resolve(authorised: Flag, bound: Flag)
+        Retry(authorised: Flag, same: Flag)
+        Interrupt()
+        Remove(authorised: Flag, current: Flag, safe: Flag)
+}

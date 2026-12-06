@@ -1,0 +1,119 @@
+[
+  {
+    "name": "pulumi-create-recovery",
+    "repo": "pulumi",
+    "source": "specs/create-recovery.allium",
+    "initial": "specs/create-recovery.initial.json",
+    "source_sha256": "sha256:1e0f8a2e1d9c25ae610ce1717ac90ca9b3c92e1647c852603d756030347c7c90",
+    "initial_sha256": "sha256:e4106eae18cb63f5ec3f58163a5c5deffb6c163001d89e1c530818f7c14d6be1",
+    "required_yes": {
+      "Commit": [
+        "authorised",
+        "valid",
+        "unclaimed"
+      ],
+      "Resolve": [
+        "authorised",
+        "bound"
+      ],
+      "Retry": [
+        "authorised",
+        "same"
+      ],
+      "Remove": [
+        "authorised",
+        "current",
+        "safe"
+      ]
+    },
+    "required_state": {
+      "Commit": {
+        "resource": "absent"
+      },
+      "Resolve": {
+        "resource": "ready"
+      },
+      "Retry": {
+        "resource": "ready"
+      },
+      "Remove": {
+        "resource": "ready"
+      }
+    },
+    "stutter": [
+      "Retry"
+    ],
+    "mutations": [
+      {
+        "rule": "Commit",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Commit",
+        "remove": "    requires: valid = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Commit",
+        "remove": "    requires: unclaimed = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Resolve",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Resolve",
+        "remove": "    requires: bound = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Retry",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Retry",
+        "remove": "    requires: same = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Remove",
+        "remove": "    requires: authorised = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Remove",
+        "remove": "    requires: current = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Remove",
+        "remove": "    requires: safe = yes\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Commit",
+        "remove": "    requires: creation.resource = absent\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Resolve",
+        "remove": "    requires: creation.resource = ready\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Retry",
+        "remove": "    requires: creation.resource = ready\n",
+        "bend_rejects": false
+      },
+      {
+        "rule": "Remove",
+        "remove": "    requires: creation.resource = ready\n",
+        "bend_rejects": false
+      }
+    ]
+  }
+]
