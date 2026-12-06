@@ -1,0 +1,15 @@
+{
+  "source_repository": "abakuc/vinculum",
+  "source_commit": "b370bdcefad807306c54fd06cee8c2e05d5dba0d",
+  "source_path": "runtime/capabilities.ts",
+  "source_sha256": "sha256:c777141775b71b7bf403c34d7fec77b7a0ef19b3518238732dec28a5acec9739",
+  "export_sha256": "sha256:a52b217b0b2aeb85cf36c152dc4a0e08d8c88b766939af9bc565e1b1e8f4968a",
+  "projection_fields": [
+    "name",
+    "permission",
+    "effects",
+    "inputSchema",
+    "outputSchema"
+  ],
+  "scope": "Public contract export only; no implementation code; deployment not implied"
+}

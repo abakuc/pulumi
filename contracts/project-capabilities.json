@@ -1,0 +1,399 @@
+[
+  {
+    "name": "project_config.get",
+    "permission": "project_config:read",
+    "effects": "none",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "required": [
+        "organisationId",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deletionProtection": {
+          "type": "boolean"
+        },
+        "resourceVersion": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(?:[1-9][0-9]{0,8}|1000000000)$"
+        },
+        "phase": {
+          "type": "string",
+          "maxLength": 5,
+          "enum": [
+            "Ready"
+          ]
+        }
+      },
+      "required": [
+        "organisationId",
+        "id",
+        "name",
+        "deletionProtection",
+        "resourceVersion",
+        "phase"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "project_config.resolve_create",
+    "permission": "project_config:write",
+    "effects": "none",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[!-~]{16,128}$"
+        }
+      },
+      "required": [
+        "organisationId",
+        "idempotencyKey"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 7,
+          "enum": [
+            "absent",
+            "ready",
+            "deleted"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "resource": {
+          "type": "object",
+          "properties": {
+            "organisationId": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_-]{1,80}$"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 36,
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "name": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "deletionProtection": {
+              "type": "boolean"
+            },
+            "resourceVersion": {
+              "type": "string",
+              "maxLength": 10,
+              "pattern": "^(?:[1-9][0-9]{0,8}|1000000000)$"
+            },
+            "phase": {
+              "type": "string",
+              "maxLength": 5,
+              "enum": [
+                "Ready"
+              ]
+            }
+          },
+          "required": [
+            "organisationId",
+            "id",
+            "name",
+            "deletionProtection",
+            "resourceVersion",
+            "phase"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "organisationId",
+        "state"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "project_config.create",
+    "permission": "project_config:write",
+    "effects": "record",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deletionProtection": {
+          "type": "boolean"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[!-~]{16,128}$"
+        }
+      },
+      "required": [
+        "organisationId",
+        "name",
+        "idempotencyKey"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deletionProtection": {
+          "type": "boolean"
+        },
+        "resourceVersion": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(?:[1-9][0-9]{0,8}|1000000000)$"
+        },
+        "phase": {
+          "type": "string",
+          "maxLength": 5,
+          "enum": [
+            "Ready"
+          ]
+        }
+      },
+      "required": [
+        "organisationId",
+        "id",
+        "name",
+        "deletionProtection",
+        "resourceVersion",
+        "phase"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "project_config.update",
+    "permission": "project_config:write",
+    "effects": "record",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deletionProtection": {
+          "type": "boolean"
+        },
+        "expectedRevision": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(?:[1-9][0-9]{0,8}|1000000000)$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[!-~]{16,128}$"
+        }
+      },
+      "required": [
+        "organisationId",
+        "id",
+        "name",
+        "deletionProtection",
+        "expectedRevision",
+        "idempotencyKey"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "deletionProtection": {
+          "type": "boolean"
+        },
+        "resourceVersion": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(?:[1-9][0-9]{0,8}|1000000000)$"
+        },
+        "phase": {
+          "type": "string",
+          "maxLength": 5,
+          "enum": [
+            "Ready"
+          ]
+        }
+      },
+      "required": [
+        "organisationId",
+        "id",
+        "name",
+        "deletionProtection",
+        "resourceVersion",
+        "phase"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "project_config.delete",
+    "permission": "project_config:write",
+    "effects": "record",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "expectedRevision": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(?:[1-9][0-9]{0,8}|1000000000)$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[!-~]{16,128}$"
+        }
+      },
+      "required": [
+        "organisationId",
+        "id",
+        "expectedRevision",
+        "idempotencyKey"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "organisationId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_-]{1,80}$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 36,
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "resourceVersion": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^(?:[1-9][0-9]{0,8}|1000000000)$"
+        }
+      },
+      "required": [
+        "organisationId",
+        "id",
+        "deleted",
+        "resourceVersion"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
