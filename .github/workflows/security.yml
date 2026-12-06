@@ -28,6 +28,9 @@ jobs:
       - name: Build Go engineering integration
         working-directory: engineering
         run: go build ./...
+      - name: Build Go provider components
+        working-directory: provider
+        run: go build ./...
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
         with:
           category: /language:go
