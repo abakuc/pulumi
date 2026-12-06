@@ -40,17 +40,19 @@ jobs:
         run: |
           binary=pulumi-resource-abakuc
           if [ "$GOOS" = windows ]; then binary="$binary.exe"; fi
-          mkdir -p "$RUNNER_TEMP/repeat" "$GITHUB_WORKSPACE/candidate"
+          candidate="$RUNNER_TEMP/abakuc-candidate"
+          mkdir -p "$RUNNER_TEMP/repeat" "$candidate"
+          test -z "$(git status --porcelain)"
           cd provider
-          go build -trimpath -ldflags=-buildid= -o "$GITHUB_WORKSPACE/candidate/$binary" ./cmd/pulumi-resource-abakuc
+          go build -trimpath -ldflags=-buildid= -o "$candidate/$binary" ./cmd/pulumi-resource-abakuc
           go build -trimpath -ldflags=-buildid= -o "$RUNNER_TEMP/repeat/$binary" ./cmd/pulumi-resource-abakuc
-          cmp "$GITHUB_WORKSPACE/candidate/$binary" "$RUNNER_TEMP/repeat/$binary"
+          cmp "$candidate/$binary" "$RUNNER_TEMP/repeat/$binary"
           cd "$GITHUB_WORKSPACE"
-          "$RUNNER_TEMP/sbom-tool/cyclonedx-gomod" bin -json -std -noserial -notimestamp -version 0.0.0-dev -output candidate/sbom.cdx.json "candidate/$binary"
-          go version -m "candidate/$binary" > candidate/build-info.txt
-          jq -n --arg source "$(git rev-parse HEAD)" --arg toolchain "$(go version)" --arg os "$GOOS" --arg arch "$GOARCH" '{source:$source,toolchain:$toolchain,os:$os,arch:$arch,repeat_build_equal:true,scope:"experimental candidate; not a signed or approved release"}' > candidate/source.json
-          (cd candidate && sha256sum "$binary" sbom.cdx.json build-info.txt source.json > checksums.txt)
-          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf "abakuc-candidate-$GOOS-$GOARCH.tar.gz" -C candidate .
+          "$RUNNER_TEMP/sbom-tool/cyclonedx-gomod" bin -json -std -noserial -notimestamp -version 0.0.0-dev -output "$candidate/sbom.cdx.json" "$candidate/$binary"
+          (cd "$candidate" && go version -m "$binary" > build-info.txt)
+          jq -n --arg source "$(git rev-parse HEAD)" --arg toolchain "$(go version)" --arg os "$GOOS" --arg arch "$GOARCH" '{source:$source,toolchain:$toolchain,os:$os,arch:$arch,repeat_build_equal:true,scope:"experimental candidate; not a signed or approved release"}' > "$candidate/source.json"
+          (cd "$candidate" && sha256sum "$binary" sbom.cdx.json build-info.txt source.json > checksums.txt)
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf "abakuc-candidate-$GOOS-$GOARCH.tar.gz" -C "$candidate" .
           sha256sum "abakuc-candidate-$GOOS-$GOARCH.tar.gz" > "abakuc-candidate-$GOOS-$GOARCH.tar.gz.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
