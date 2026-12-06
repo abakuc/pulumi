@@ -1,0 +1,62 @@
+name: Candidate packaging
+on:
+  pull_request:
+    paths:
+      - provider/**
+      - specs/packaging.txt
+      - .github/workflows/package.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [linux, darwin, windows]
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Verify pinned SBOM generator
+        run: |
+          mkdir -p "$RUNNER_TEMP/sbom-tool"
+          curl --fail --silent --show-error --location https://github.com/CycloneDX/cyclonedx-gomod/releases/download/v1.12.0/cyclonedx-gomod_1.12.0_linux_amd64.tar.gz -o "$RUNNER_TEMP/sbom-tool/tool.tar.gz"
+          echo "004b9f5cc595b797fb5423e2ae4c97bcf0f18c712ed2faee1640b09e5efd6d15  $RUNNER_TEMP/sbom-tool/tool.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/sbom-tool/tool.tar.gz" -C "$RUNNER_TEMP/sbom-tool"
+      - name: Build twice and record candidate evidence
+        env:
+          GOOS: ${{ matrix.os }}
+          GOARCH: ${{ matrix.arch }}
+          CGO_ENABLED: '0'
+        shell: bash
+        run: |
+          binary=pulumi-resource-abakuc
+          if [ "$GOOS" = windows ]; then binary="$binary.exe"; fi
+          mkdir -p "$RUNNER_TEMP/repeat" "$GITHUB_WORKSPACE/candidate"
+          cd provider
+          go build -trimpath -ldflags=-buildid= -o "$GITHUB_WORKSPACE/candidate/$binary" ./cmd/pulumi-resource-abakuc
+          go build -trimpath -ldflags=-buildid= -o "$RUNNER_TEMP/repeat/$binary" ./cmd/pulumi-resource-abakuc
+          cmp "$GITHUB_WORKSPACE/candidate/$binary" "$RUNNER_TEMP/repeat/$binary"
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/sbom-tool/cyclonedx-gomod" bin -json -std -noserial -notimestamp -version 0.0.0-dev -output candidate/sbom.cdx.json "candidate/$binary"
+          go version -m "candidate/$binary" > candidate/build-info.txt
+          jq -n --arg source "$(git rev-parse HEAD)" --arg toolchain "$(go version)" --arg os "$GOOS" --arg arch "$GOARCH" '{source:$source,toolchain:$toolchain,os:$os,arch:$arch,repeat_build_equal:true,scope:"experimental candidate; not a signed or approved release"}' > candidate/source.json
+          (cd candidate && sha256sum "$binary" sbom.cdx.json build-info.txt source.json > checksums.txt)
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf "abakuc-candidate-$GOOS-$GOARCH.tar.gz" -C candidate .
+          sha256sum "abakuc-candidate-$GOOS-$GOARCH.tar.gz" > "abakuc-candidate-$GOOS-$GOARCH.tar.gz.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-${{ matrix.os }}-${{ matrix.arch }}-${{ github.sha }}
+          path: |
+            abakuc-candidate-*.tar.gz
+            abakuc-candidate-*.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 30
