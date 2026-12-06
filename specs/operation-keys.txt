@@ -1,0 +1,42 @@
+Create operation keys — provider adapter contract, version 1
+
+Refines PUL-RECOVERY-001 and PUL-RECOVERY-005 in architecture/0002. The owning
+Allium model is create-recovery.allium: its Retry.same fact requires an identical
+logical key. This encoding is outside that finite model's checked state space.
+No change to the checked model, authority requirements or retained-effect invariant.
+
+PUL-KEY-001: Create(namespace, organisation, URN) is a pure deterministic function.
+Its arguments are explicit, nonempty valid UTF-8 strings. Bytes are preserved: no
+trimming, case folding or Unicode normalisation. Missing or invalid input fails
+without returning a key; errors contain no caller-supplied values. Namespace is a
+customer-owned stable deployment identifier, shared across retries and distinct
+between independent stacks with identical URNs. No time, randomness, process state,
+credentials, mutable configuration or environment participates in this function.
+
+PUL-KEY-002: encode each field as its byte length in an unsigned 64-bit big-endian
+integer followed by its UTF-8 bytes. Create's ordered fields are:
+  abakuc.pulumi.create.v1, namespace, organisation, URN
+Return pulumi-v1- followed by the lowercase hexadecimal SHA-256 of those bytes.
+The result is 74 ASCII characters, within the public 16..128 key bound. Length
+prefixes distinguish tuples such as (ab,c) and (a,bc), including embedded delimiters.
+SHA-256 collision resistance is an assumption, not a universal uniqueness proof.
+
+PUL-KEY-003: Next(previousKey, deletedID) uses the same encoding and output format
+with ordered fields abakuc.pulumi.next.v1, previousKey, deletedID. previousKey must
+have exactly the v1 output format. deletedID is nonempty valid UTF-8, otherwise
+opaque. Only an authenticated authoritative Deleted result may supply these values
+in the eventual provider. This pure function cannot authenticate a tombstone.
+Reusing the same predecessor/tombstone produces the same successor. A caller must
+not derive a successor for a timeout, denial, unknown or Ready response.
+
+PUL-KEY-004: these functions do not change remote resource identity. Update, import
+and refresh must retain the authoritative resource ID and must not invoke creation
+because namespace changed. Integrating that behaviour with Pulumi remains pending.
+Never reinterpret a future encoding as v1: preserve the existing key version for
+recovery. Resource migration requires a separately reviewed compatibility contract.
+
+Verification: fixed encoding vectors, ambiguous tuple boundaries, invalid UTF-8,
+malformed predecessor keys, repeatability and concurrent invocation are Go tests.
+Generated-input tests assert determinism and the framing distinction, not absence
+of all possible cryptographic collisions. No new Bend or Lean result is claimed.
+Actual lost-response/restart/destroy-recreate acceptance remains mandatory.

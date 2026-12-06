@@ -34,3 +34,10 @@ jobs:
             echo 'New provider Python scripts are not permitted; use Go/Rust.'
             exit 1
           fi
+      - name: Test provider identity encoding
+        working-directory: provider
+        run: |
+          go test -race ./...
+          go test ./internal/operationkey -run='^$' -fuzz=FuzzIdentityFraming -fuzztime=10s -parallel=2
+          go vet ./...
+          test -z "$(gofmt -l .)"

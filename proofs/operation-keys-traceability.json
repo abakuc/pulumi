@@ -1,0 +1,14 @@
+{
+  "specification": "specs/operation-keys.txt",
+  "owning_allium": "specs/create-recovery.allium",
+  "requirements": ["PUL-KEY-001", "PUL-KEY-002", "PUL-KEY-003", "PUL-KEY-004"],
+  "implementation": "provider/internal/operationkey/key.go",
+  "tests": "provider/internal/operationkey/key_test.go",
+  "model_scope": "Key encoding is explicitly excluded from the existing bounded Allium/Bend model",
+  "verification_method": "Fixed independently calculated vectors, negative inputs, concurrency and generated-input property tests",
+  "assumptions": ["SHA-256 collision resistance", "Customer preserves a unique deployment namespace", "Caller supplies only an authorised retained tombstone to Next"],
+  "not_established": ["PUL-KEY-004 integration", "End-to-end idempotency", "Pulumi checkpoint recovery", "Authority validation", "Unbounded incarnation convergence"],
+  "bend": "NOT_APPLICABLE: no changed finite model; no cryptographic theorem claimed",
+  "lean": "NOT_APPLICABLE: no deductive cryptographic proof claimed",
+  "acceptance": "BLOCKED: no provider plugin or actual CLI lifecycle yet"
+}
