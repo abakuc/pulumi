@@ -29,8 +29,6 @@ class ProviderArgs:
         """
         pulumi.set(__self__, "deployment_namespace", deployment_namespace)
         pulumi.set(__self__, "organisation_id", organisation_id)
-        if access_token is None:
-            access_token = (_utilities.get_env('ABAKUC_ACCESS_TOKEN') or '')
         if access_token is not None:
             pulumi.set(__self__, "access_token", access_token)
         if allow_loopback is not None:
@@ -142,8 +140,6 @@ class Provider(pulumi.ProviderResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ProviderArgs.__new__(ProviderArgs)
 
-            if access_token is None:
-                access_token = (_utilities.get_env('ABAKUC_ACCESS_TOKEN') or '')
             __props__.__dict__["access_token"] = None if access_token is None else pulumi.Output.secret(access_token)
             __props__.__dict__["allow_loopback"] = pulumi.Output.from_input(allow_loopback).apply(pulumi.runtime.to_json) if allow_loopback is not None else None
             if api_origin is None:
@@ -165,7 +161,7 @@ class Provider(pulumi.ProviderResource):
 
     @_builtins.property
     @pulumi.getter(name="accessToken")
-    def access_token(self) -> pulumi.Output[_builtins.str]:
+    def access_token(self) -> pulumi.Output[Optional[_builtins.str]]:
         return pulumi.get(self, "access_token")
 
     @_builtins.property

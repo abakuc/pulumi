@@ -1,5 +1,5 @@
 {
-  "schema_sha256": "sha256:c93ccf0725dd9a3be869b28ace563654fd9845952f3e2ac78b1b2ee4548abe03",
+  "schema_sha256": "sha256:cad8bdd0ddb8209a5a01cd6f2023b652ed4065981bd6dd59516df24693300f44",
   "pulumi_version": "3.278.0",
   "tools": {
     "pulumi": "sha256:dd10e9f2cff877566f384688e30be1ae3936a5b2192d80437d29e59a4e6887a0",
@@ -14,6 +14,7 @@
   "handwritten_build_metadata": [
     "sdk/go/go.mod",
     "sdk/go/go.sum",
-    "sdk/nodejs/package-lock.json"
+    "sdk/nodejs/package-lock.json",
+    "packaging/java.init.gradle"
   ]
 }

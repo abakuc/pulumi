@@ -1,0 +1,21 @@
+// Handwritten packaging metadata; generated Java resources remain untouched.
+// The official generator derives artifactId from the provider token (abakuc).
+// The organisation namespace supplies identity; the Maven artifact supplies purpose.
+allprojects {
+    afterEvaluate {
+        plugins.withId('maven-publish') {
+            publishing.publications.withType(MavenPublication).configureEach {
+                artifactId = 'pulumi'
+                pom.name = 'Abakuc Pulumi'
+            }
+            tasks.register('verifyAbakucCoordinates') {
+                dependsOn 'generatePomFileForMainPublication'
+                doLast {
+                    def pom = file('build/publications/mainPublication/pom-default.xml').text
+                    assert pom.contains('<groupId>com.abakuc</groupId>')
+                    assert pom.contains('<artifactId>pulumi</artifactId>')
+                }
+            }
+        }
+    }
+}

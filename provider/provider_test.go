@@ -168,3 +168,43 @@ func TestSchemaSnapshot(t *testing.T) {
 		t.Fatal("provider schema differs from SDK generation input")
 	}
 }
+
+func TestEnvironmentCredentialIsEphemeral(t *testing.T) {
+	var received string
+	h := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		received = r.Header.Get("Authorization")
+		json.NewEncoder(w).Encode(remote("Payments", "1"))
+	}))
+	defer h.Close()
+	c := Config{OrganisationID: "org_a", DeploymentNamespace: "stable", APIOrigin: h.URL, AllowLoopback: true}
+	for _, token := range []string{"first-synthetic-token", "renewed-synthetic-token"} {
+		t.Setenv("ABAKUC_ACCESS_TOKEN", token)
+		if err := c.Configure(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := c.api.Get(context.Background(), remoteID); err != nil {
+			t.Fatal(err)
+		}
+		if received != "Bearer "+token || c.AccessToken != "" {
+			t.Fatal("environment token was stale or persisted into config")
+		}
+	}
+	t.Setenv("ABAKUC_ACCESS_TOKEN", "")
+	if err := c.Configure(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if c.api != nil {
+		t.Fatal("removed credential retained a configured client")
+	}
+	c.AccessToken = "explicit-synthetic-token"
+	t.Setenv("ABAKUC_ACCESS_TOKEN", "environment-synthetic-token")
+	if err := c.Configure(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.api.Get(context.Background(), remoteID); err != nil {
+		t.Fatal(err)
+	}
+	if received != "Bearer explicit-synthetic-token" {
+		t.Fatal("explicit credential did not take precedence")
+	}
+}

@@ -15,10 +15,10 @@ import (
 type Provider struct {
 	pulumi.ProviderResourceState
 
-	AccessToken         pulumi.StringOutput `pulumi:"accessToken"`
-	ApiOrigin           pulumi.StringOutput `pulumi:"apiOrigin"`
-	DeploymentNamespace pulumi.StringOutput `pulumi:"deploymentNamespace"`
-	OrganisationId      pulumi.StringOutput `pulumi:"organisationId"`
+	AccessToken         pulumi.StringPtrOutput `pulumi:"accessToken"`
+	ApiOrigin           pulumi.StringOutput    `pulumi:"apiOrigin"`
+	DeploymentNamespace pulumi.StringOutput    `pulumi:"deploymentNamespace"`
+	OrganisationId      pulumi.StringOutput    `pulumi:"organisationId"`
 }
 
 // NewProvider registers a new resource with the given unique name, arguments, and options.
@@ -33,11 +33,6 @@ func NewProvider(ctx *pulumi.Context,
 	}
 	if args.OrganisationId == nil {
 		return nil, errors.New("invalid value for required argument 'OrganisationId'")
-	}
-	if args.AccessToken == nil {
-		if d := internal.GetEnvOrDefault("", nil, "ABAKUC_ACCESS_TOKEN"); d != nil {
-			args.AccessToken = pulumi.StringPtr(d.(string))
-		}
 	}
 	if args.ApiOrigin == nil {
 		args.ApiOrigin = pulumi.StringPtr("https://abakuc.com")
@@ -112,8 +107,8 @@ func (o ProviderOutput) ToProviderOutputWithContext(ctx context.Context) Provide
 	return o
 }
 
-func (o ProviderOutput) AccessToken() pulumi.StringOutput {
-	return o.ApplyT(func(v *Provider) pulumi.StringOutput { return v.AccessToken }).(pulumi.StringOutput)
+func (o ProviderOutput) AccessToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.AccessToken }).(pulumi.StringPtrOutput)
 }
 
 func (o ProviderOutput) ApiOrigin() pulumi.StringOutput {

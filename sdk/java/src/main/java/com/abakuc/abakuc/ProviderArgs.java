@@ -127,7 +127,6 @@ public final class ProviderArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         public ProviderArgs build() {
-            $.accessToken = Codegen.stringProp("accessToken").secret().arg($.accessToken).env("ABAKUC_ACCESS_TOKEN").def("").getNullable();
             $.apiOrigin = Codegen.stringProp("apiOrigin").output().arg($.apiOrigin).def("https://abakuc.com").getNullable();
             if ($.deploymentNamespace == null) {
                 throw new MissingRequiredPropertyException("ProviderArgs", "deploymentNamespace");

@@ -11,15 +11,16 @@ import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
 import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 @ResourceType(type="pulumi:providers:abakuc")
 public class Provider extends com.pulumi.resources.ProviderResource {
     @Export(name="accessToken", refs={String.class}, tree="[0]")
-    private Output<String> accessToken;
+    private Output</* @Nullable */ String> accessToken;
 
-    public Output<String> accessToken() {
-        return this.accessToken;
+    public Output<Optional<String>> accessToken() {
+        return Codegen.optional(this.accessToken);
     }
     @Export(name="apiOrigin", refs={String.class}, tree="[0]")
     private Output<String> apiOrigin;

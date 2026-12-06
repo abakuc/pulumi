@@ -14,7 +14,7 @@ namespace Abakuc.Pulumi
     public partial class Provider : global::Pulumi.ProviderResource
     {
         [Output("accessToken")]
-        public Output<string> AccessToken { get; private set; } = null!;
+        public Output<string?> AccessToken { get; private set; } = null!;
 
         [Output("apiOrigin")]
         public Output<string> ApiOrigin { get; private set; } = null!;
@@ -84,7 +84,6 @@ namespace Abakuc.Pulumi
 
         public ProviderArgs()
         {
-            AccessToken = Utilities.GetEnv("ABAKUC_ACCESS_TOKEN") ?? "";
             ApiOrigin = "https://abakuc.com";
         }
         public static new ProviderArgs Empty => new ProviderArgs();

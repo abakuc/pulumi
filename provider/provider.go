@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"os"
 	"strings"
 	"unicode/utf8"
 
@@ -27,21 +28,25 @@ type Config struct {
 }
 
 func (c *Config) Annotate(a infer.Annotator) {
-	a.SetDefault(&c.AccessToken, "", "ABAKUC_ACCESS_TOKEN")
 	a.SetDefault(&c.APIOrigin, client.Origin)
 }
 func (c *Config) Configure(ctx context.Context) error {
+	c.api = nil
 	if !client.ValidOrganisation(c.OrganisationID) || c.DeploymentNamespace == "" || !utf8.ValidString(c.DeploymentNamespace) {
 		return errors.New("valid organisationId and stable deploymentNamespace are required")
 	}
 	// A preview without credentials is permitted; any remote call still fails closed.
 	// Validate endpoint even when preview has no access credential.
-	if c.AccessToken == "" {
+	token := c.AccessToken
+	if token == "" {
+		token = os.Getenv("ABAKUC_ACCESS_TOKEN")
+	}
+	if token == "" {
 		_, err := client.New(c.OrganisationID, "preview-validation-only", c.APIOrigin, c.AllowLoopback)
 		return err
 	}
 	var err error
-	c.api, err = client.New(c.OrganisationID, c.AccessToken, c.APIOrigin, c.AllowLoopback)
+	c.api, err = client.New(c.OrganisationID, token, c.APIOrigin, c.AllowLoopback)
 	return err
 }
 func api(ctx context.Context) (*client.Client, error) {

@@ -11,6 +11,10 @@ Never put credentials in source, examples, outputs or diagnostic commands. Gener
 global config convenience getters intentionally omit accessToken because several
 upstream generators return config secrets as ordinary strings. Provider arguments
 and their state remain marked secret. Use Pulumi secret inputs explicitly as well.
+An explicit token takes precedence. Otherwise the provider reads the environment
+when configuring its client, without saving the environment value into its inputs
+or checkpoint. Supply the current externally renewed token for every CLI invocation,
+including refresh and destroy. Automatic renewal within an invocation is not provided.
 
 Preview can run without a credential if no remote refresh is requested. Refresh
 and import need current read authority. Mutations and create resolution need current

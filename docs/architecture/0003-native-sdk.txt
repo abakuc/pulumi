@@ -39,8 +39,8 @@ journey, registry mapping, reproducible generated builds and signed release appr
 remain separate gates. Registry repository convention must not cause creation of
 another repository; pluginDownloadURL explicitly names abakuc/pulumi.
 
-Java naming remains an explicit packaging issue: the inspected Java generator has
-no Maven artifact-ID override in its package metadata and emits com.abakuc:abakuc.
-Do not silently claim com.abakuc:pulumi or edit generated resource implementations.
-Resolve this through reviewed build metadata or document the ecosystem exception
-before distribution. Other proposed names must also be checked in generated output.
+Java's generator emits com.abakuc:abakuc without a package-metadata artifact-ID
+override. packaging/java.init.gradle supplies the requested com.abakuc:pulumi through
+Gradle publication metadata, leaving generated resources untouched. Java builds and
+eventual publication must use this init script; CI checks the generated POM coordinates.
+This prepares the naming contract and does not establish Maven namespace ownership.

@@ -58,4 +58,4 @@ jobs:
       - name: Compile generated Java SDK
         if: matrix.language == 'java'
         working-directory: sdk/java
-        run: gradle compileJava --no-daemon
+        run: gradle --init-script ../../packaging/java.init.gradle compileJava verifyAbakucCoordinates --no-daemon

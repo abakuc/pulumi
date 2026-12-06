@@ -55,3 +55,11 @@ including preview, import, partial-state and unknown inputs; actual CLI journeys
 against disposable real gateway/tenant storage; live issuer/workload tests separately.
 Synthetic credentials do not establish live identity acceptance. Existing model proofs
 do not establish these concrete HTTP, SDK, crypto or checkpoint obligations.
+
+PUL-CREDENTIAL-003: an explicit secret provider token takes precedence. Otherwise
+resolve ABAKUC_ACCESS_TOKEN when the provider process configures its client, without
+materialising the environment value into provider inputs or state. A fresh invocation
+must consume the current environment token. Removing credentials must clear any old
+client. This supports externally renewed credentials between CLI invocations; it is
+not issuer exchange or automatic renewal during an operation. Revocation remains
+an authoritative server decision and must leave remote configuration unchanged.

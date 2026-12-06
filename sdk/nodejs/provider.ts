@@ -19,7 +19,7 @@ export class Provider extends pulumi.ProviderResource {
         return obj['__pulumiType'] === "pulumi:providers:" + Provider.__pulumiType;
     }
 
-    declare public readonly accessToken: pulumi.Output<string>;
+    declare public readonly accessToken: pulumi.Output<string | undefined>;
     declare public readonly apiOrigin: pulumi.Output<string>;
     declare public readonly deploymentNamespace: pulumi.Output<string>;
     declare public readonly organisationId: pulumi.Output<string>;
@@ -41,7 +41,7 @@ export class Provider extends pulumi.ProviderResource {
             if (args?.organisationId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'organisationId'");
             }
-            resourceInputs["accessToken"] = (args?.accessToken ? pulumi.secret(args.accessToken) : undefined) ?? (utilities.getEnv("ABAKUC_ACCESS_TOKEN") || "");
+            resourceInputs["accessToken"] = args?.accessToken ? pulumi.secret(args.accessToken) : undefined;
             resourceInputs["allowLoopback"] = pulumi.output(args?.allowLoopback).apply(JSON.stringify);
             resourceInputs["apiOrigin"] = (args?.apiOrigin) ?? "https://abakuc.com";
             resourceInputs["deploymentNamespace"] = args?.deploymentNamespace;
