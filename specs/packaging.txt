@@ -1,0 +1,26 @@
+Candidate packaging contract
+
+PUL-PACKAGE-001: compile the exact repository checkout with pinned Go, CGO disabled,
+trimmed paths and a fixed empty linker build ID. Build each target twice and require
+byte equality before packaging. This establishes repeatability in that installed
+build environment, not independent cross-host reproducibility or native execution.
+
+PUL-PACKAGE-002: package Linux, macOS and Windows amd64/arm64 candidates with their
+binary dependency SBOM, source/tool identity and SHA-256 checksums. SBOMs must include
+the Go standard library. Pin the SBOM tool archive and verify its published digest.
+Do not invent or assert licence grants from module metadata.
+
+PUL-PACKAGE-003: the workflow produces experimental CI artifacts. Untrusted builds
+have read repository permission only. A separate job, restricted to manual runs on
+main after all target builds pass, may sign and publish candidate provenance using
+GitHub OIDC. It must verify archive checksums and provenance bound to the exact source
+and signer workflow commit. It has no deployment credentials, package registry
+publishing authority or release creation. Version remains 0.0.0-dev. Production
+release signatures, registry submission, licence approval and exact release approval
+are separate gates. Candidate provenance does not grant deployment or release approval.
+Cross-compilation must not be reported as native acceptance on macOS or Windows.
+
+PUL-SUPPLY-001: the pinned Go vulnerability checker must report known reachable
+provider vulnerabilities as a failing gate and retain its machine-readable findings.
+The vulnerability database is evaluated at scan time; a passing result is not proof
+that unknown vulnerabilities or all SDK-language dependencies are safe.

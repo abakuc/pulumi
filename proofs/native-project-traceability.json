@@ -1,0 +1,84 @@
+{
+  "specification": "specs/project-provider.txt",
+  "implementation_evidence": "native-project-qualification.json",
+  "status": "IMPLEMENTATION_TESTED within listed cases; whole-resource acceptance remains incomplete",
+  "model_correspondence": {
+    "references": [
+      "specs/provider-admission.allium",
+      "specs/observation.allium",
+      "specs/create-recovery.allium"
+    ],
+    "verified_input_revision": "014a1d42aab3dbc52b9390d46c4771099f82d31b",
+    "comparison": "All three sources, initial states and candidate control manifests equal the qualified revision",
+    "limitation": "These bounded abstractions do not model concrete HTTP, credential information flow or arbitrary distributed execution. No refinement proof is claimed."
+  },
+  "requirements": [
+    {
+      "id": "PUL-HTTP-001",
+      "implementation": "provider/internal/client/client.go",
+      "tests": [
+        "TestRedirectAndSecretIsolation",
+        "TestCancellationAndRetryBudget"
+      ],
+      "coverage": "trusted origin, disabled redirect, fixed diagnostics and cancellation; proxy disabling inspected in implementation"
+    },
+    {
+      "id": "PUL-HTTP-002",
+      "implementation": "provider/internal/client/client.go",
+      "tests": [
+        "TestExactRetries",
+        "TestDenialAndMissingRemainDistinct",
+        "TestMalformedAndForeignResults",
+        "TestResolutionShapes",
+        "TestResolutionRejectsIncompleteResource"
+      ],
+      "coverage": "status classification, identical retries, malformed/foreign/oversized and incomplete nested responses"
+    },
+    {
+      "id": "PUL-PROJECT-001",
+      "implementation": "provider/provider.go",
+      "tests": [
+        "TestPreviewCheckAndImport",
+        "TestSchemaSnapshot"
+      ],
+      "cli": "import, refresh, no-change preview and stable identity in recorded ARM/x64 journey"
+    },
+    {
+      "id": "PUL-PROJECT-002",
+      "implementation": "provider/provider.go",
+      "tests": [
+        "TestPreviewCheckAndImport",
+        "TestCreateRecoveryAndRevision"
+      ],
+      "cli": "preview/import snapshots and tombstone recreation after committed-response loss",
+      "remaining": "full process-termination and interruption matrix; no universal idempotency claim"
+    },
+    {
+      "id": "PUL-PROJECT-003",
+      "implementation": "provider/provider.go",
+      "tests": [
+        "TestCreateRecoveryAndRevision"
+      ],
+      "cli": "update, drift/reconcile and retained deletion",
+      "remaining": "complete concurrent and interrupted engine-level lifecycle matrix"
+    },
+    {
+      "id": "PUL-CONFIG-002",
+      "implementation": "provider/provider.go",
+      "tests": [
+        "TestNamespaceChangeDoesNotReplaceProvider",
+        "TestSchemaSecrets"
+      ],
+      "coverage": "secret explicit arguments and namespace changes without provider replacement"
+    },
+    {
+      "id": "PUL-CREDENTIAL-003",
+      "implementation": "provider/provider.go",
+      "tests": [
+        "TestEnvironmentCredentialIsEphemeral"
+      ],
+      "cli": "changed environment token, authority revocation and no environment credential in checkpoint",
+      "remaining": "live issuer exchange and renewal during long-running operations"
+    }
+  ]
+}

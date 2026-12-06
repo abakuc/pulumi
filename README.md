@@ -1,18 +1,22 @@
 # Abakuc Pulumi provider
 
-Specification-led foundation for the proposed native Go provider. **No managed
-resources, generated SDKs or released provider are available yet.** The initial
+Specification-led native Go provider candidate. **The Project implementation is
+experimental; no released or fully acceptance-qualified provider is available.** The initial
 discovery report is historical; later bounded qualification is recorded in proofs/.
 Deployed public API and provider-compatible authority acceptance remain outstanding.
+Current implementation and qualification evidence are summarised in
+`docs/progress-2026-12-06.txt` and `proofs/native-project-qualification.json`.
 
 Start with `docs/discovery.txt`, `docs/architecture/0001-native-provider.txt`,
 `docs/backlog.txt`, and `specs/requirements.txt`. Finite candidate models are in
 `specs/`; their manifests and verification limits are in `proofs/`.
 `engineering/session.json` uses the existing Vinculum workflow format.
 
-The first Go provider component, `provider/internal/operationkey`, implements pure
-versioned creation-key derivation specified in `specs/operation-keys.txt`. It is not
-a Pulumi plugin or an API client. Its tests do not establish end-to-end idempotency.
+`provider/` implements the official inferred SDK adapter and authenticated public
+Project client. Its pure operation-key component implements `specs/operation-keys.txt`.
+Read `specs/project-provider.txt` and `docs/architecture/0003-native-sdk.txt` for the
+concrete contract, SDK decisions and verification limits. Tests do not establish live
+identity activation or end-to-end idempotency across every required failure mode.
 
 This repository contains provider-specific material only. Abakuc retains control
 plane authority; customer stacks and state remain customer-owned. Infrastructure

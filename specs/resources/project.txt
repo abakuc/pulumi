@@ -1,3 +1,7 @@
+Historical discovery candidate — superseded for concrete adapter fields by
+../project-provider.txt and ../../contracts/project-capabilities.json. The original
+discovery below remains evidence of the initial gaps, not the current API schema.
+
 Project resource contract candidate — PROPOSED / BLOCKED
 Authoritative evidence: Installed public project.list projection.
 Public contract gap: Persistent controller, CRUD, revision/idempotency/readiness, tenancy.

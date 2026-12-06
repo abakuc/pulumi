@@ -6,3 +6,7 @@ state/
 .env
 *.tfstate*
 __pycache__/
+node_modules/
+sdk/dotnet/obj/
+sdk/java/.gradle/
+sdk/java/build/
