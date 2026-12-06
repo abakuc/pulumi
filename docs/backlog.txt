@@ -1,3 +1,7 @@
+Historical discovery backlog; current qualification is in progress-2026-12-06.txt
+and release-readiness.json. The original Apache proposal below was superseded by
+the user-approved MIT licence.
+
 Dependency backlog / repository bootstrap plan
 P0 DONE (source discovery only): pin inspected heads/files; classify API and auth gaps.
 P1 PROPOSED: review ADR, public sanitisation boundary and Apache 2.0 licence. The user directed

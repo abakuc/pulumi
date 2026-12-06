@@ -4,6 +4,7 @@
   "version": "0.0.0-dev",
   "description": "Experimental native Abakuc provider; not release qualified",
   "homepage": "https://abakuc.com",
+  "license": "MIT",
   "repository": "https://github.com/abakuc/pulumi",
   "pluginDownloadURL": "github://api.github.com/abakuc/pulumi",
   "publisher": "Abakuc",

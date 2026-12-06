@@ -3,7 +3,7 @@ Native provider executable: pulumi-resource-abakuc; Registry name abakuc.
 Proposed SDK identities: @abakuc/pulumi; github.com/abakuc/pulumi/sdk/go/abakuc;
 pulumi-abakuc; Abakuc.Pulumi; com.abakuc:pulumi. Validate all through actual generators
 and package registry ownership before freezing. Public GitHub home remains abakuc/pulumi.
-Apache 2.0 requires approval; no licence grant is fabricated in this scaffold.
+CONFIRMED: MIT was explicitly selected by the user; see LICENSE.
 
 Release work must produce supported OS/architecture binaries, five SDKs, schema,
 examples, resource/auth docs, checksums, SBOM, signatures, provenance and sanitised
@@ -37,10 +37,13 @@ candidates, equal repeated binary builds, checksums and CycloneDX SBOMs includin
 Go std. This is cross-compilation, not native macOS/Windows lifecycle acceptance.
 CONFIRMED: dependency scan and CodeQL pass on the candidate; full logs are retained
 outside Git. Native Go test/CLI implementation evidence remains separate.
-PROPOSED: the main-only manual packaging job signs candidate provenance and verifies
-its source and signer commit. Pull requests cannot run that privileged job. It needs
-an actual post-merge run before any signed-provenance claim.
-BLOCKED: production release, licence grant, package publisher ownership and Registry
+CONFIRMED: main-only manual run 47624387532 signed all six candidate archives and
+verified exact source and signer commit 7c3793037b56687be0efb1ca12adace530785fd7.
+Downloaded checksums and Linux provenance were independently verified. Negative
+dispatch 47624351806 rejected all builds before checkout and skipped signing; a
+wrong source digest was also rejected by the artifact verifier. These candidate
+attestations do not approve a production release. See native-project-qualification.json.
+BLOCKED: production release, package publisher ownership and Registry
 mapping remain unresolved. CI candidate artifacts are not an approved production
 release. No package registry upload or release creation is configured.
 

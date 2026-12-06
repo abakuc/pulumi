@@ -1,0 +1,32 @@
+Experimental Project interruption recovery
+
+Keep the same organisation, deploymentNamespace, stack, project and resource name.
+They identify the logical creation. Changing them during recovery can select a
+different operation. Preserve the customer's backend and state.
+
+After an abrupt CLI termination, first establish that the old CLI operation is no
+longer running. The DIY backend can retain its lock. Use pulumi cancel only for that
+terminated operation, then retry pulumi up with current authorised credentials.
+The Project provider resolves its retained logical create key before creating.
+A committed creation is recovered with its authoritative identity. Do not delete
+the remote Project or manually invent an ID to clear an unknown outcome.
+
+Qualification run 47638091211 executed this sequence on Linux ARM64 and x64 using
+Pulumi 3.278.0, the actual public gateway and disposable real tenant storage. It
+confirmed SIGKILL after commit, no remote mutation from cancellation, one retained
+resource identity after the next deployment, refresh, a no-change preview and
+deletion. The same journey also covered a disconnected committed response, expiry,
+throttling, read timeout, stale writes and server deletion protection.
+This is synthetic identity integration evidence, not live OIDC acceptance.
+
+Do not generalise this result to arbitrary resources or backend corruption. Pulumi
+may require explicit pending-create import or other engine recovery for other
+interrupted operations. Confirm the authoritative outcome before modifying state;
+do not clear pending creates for resources that actually exist.
+
+Upstream engine recovery procedure:
+https://www.pulumi.com/docs/iac/operations/troubleshooting/interrupted-updates/
+
+The full fault matrix, live identity activation and credential renewal remain
+separate qualification obligations. Model proofs establish their recorded finite
+abstractions and do not prove these process, transport or backend behaviours.

@@ -22,5 +22,5 @@ This repository contains provider-specific material only. Abakuc retains control
 plane authority; customer stacks and state remain customer-owned. Infrastructure
 recovery must use the independent foundation stacks, not this provider.
 
-Status: discovery/specification candidate, not release-ready. Apache 2.0 is proposed
-but not yet approved. Do not distribute as licensed production software.
+Status: experimental provider candidate, not release-ready. Licensed under MIT;
+see LICENSE. Licence approval does not imply production qualification.

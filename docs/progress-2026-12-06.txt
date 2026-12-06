@@ -7,7 +7,7 @@ capability schemas. It references an existing organisation. No other proposed
 resource is claimed complete.
 
 Provider/engineering tests pass on ARM64 and x64. CodeQL passes. Go, Node, .NET and
-Java SDK compilation passes; Python syntax passes. All SDK sources derive from the
+Java SDK compilation passes; Python wheel build, installation and imports pass. All SDK sources derive from the
 checked provider schema. The Java packaging init script produces com.abakuc:pulumi
 without modifying generated resource implementations.
 
@@ -33,7 +33,14 @@ Remaining qualification/release work:
 - Complete applicable specification/model correspondence beyond the recorded bounded
   abstractions; retain unmodelled obligations rather than declaring universal proof.
 - Prepare and qualify release binaries, SBOMs, provenance, signatures, compatibility
-  and registry/package publication. Licence and exact release approval remain gates.
+  and registry/package publication. MIT is now explicitly approved; exact release approval remains a gate.
 
 No production deployment, public package publication, live workload acceptance or
 whole-resource completion is claimed. The foundation remains experimental.
+
+Extended run 47638091211 passed on ARM64, x64 and the sealed rig. It establishes
+actual SIGKILL after commit, non-mutating cancellation of the terminated backend
+lock and recovery without duplicate resources, plus expiry, timeout, throttling,
+stale writes, deletion protection and connection loss. See project-recovery.txt.
+The earlier failed attempts remain retained. MIT was selected explicitly by the
+user; this does not approve a production release or change private platform licences.

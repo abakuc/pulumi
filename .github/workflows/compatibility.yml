@@ -38,6 +38,10 @@ jobs:
         if: matrix.language == 'java'
         with:
           gradle-version: '8.14.3'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        if: matrix.language == 'python'
+        with:
+          python-version: '3.14.10'
       - name: Compile generated Go SDK
         if: matrix.language == 'go'
         working-directory: sdk/go
@@ -48,14 +52,37 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm run build
-      - name: Validate generated Python syntax
+          npm pack --dry-run --ignore-scripts --json | jq -e '.[0].files | any(.path == "LICENSE")'
+      - name: Build and import generated Python wheel
         if: matrix.language == 'python'
-        run: python3 -m compileall -q sdk/python
+        run: |
+          python -m venv "$RUNNER_TEMP/sdk-python"
+          runtime="$RUNNER_TEMP/sdk-python/bin/python"
+          "$runtime" -m pip install -r packaging/python-validation-requirements.txt
+          "$runtime" -m pip wheel --no-build-isolation --no-deps --wheel-dir "$RUNNER_TEMP/python-evidence" ./sdk/python
+          "$runtime" -m pip install --no-deps "$RUNNER_TEMP"/python-evidence/*.whl
+          "$runtime" -m pip check
+          unzip -Z1 "$RUNNER_TEMP"/python-evidence/*.whl | grep -E 'dist-info/licenses/LICENSE$'
+          "$runtime" -m pip freeze --all > "$RUNNER_TEMP/python-evidence/dependencies.txt"
+          cd "$RUNNER_TEMP"
+          "$runtime" -c 'from pulumi_abakuc import Provider; from pulumi_abakuc.core import Project; assert Provider and Project'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.language == 'python'
+        with:
+          name: python-sdk-wheel
+          path: ${{ runner.temp }}/python-evidence
+          if-no-files-found: error
+          retention-days: 30
       - name: Compile generated .NET SDK
         if: matrix.language == 'dotnet'
         working-directory: sdk/dotnet
-        run: dotnet build --configuration Release
+        run: |
+          test "$(dotnet --version)" = 8.0.416
+          dotnet build --configuration Release -p:PackageOutputPath="$RUNNER_TEMP/dotnet-sdk"
+          unzip -Z1 "$RUNNER_TEMP"/dotnet-sdk/*.nupkg | grep -x LICENSE
       - name: Compile generated Java SDK
         if: matrix.language == 'java'
         working-directory: sdk/java
-        run: gradle --init-script ../../packaging/java.init.gradle compileJava verifyAbakucCoordinates --no-daemon
+        run: |
+          gradle --init-script ../../packaging/java.init.gradle jar verifyAbakucCoordinates --no-daemon
+          jar tf build/libs/*.jar | grep -x META-INF/LICENSE

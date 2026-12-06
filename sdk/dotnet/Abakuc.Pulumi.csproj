@@ -5,7 +5,7 @@
     <Authors>Abakuc</Authors>
     <Company>Abakuc</Company>
     <Description>Experimental native Abakuc provider; not release qualified</Description>
-    <PackageLicenseExpression></PackageLicenseExpression>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://abakuc.com</PackageProjectUrl>
     <RepositoryUrl>https://github.com/abakuc/pulumi</RepositoryUrl>
     <PackageIcon>logo.png</PackageIcon>
