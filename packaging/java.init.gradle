@@ -1,7 +1,7 @@
 // Handwritten packaging metadata; generated Java resources remain untouched.
 // The official generator derives artifactId from the provider token (abakuc).
 // The organisation namespace supplies identity; the Maven artifact supplies purpose.
-allprojects {
+allprojects { candidateProject ->
     afterEvaluate {
         plugins.withId('maven-publish') {
             publishing.publications.withType(MavenPublication).configureEach {
@@ -11,7 +11,8 @@ allprojects {
             tasks.register('verifyAbakucCoordinates') {
                 dependsOn tasks.withType(org.gradle.api.publish.maven.tasks.GenerateMavenPom)
                 doLast {
-                    def pom = file('build/publications/mainPublication/pom-default.xml').text
+                    def pom = new File(candidateProject.layout.buildDirectory.get().asFile,
+                        'publications/mainPublication/pom-default.xml').text
                     assert pom.contains('<groupId>com.abakuc</groupId>')
                     assert pom.contains('<artifactId>pulumi</artifactId>')
                 }
