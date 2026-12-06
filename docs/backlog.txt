@@ -41,3 +41,12 @@ credential/principal changes. Reject unknown outcomes safely; do not manufacture
 ID or report success without authoritative state. Prove the engine/API composition
 with actual lost-response, restart, repeated-up and replacement acceptance tests.
 The checked server receipt model is not evidence for that composition.
+
+Provider-only increment
+P5a: implement and test the v1 stable creation/successor key encoding in
+specs/operation-keys.txt. This pure component needs no platform mutation or SDK.
+P5b remains: integrate the encoding into an actual inferred provider and authenticated
+resolution, including namespace persistence, authoritative tombstones, cycle bounds,
+unknown outcomes and revision-aware partial state. Keep missing public activation
+and disposable acceptance dependencies blocked while changes are limited to pulumi.
+P5a tests must not upgrade P5b or whole-resource requirements to passing evidence.

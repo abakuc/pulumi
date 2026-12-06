@@ -61,3 +61,10 @@ unbounded incarnation chains, HTTP, SQLite, Pulumi checkpoints and cryptography.
 Its negative controls must reject removal of admission requirements. Model results,
 implementation conformance and actual lifecycle evidence remain separate. This ADR
 is proposed, not approval, a deployed capability or a passing acceptance result.
+
+Provider-only encoding increment
+specs/operation-keys.txt fixes the v1 byte encoding for PUL-RECOVERY-001/005;
+provider/internal/operationkey implements that pure adapter. Creation integration,
+authoritative resolution, cancellation/cycle handling and Pulumi checkpoint recovery
+remain pending. The original finite model excludes this encoding and its hash
+assumption; its existing proof is not evidence for the Go implementation.
