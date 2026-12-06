@@ -121,3 +121,24 @@ func TestResolutionShapes(t *testing.T) {
 		}
 	}
 }
+
+func TestResolutionRejectsIncompleteResource(t *testing.T) {
+	for _, field := range []string{"id", "organisationId", "name", "deletionProtection", "resourceVersion", "phase"} {
+		for _, nullValue := range []bool{false, true} {
+			raw, _ := json.Marshal(testProject())
+			var resource map[string]any
+			json.Unmarshal(raw, &resource)
+			if nullValue {
+				resource[field] = nil
+			} else {
+				delete(resource, field)
+			}
+			c := testClient(t, func(w http.ResponseWriter, r *http.Request) {
+				json.NewEncoder(w).Encode(map[string]any{"organisationId": "org_a", "state": "ready", "resource": resource})
+			})
+			if _, err := c.Resolve(context.Background(), "stable-operation-key"); err == nil {
+				t.Fatalf("incomplete resolution accepted: field=%s null=%v", field, nullValue)
+			}
+		}
+	}
+}

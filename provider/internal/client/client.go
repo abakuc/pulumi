@@ -122,6 +122,19 @@ func (c *Client) invoke(ctx context.Context, operation string, input map[string]
 					return errors.New("incomplete Abakuc response")
 				}
 			}
+			var state string
+			_ = json.Unmarshal(fields["state"], &state)
+			if operation == "resolve_create" && state == "ready" {
+				var resource map[string]json.RawMessage
+				if json.Unmarshal(fields["resource"], &resource) != nil || resource == nil {
+					return errors.New("invalid resolved Project response")
+				}
+				for _, field := range []string{"id", "organisationId", "name", "deletionProtection", "resourceVersion", "phase"} {
+					if value, ok := resource[field]; !ok || string(value) == "null" {
+						return errors.New("incomplete resolved Project response")
+					}
+				}
+			}
 			if json.Unmarshal(body, output) != nil {
 				return errors.New("invalid Abakuc response")
 			}
