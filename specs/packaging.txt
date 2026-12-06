@@ -10,10 +10,14 @@ binary dependency SBOM, source/tool identity and SHA-256 checksums. SBOMs must i
 the Go standard library. Pin the SBOM tool archive and verify its published digest.
 Do not invent or assert licence grants from module metadata.
 
-PUL-PACKAGE-003: the workflow only produces experimental CI artifacts. It has read
-repository permission, no deployment credentials, no package publishing authority and
-no release creation. Version remains 0.0.0-dev. Release signatures, provenance,
-registry submission, licence approval and exact release approval are separate gates.
+PUL-PACKAGE-003: the workflow produces experimental CI artifacts. Untrusted builds
+have read repository permission only. A separate job, restricted to manual runs on
+main after all target builds pass, may sign and publish candidate provenance using
+GitHub OIDC. It must verify archive checksums and provenance bound to the exact source
+and signer workflow commit. It has no deployment credentials, package registry
+publishing authority or release creation. Version remains 0.0.0-dev. Production
+release signatures, registry submission, licence approval and exact release approval
+are separate gates. Candidate provenance does not grant deployment or release approval.
 Cross-compilation must not be reported as native acceptance on macOS or Windows.
 
 PUL-SUPPLY-001: the pinned Go vulnerability checker must report known reachable

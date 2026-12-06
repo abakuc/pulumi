@@ -62,3 +62,43 @@ jobs:
             abakuc-candidate-*.tar.gz.sha256
           if-no-files-found: error
           retention-days: 30
+  attest:
+    needs: package
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: candidate-*
+          path: candidates
+          merge-multiple: true
+      - name: Verify candidate archive checksums
+        working-directory: candidates
+        run: |
+          for checksum in *.sha256; do sha256sum --check "$checksum"; done
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        id: provenance
+        with:
+          subject-path: candidates/*.tar.gz
+      - name: Verify exact-source provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for artifact in candidates/*.tar.gz; do
+            gh attestation verify "$artifact" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/package.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA" --signer-digest "$GITHUB_SHA" >> provenance-verification.txt
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: candidate-provenance-${{ github.sha }}
+          path: |
+            ${{ steps.provenance.outputs.bundle-path }}
+            provenance-verification.txt
+          if-no-files-found: error
+          retention-days: 30
