@@ -1,0 +1,25 @@
+name: abakuc-project-example
+runtime: yaml
+description: Experimental Project configuration; requires an activated public contract.
+config:
+  organisationId:
+    type: string
+  deploymentNamespace:
+    type: string
+resources:
+  organisationProvider:
+    type: pulumi:providers:abakuc
+    properties:
+      organisationId: ${organisationId}
+      deploymentNamespace: ${deploymentNamespace}
+  payments:
+    type: abakuc:core:Project
+    properties:
+      organisationId: ${organisationId}
+      name: Payments
+      deletionProtection: true
+    options:
+      provider: ${organisationProvider}
+      protect: true
+outputs:
+  projectId: ${payments.id}

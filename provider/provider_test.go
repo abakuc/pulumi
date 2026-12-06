@@ -133,6 +133,9 @@ func TestSchemaSecrets(t *testing.T) {
 	if token["secret"] != true {
 		t.Fatal("token not marked secret")
 	}
+	if _, exists := doc["config"].(map[string]any)["variables"].(map[string]any)["accessToken"]; exists {
+		t.Fatal("plaintext SDK config getter can expose token")
+	}
 	if strings.Contains(schema.Schema, "synthetic-token") {
 		t.Fatal("credential leaked")
 	}

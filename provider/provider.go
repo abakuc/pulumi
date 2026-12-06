@@ -14,6 +14,7 @@ import (
 	p "github.com/pulumi/pulumi-go-provider"
 	"github.com/pulumi/pulumi-go-provider/infer"
 	"github.com/pulumi/pulumi-go-provider/middleware/schema"
+	pschema "github.com/pulumi/pulumi/pkg/v3/codegen/schema"
 )
 
 type Config struct {
@@ -238,9 +239,28 @@ func (*Project) Delete(ctx context.Context, r infer.DeleteRequest[State]) (infer
 }
 
 func New() p.Provider {
-	provider := infer.Provider(infer.Options{Metadata: schema.Metadata{DisplayName: "Abakuc", Description: "Experimental native Abakuc provider; not release qualified", Repository: "https://github.com/abakuc/pulumi", PluginDownloadURL: "github://api.github.com/abakuc/pulumi", LanguageMap: map[string]any{
-		"go": map[string]any{"importBasePath": "github.com/abakuc/pulumi/sdk/go/abakuc"}, "nodejs": map[string]any{"packageName": "@abakuc/pulumi"}, "python": map[string]any{"packageName": "pulumi_abakuc"}, "csharp": map[string]any{"rootNamespace": "Abakuc", "packageReferences": map[string]string{"Pulumi": "3.*"}}, "java": map[string]any{"basePackage": "com.abakuc"},
+	provider := infer.Provider(infer.Options{Metadata: schema.Metadata{DisplayName: "Abakuc", Publisher: "Abakuc", Homepage: "https://abakuc.com", Description: "Experimental native Abakuc provider; not release qualified", Repository: "https://github.com/abakuc/pulumi", PluginDownloadURL: "github://api.github.com/abakuc/pulumi", LanguageMap: map[string]any{
+		"go":     map[string]any{"importBasePath": "github.com/abakuc/pulumi/sdk/go/abakuc", "respectSchemaVersion": true},
+		"nodejs": map[string]any{"packageName": "@abakuc/pulumi", "respectSchemaVersion": true},
+		"python": map[string]any{"packageName": "pulumi_abakuc", "respectSchemaVersion": true},
+		"csharp": map[string]any{"rootNamespace": "Abakuc", "namespaces": map[string]string{"abakuc": "Pulumi"}, "packageReferences": map[string]string{"Pulumi": "3.*"}, "respectSchemaVersion": true},
+		"java":   map[string]any{"basePackage": "com.abakuc"},
 	}}, Config: infer.Config(&Config{}), Resources: []infer.InferredResource{infer.Resource[*Project, Args, State](&Project{})}})
+	getSchema := provider.GetSchema
+	provider.GetSchema = func(ctx context.Context, r p.GetSchemaRequest) (p.GetSchemaResponse, error) {
+		response, err := getSchema(ctx, r)
+		if err != nil {
+			return response, err
+		}
+		var spec pschema.PackageSpec
+		if err = json.Unmarshal([]byte(response.Schema), &spec); err != nil {
+			return p.GetSchemaResponse{}, errors.New("invalid inferred schema")
+		}
+		delete(spec.Config.Variables, "accessToken")
+		data, err := json.Marshal(spec)
+		response.Schema = string(data)
+		return response, err
+	}
 	create := provider.Create
 	provider.Create = func(ctx context.Context, r p.CreateRequest) (p.CreateResponse, error) {
 		return create(context.WithValue(ctx, urnKey{}, string(r.Urn)), r)

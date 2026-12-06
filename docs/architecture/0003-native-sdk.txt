@@ -1,0 +1,46 @@
+Native provider SDK decision — implementation candidate
+
+Select official pulumi-go-provider v1.8.1 and its Pulumi v3.278.0 dependencies.
+The upstream latest-release endpoint was checked during this increment. The official
+provider boilerplate was inspected at 58113cde8d19df220a075b8ed7ed140f9a774727.
+Keep checksums in provider/go.sum. No hand-written gRPC implementation or dynamic
+provider is introduced. Use the same v3.278.0 CLI for schema and SDK generation.
+
+Source: https://github.com/pulumi/pulumi-go-provider/releases/tag/v1.8.1
+Source: https://www.pulumi.com/docs/iac/guides/building-extending/packages/publishing-packages/
+
+Use inferred Check/Create/Diff/Read/Update/Delete and ResourceInitFailedError for
+recovered identities with differing desired state. Two small SDK-level wrappers
+are necessary: inferred Create exposes only the resource name, so the outer SDK
+Create callback carries its full URN in context; inferred DiffConfig replaces on
+every configuration change, so explicit configuration diff preserves identities
+when credentials or deploymentNamespace change. Organisation/origin changes replace
+the provider. Neither wrapper implements a protocol or a control-plane decision.
+
+Generated config convenience getters were observed to return accessToken as an
+ordinary string in multiple languages despite the secret schema annotation. Omit
+that field from global config getter generation, keeping it a secret explicit
+Provider argument with the existing environment fallback. A single GetSchema
+projection applies this rule to every language; never patch generated SDK sources.
+
+Tests must exercise SDK decoding/unknown values, partial-state preservation, import,
+secret schema annotations and namespace diff behaviour. These are implementation
+tests, separate from the previously checked finite Allium models.
+
+Public contract export
+contracts/project-capabilities.json projects only public names, scopes, effects and
+JSON schemas from the owning capability catalogue. Its lock records source commit
+and bytes. No source code or internal resource representation is copied. The shared
+compatibility baseline previously lacked four CRUD entries; their registration is
+a separate additive Vinculum change, not evidence of deployment activation.
+
+Distribution is not qualified by a compiling plugin. The licence, live identity
+journey, registry mapping, reproducible generated builds and signed release approval
+remain separate gates. Registry repository convention must not cause creation of
+another repository; pluginDownloadURL explicitly names abakuc/pulumi.
+
+Java naming remains an explicit packaging issue: the inspected Java generator has
+no Maven artifact-ID override in its package metadata and emits com.abakuc:abakuc.
+Do not silently claim com.abakuc:pulumi or edit generated resource implementations.
+Resolve this through reviewed build metadata or document the ecosystem exception
+before distribution. Other proposed names must also be checked in generated output.

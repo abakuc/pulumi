@@ -1,6 +1,22 @@
 VINCULUM ?= ../vinculum/bin/vinculum
 VINCULUM_PYTHON ?= /usr/bin/python3.14
 export VINCULUM_PYTHON
+GO ?= go
+PULUMI ?= pulumi
+PROVIDER_BIN ?= /tmp/abakuc-provider-build/pulumi-resource-abakuc
+SDK_OUT ?= /tmp/abakuc-sdk-generation
+
+.PHONY: build test schema sdk
+build:
+	cd provider && $(GO) build -trimpath -o "$(PROVIDER_BIN)" ./cmd/pulumi-resource-abakuc
+test:
+	cd provider && $(GO) test -race ./... && $(GO) vet ./...
+	cd engineering && $(GO) test -race ./...
+schema: build
+	@test "$$($(PULUMI) version)" = v3.278.0 || (echo "Use pinned Pulumi v3.278.0"; exit 1)
+	$(PULUMI) package get-schema "$(PROVIDER_BIN)" > schema.json
+sdk: schema
+	$(PULUMI) package gen-sdk schema.json --language all --out "$(SDK_OUT)"
 
 .PHONY: plan status
 plan:

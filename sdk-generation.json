@@ -1,0 +1,19 @@
+{
+  "schema_sha256": "sha256:c93ccf0725dd9a3be869b28ace563654fd9845952f3e2ac78b1b2ee4548abe03",
+  "pulumi_version": "3.278.0",
+  "tools": {
+    "pulumi": "sha256:dd10e9f2cff877566f384688e30be1ae3936a5b2192d80437d29e59a4e6887a0",
+    "pulumi-language-go": "sha256:4a015673e8426be86225193a6addd0f997b77ed1732104ce0f685e784a384ccc",
+    "pulumi-language-nodejs": "sha256:8d595f7af12ce4fd9a01c498a38ab198001c4a9ce9a5b0df8cd73a66e73c0b44",
+    "pulumi-language-python": "sha256:f04bd6d422ba21d58c409b7ab6cee773f70574e62ad33809768042847ff23b97",
+    "pulumi-language-dotnet": "sha256:da77f54903056678435e10d3027dca0a4182b63cecf857cfb502b76d5e6db485",
+    "pulumi-language-java": "sha256:4c8199e90f162cc1b398757075a2e6c173358d1b8b5363836fdad3a65f64d62f"
+  },
+  "method": "pulumi package gen-sdk schema.json --language all",
+  "scope": "Generated candidate sources, not package publication; compile evidence is separate",
+  "handwritten_build_metadata": [
+    "sdk/go/go.mod",
+    "sdk/go/go.sum",
+    "sdk/nodejs/package-lock.json"
+  ]
+}

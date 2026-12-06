@@ -1,0 +1,24 @@
+Experimental provider configuration
+
+Each provider instance requires an explicit organisationId and deploymentNamespace.
+Keep the namespace stable across retries, including after a failed deployment, and
+distinct for unrelated stacks. Keep customer state and its encryption keys under
+customer control. Import accepts the remote UUID in the configured organisation.
+
+Supply an existing scoped Abakuc access token through ABAKUC_ACCESS_TOKEN or an
+explicit secret Provider accessToken input. This is not an API-key issuance flow.
+Never put credentials in source, examples, outputs or diagnostic commands. Generated
+global config convenience getters intentionally omit accessToken because several
+upstream generators return config secrets as ordinary strings. Provider arguments
+and their state remain marked secret. Use Pulumi secret inputs explicitly as well.
+
+Preview can run without a credential if no remote refresh is requested. Refresh
+and import need current read authority. Mutations and create resolution need current
+write authority; membership, workload binding and tenant policy remain server checks.
+The current candidate accepts an already issued token; automatic broker exchange and
+renewal are not yet implemented. Expired/revoked tokens fail instead of changing keys.
+
+Production uses https://abakuc.com. apiOrigin with allowLoopback=true supports only
+literal 127.0.0.1 or ::1 HTTP origins for disposable synthetic qualification. It is
+not a generic custom-endpoint switch. Requests reject redirects and ambient proxies.
+Untrusted pull requests must never receive live deployment identity or private source.
