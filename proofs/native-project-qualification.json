@@ -91,5 +91,24 @@
     ],
     "native_platform_acceptance": "Linux only; cross-compilation is not macOS/Windows lifecycle acceptance"
   },
-  "candidate_provenance": "CONFIGURED_NOT_EXECUTED: isolated main-only manual job"
+  "candidate_provenance": {
+    "status": "IMPLEMENTATION_TESTED",
+    "scope": "Experimental signed build provenance; no production release or licence grant",
+    "run": 47624387532,
+    "source": "7c3793037b56687be0efb1ca12adace530785fd7",
+    "targets": 6,
+    "checks": [
+      "All target repeat builds and archive checksums passed",
+      "All six candidate attestations verified against exact source and signer workflow",
+      "Downloaded archive checksums independently verified",
+      "Downloaded Linux amd64 enclosed checksums and provenance independently verified",
+      "Wrong source digest rejected by verifier"
+    ],
+    "negative_dispatch": {
+      "run": 47624351806,
+      "expected_source": "0000000000000000000000000000000000000000",
+      "result": "All six builds rejected before checkout; attestation skipped"
+    },
+    "local_verification_sha256": "sha256:bd90dfdc807abcb641902cc805249d1cd46a0628fcec6a1ae9cdc5a8ec0a8131"
+  }
 }
