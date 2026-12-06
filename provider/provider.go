@@ -244,7 +244,7 @@ func (*Project) Delete(ctx context.Context, r infer.DeleteRequest[State]) (infer
 }
 
 func New() p.Provider {
-	provider := infer.Provider(infer.Options{Metadata: schema.Metadata{DisplayName: "Abakuc", Publisher: "Abakuc", Homepage: "https://abakuc.com", Description: "Experimental native Abakuc provider; not release qualified", Repository: "https://github.com/abakuc/pulumi", PluginDownloadURL: "github://api.github.com/abakuc/pulumi", LanguageMap: map[string]any{
+	provider := infer.Provider(infer.Options{Metadata: schema.Metadata{License: "MIT", DisplayName: "Abakuc", Publisher: "Abakuc", Homepage: "https://abakuc.com", Description: "Experimental native Abakuc provider; not release qualified", Repository: "https://github.com/abakuc/pulumi", PluginDownloadURL: "github://api.github.com/abakuc/pulumi", LanguageMap: map[string]any{
 		"go":     map[string]any{"importBasePath": "github.com/abakuc/pulumi/sdk/go/abakuc", "respectSchemaVersion": true},
 		"nodejs": map[string]any{"packageName": "@abakuc/pulumi", "respectSchemaVersion": true},
 		"python": map[string]any{"packageName": "pulumi_abakuc", "respectSchemaVersion": true},

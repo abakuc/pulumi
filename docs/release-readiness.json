@@ -18,15 +18,17 @@
     },
     {
       "id": "fault-qualification",
-      "status": "IN_PROGRESS",
+      "status": "IMPLEMENTATION_TESTED",
       "dependency": "Actual process termination, engine recovery and sealed-rig evidence",
-      "required_evidence": "Exact tested revisions, ARM64/x64 results, unique effects and retained failure attempts"
+      "required_evidence": "Exact tested revisions, ARM64/x64 results, unique effects and retained failure attempts",
+      "evidence": "Run 47638091211: listed ARM64/x64 cases and sealed acceptance passed",
+      "remaining": "Complete interruption/concurrency and financial-effect matrix beyond these recorded cases"
     },
     {
       "id": "licence",
-      "status": "REQUIRES_DECISION",
-      "proposal": "Apache-2.0",
-      "restriction": "No licence grant has been approved"
+      "status": "CONFIRMED",
+      "proposal": "MIT",
+      "restriction": "User explicitly selected MIT; no licence change to proprietary platform repositories"
     },
     {
       "id": "publisher-ownership",

@@ -52,6 +52,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm run build
+          npm pack --dry-run --ignore-scripts --json | jq -e '.[0].files | any(.path == "LICENSE")'
       - name: Build and import generated Python wheel
         if: matrix.language == 'python'
         run: |
@@ -61,6 +62,7 @@ jobs:
           "$runtime" -m pip wheel --no-build-isolation --no-deps --wheel-dir "$RUNNER_TEMP/python-evidence" ./sdk/python
           "$runtime" -m pip install pulumi==3.278.0 "$RUNNER_TEMP"/python-evidence/*.whl
           "$runtime" -m pip check
+          unzip -Z1 "$RUNNER_TEMP"/python-evidence/*.whl | grep -E 'dist-info/licenses/LICENSE$'
           "$runtime" -m pip freeze --all > "$RUNNER_TEMP/python-evidence/dependencies.txt"
           cd "$RUNNER_TEMP"
           "$runtime" -c 'from pulumi_abakuc import Provider; from pulumi_abakuc.core import Project; assert Provider and Project'
@@ -74,8 +76,12 @@ jobs:
       - name: Compile generated .NET SDK
         if: matrix.language == 'dotnet'
         working-directory: sdk/dotnet
-        run: dotnet build --configuration Release
+        run: |
+          dotnet pack --configuration Release --output "$RUNNER_TEMP/dotnet-sdk"
+          unzip -Z1 "$RUNNER_TEMP"/dotnet-sdk/*.nupkg | grep -x LICENSE
       - name: Compile generated Java SDK
         if: matrix.language == 'java'
         working-directory: sdk/java
-        run: gradle --init-script ../../packaging/java.init.gradle compileJava verifyAbakucCoordinates --no-daemon
+        run: |
+          gradle --init-script ../../packaging/java.init.gradle jar verifyAbakucCoordinates --no-daemon
+          jar tf build/libs/*.jar | grep -x META-INF/LICENSE

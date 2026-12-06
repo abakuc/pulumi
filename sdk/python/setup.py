@@ -28,6 +28,7 @@ setup(name='pulumi_abakuc',
       project_urls={
           'Repository': 'https://github.com/abakuc/pulumi'
       },
+      license='MIT',
       packages=find_packages(),
       package_data={
           'pulumi_abakuc': [

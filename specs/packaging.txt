@@ -32,3 +32,8 @@ generated SDK sources. Install the wheel into an isolated environment, check
 dependency consistency and import its Provider and Project types. Retain the wheel
 and resolved dependency inventory. This checks packaging/importability on the tested
 interpreter; it does not establish full lifecycle support on every Python version.
+
+PUL-LICENCE-001: the public provider and its generated SDK distributions use MIT,
+explicitly selected by the user. Schema and generated package metadata identify
+MIT. Candidate binary archives and SDK packages retain the licence notice. This
+does not relicense dependencies or proprietary platform repositories.

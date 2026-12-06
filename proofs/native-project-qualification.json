@@ -67,7 +67,7 @@
     "Model proof is not implementation refinement or a universal distributed-system proof",
     "The complete process-termination, interruption and financial-effect fault matrix is not established",
     "Automatic issuer exchange and renewal during an invocation are not implemented",
-    "No published API activation, licence approval, package ownership or production release approval is established"
+    "No published API activation, package ownership or production release approval is established"
   ],
   "review": "Self-reviewed automation under standing bootstrap authority; no independent human review claimed",
   "evidence_storage": "Full logs, failed attempts and artifacts retained outside source control; private implementation artifacts are not published here",
@@ -110,5 +110,52 @@
       "result": "All six builds rejected before checkout; attestation skipped"
     },
     "local_verification_sha256": "sha256:bd90dfdc807abcb641902cc805249d1cd46a0628fcec6a1ae9cdc5a8ec0a8131"
+  },
+  "extended_fault_qualification": {
+    "status": "ACCEPTANCE_VERIFIED",
+    "scope": "Listed disposable synthetic-identity CLI cases; not full fault matrix or live authority",
+    "run": 47638091211,
+    "source": "0a73197bf9805fa8dfa6e61e8ecbbc4f5cdc23d8",
+    "tested_checkout": "27e6a93c82b35944a476706f5e9568361b3e3e6a",
+    "identical_source_tree": "e0cb0548a4313294567418c54f8510df7480a72c",
+    "architectures": [
+      "linux-arm64",
+      "linux-amd64"
+    ],
+    "cases": [
+      "expired credentials",
+      "30-second HTTP read timeout",
+      "429 recovery",
+      "stale revision refusal",
+      "server deletion protection",
+      "disconnected committed response",
+      "confirmed SIGKILL after create commit",
+      "cancel terminated backend lock without remote mutation",
+      "recover one resource identity and complete refresh/preview/destroy"
+    ],
+    "logs": {
+      "arm64": "sha256:bc5dd7e9d47d318d091ffd9fe0f8a455541a69fdb263da379c1a1d94b1732393",
+      "amd64": "sha256:14ede96499560f2b822222738db52a1ac4513c2baf8840c1ec21c904e107c94b"
+    },
+    "sealed": {
+      "passed": true,
+      "cleanup": "confirmed",
+      "image": "sha256:a5224d7bfcd86c7cd1a7f989d95172274789241da2f049383ad59d87c4dfb306",
+      "source_sha256": "sha256:c0953ad4088316168a40204e2d62358799cf342ead6f3f852b7301f2528a0649",
+      "profile_sha256": "sha256:31bb68818c45cc9f92df1a598fbbee9d53837ec5906a9c8c7f325e342803a546",
+      "receipt_sha256": "sha256:d8301835063404aadfc03e76609b95d05b54bd587a0affaf91ad6019cb6fcab5",
+      "container_log_sha256": "sha256:3b115d988a0b3ef61df533dcbe011db72e9d831c8d9473ac0887f3475586cba7"
+    },
+    "retained_failed_runs": [
+      47624131618,
+      47624524446,
+      47625120925,
+      47637550595
+    ]
+  },
+  "licence": {
+    "spdx": "MIT",
+    "authority": "Explicit user instruction",
+    "scope": "Public provider repository and generated SDKs; dependencies keep their own terms"
   }
 }

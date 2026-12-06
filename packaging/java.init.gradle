@@ -7,6 +7,20 @@ allprojects { candidateProject ->
             publishing.publications.withType(MavenPublication).configureEach {
                 artifactId = 'pulumi'
                 pom.name = 'Abakuc Pulumi'
+                pom.licenses {
+                    license {
+                        name = 'MIT'
+                        url = 'https://opensource.org/license/mit'
+                    }
+                }
+                pom.withXml {
+                    asNode().licenses.license.findAll { it.name.text().trim().isEmpty() }.each {
+                        it.parent().remove(it)
+                    }
+                }
+            }
+            tasks.withType(org.gradle.api.tasks.bundling.Jar).configureEach {
+                from('LICENSE') { into('META-INF') }
             }
             tasks.register('verifyAbakucCoordinates') {
                 dependsOn tasks.withType(org.gradle.api.publish.maven.tasks.GenerateMavenPom)
@@ -15,6 +29,7 @@ allprojects { candidateProject ->
                         'publications/mainPublication/pom-default.xml').text
                     assert pom.contains('<groupId>com.abakuc</groupId>')
                     assert pom.contains('<artifactId>pulumi</artifactId>')
+                    assert pom.contains('<name>MIT</name>')
                 }
             }
         }

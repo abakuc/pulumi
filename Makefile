@@ -17,6 +17,7 @@ schema: build
 	$(PULUMI) package get-schema "$(PROVIDER_BIN)" > schema.json
 sdk: schema
 	$(PULUMI) package gen-sdk schema.json --language all --out "$(SDK_OUT)"
+	@for language in go nodejs python dotnet java; do cp LICENSE "$(SDK_OUT)/$$language/LICENSE"; done
 
 .PHONY: plan status
 plan:

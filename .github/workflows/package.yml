@@ -58,10 +58,11 @@ jobs:
           go build -trimpath -ldflags=-buildid= -o "$RUNNER_TEMP/repeat/$binary" ./cmd/pulumi-resource-abakuc
           cmp "$candidate/$binary" "$RUNNER_TEMP/repeat/$binary"
           cd "$GITHUB_WORKSPACE"
+          cp LICENSE "$candidate/LICENSE"
           "$RUNNER_TEMP/sbom-tool/cyclonedx-gomod" bin -json -std -noserial -notimestamp -version 0.0.0-dev -output "$candidate/sbom.cdx.json" "$candidate/$binary"
           (cd "$candidate" && go version -m "$binary" > build-info.txt)
           jq -n --arg source "$(git rev-parse HEAD)" --arg toolchain "$(go version)" --arg os "$GOOS" --arg arch "$GOARCH" '{source:$source,toolchain:$toolchain,os:$os,arch:$arch,repeat_build_equal:true,scope:"experimental candidate; not a signed or approved release"}' > "$candidate/source.json"
-          (cd "$candidate" && sha256sum "$binary" sbom.cdx.json build-info.txt source.json > checksums.txt)
+          (cd "$candidate" && sha256sum "$binary" sbom.cdx.json build-info.txt source.json LICENSE > checksums.txt)
           tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf "abakuc-candidate-$GOOS-$GOARCH.tar.gz" -C "$candidate" .
           sha256sum "abakuc-candidate-$GOOS-$GOARCH.tar.gz" > "abakuc-candidate-$GOOS-$GOARCH.tar.gz.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

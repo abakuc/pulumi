@@ -50,7 +50,7 @@
         "TestPreviewCheckAndImport",
         "TestCreateRecoveryAndRevision"
       ],
-      "cli": "preview/import snapshots and tombstone recreation after committed-response loss",
+      "cli": "preview/import snapshots and tombstone recreation after committed-response loss; run 47638091211 verifies actual SIGKILL after commit and nonduplicating recovery after cancellation of the terminated backend lock",
       "remaining": "full process-termination and interruption matrix; no universal idempotency claim"
     },
     {
@@ -77,7 +77,7 @@
       "tests": [
         "TestEnvironmentCredentialIsEphemeral"
       ],
-      "cli": "changed environment token, authority revocation and no environment credential in checkpoint",
+      "cli": "changed environment token, authority revocation and no environment credential in checkpoint; expired credential refusal in run 47638091211",
       "remaining": "live issuer exchange and renewal during long-running operations"
     }
   ]
