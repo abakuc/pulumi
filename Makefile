@@ -1,6 +1,6 @@
+# vinculum workflow runs in Go (abakuc/vinculum cmd/vinculum, make build); it needs
+# no Python interpreter.
 VINCULUM ?= ../vinculum/bin/vinculum
-VINCULUM_PYTHON ?= /usr/bin/python3.14
-export VINCULUM_PYTHON
 GO ?= go
 PULUMI ?= pulumi
 PROVIDER_BIN ?= /tmp/abakuc-provider-build/pulumi-resource-abakuc
