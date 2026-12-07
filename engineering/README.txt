@@ -13,7 +13,8 @@ Commands (from this repository):
   make plan DATABASE=/operator/evidence/vinculum.sqlite RUN_ID=fresh-id PROVIDERS=/operator/pinned-providers.json
   ../vinculum/bin/vinculum workflow run --database /operator/evidence/vinculum.sqlite --id fresh-id --approved-packet EXACT_PLAN_DIGEST
   make status DATABASE=/operator/evidence/vinculum.sqlite RUN_ID=fresh-id
-Set VINCULUM_PYTHON=/usr/bin/python3.14 for the local interpreter.
+Build ../vinculum/bin/vinculum with `make build` in abakuc/vinculum; its workflow
+command runs in Go and needs no Python interpreter.
 
 The executed attempt and packet are recorded in proofs/evidence-status.json.
 The readiness node intentionally cannot authorise implementation; a future contract
