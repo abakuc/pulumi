@@ -83,8 +83,8 @@ and resource envelopes are not established facts.
 
 Verification gaps
 CONFIRMED: host x86-64 has pinned-tool directories and a working Allium binary;
-qualified full gate is Linux ARM64 only. Default shell Python is too old; use
-/usr/bin/python3.14 with VINCULUM_PYTHON for the existing launcher.
+qualified full gate is Linux ARM64 only. The launcher's workflow command runs in Go
+(abakuc/vinculum cmd/vinculum) and needs no Python interpreter.
 BLOCKED: full BendTT gate, independently approved provider evaluator, Pulumi rig,
 API acceptance credentials and disposable resource contract are not established.
 MISSING: provider-specific implementation conformance and real lifecycle evidence.
