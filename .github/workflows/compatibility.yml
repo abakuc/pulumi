@@ -66,7 +66,7 @@ jobs:
           "$runtime" -m pip freeze --all > "$RUNNER_TEMP/python-evidence/dependencies.txt"
           cd "$RUNNER_TEMP"
           "$runtime" -c 'from pulumi_abakuc import Provider; from pulumi_abakuc.core import Project; assert Provider and Project'
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: matrix.language == 'python'
         with:
           name: python-sdk-wheel
