@@ -65,7 +65,7 @@ jobs:
           (cd "$candidate" && sha256sum "$binary" sbom.cdx.json build-info.txt source.json LICENSE > checksums.txt)
           tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -czf "abakuc-candidate-$GOOS-$GOARCH.tar.gz" -C "$candidate" .
           sha256sum "abakuc-candidate-$GOOS-$GOARCH.tar.gz" > "abakuc-candidate-$GOOS-$GOARCH.tar.gz.sha256"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: candidate-${{ matrix.os }}-${{ matrix.arch }}-${{ github.sha }}
           path: |
@@ -104,7 +104,7 @@ jobs:
           for artifact in candidates/*.tar.gz; do
             gh attestation verify "$artifact" --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/package.yml" --source-ref refs/heads/main --source-digest "$GITHUB_SHA" --signer-digest "$GITHUB_SHA" >> provenance-verification.txt
           done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: candidate-provenance-${{ github.sha }}
