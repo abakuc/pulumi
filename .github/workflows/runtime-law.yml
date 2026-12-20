@@ -1,0 +1,53 @@
+name: Runtime ownership law
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  # Add no new Python. Every tracked Python file (by extension or by a python
+  # shebang on its first line) must be in the inventory below, and the inventory
+  # must list only files that exist, so it can shrink but not grow without review.
+  # The inventory is the generated public SDK recorded in abakuc/docs config/component-register.json (pulumi-python-sdk).
+  no-new-python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Refuse Python outside the recorded inventory
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          cat > "$RUNNER_TEMP/inventory" <<'INVENTORY'
+          sdk/python/pulumi_abakuc/__init__.py
+          sdk/python/pulumi_abakuc/_utilities.py
+          sdk/python/pulumi_abakuc/config/__init__.py
+          sdk/python/pulumi_abakuc/config/__init__.pyi
+          sdk/python/pulumi_abakuc/config/vars.py
+          sdk/python/pulumi_abakuc/core/__init__.py
+          sdk/python/pulumi_abakuc/core/project.py
+          sdk/python/pulumi_abakuc/provider.py
+          sdk/python/setup.py
+          INVENTORY
+          git ls-files -z | while IFS= read -r -d '' f; do
+            case "$f" in *.py|*.pyc|*.pyi|*.pyw|*.pyz|*.ipynb) echo "$f"; continue ;; esac
+            [ -f "$f" ] && [ ! -L "$f" ] || continue
+            first=$(head -c 128 "$f" | tr -d '\0' | sed -n 1p)
+            case "$first" in '#!'*python*) echo "$f" ;; esac
+          done | sort -u > "$RUNNER_TEMP/found"
+          sed '/^$/d' "$RUNNER_TEMP/inventory" | sort -u > "$RUNNER_TEMP/allowed"
+          comm -23 "$RUNNER_TEMP/found" "$RUNNER_TEMP/allowed" > "$RUNNER_TEMP/new"
+          comm -13 "$RUNNER_TEMP/found" "$RUNNER_TEMP/allowed" > "$RUNNER_TEMP/stale"
+          if [ -s "$RUNNER_TEMP/new" ]; then
+            cat "$RUNNER_TEMP/new"
+            echo "::error::Python files outside the inventory (listed above). Add no new Python."
+          fi
+          if [ -s "$RUNNER_TEMP/stale" ]; then
+            cat "$RUNNER_TEMP/stale"
+            echo "::error::Inventory entries with no Python file (listed above). Remove them from the inventory."
+          fi
+          if [ -s "$RUNNER_TEMP/new" ] || [ -s "$RUNNER_TEMP/stale" ]; then exit 1; fi
+          echo "No Python outside the $(wc -l < "$RUNNER_TEMP/allowed")-file inventory."
