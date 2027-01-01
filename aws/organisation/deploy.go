@@ -84,6 +84,11 @@ func Deploy(ctx *pulumi.Context, s Settings) error {
 			return err
 		}
 	}
+	if s.Budget.Enabled {
+		if err := deployBudget(ctx, provider, s, organization); err != nil {
+			return err
+		}
+	}
 	if !s.IdentityCenter.Enabled {
 		return nil
 	}

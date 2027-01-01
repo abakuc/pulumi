@@ -70,3 +70,10 @@ config:
         - user: admin@example.com
           permissionSet: administrator
           accounts: [builder, logs]
+    # Emails about the monthly cost of all accounts together: when it passes the limit,
+    # and when AWS forecasts that it will. It stops nothing.
+    budget:
+      enabled: true
+      name: all-accounts
+      monthlyUsd: 100
+      emails: [billing@example.com]

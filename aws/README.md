@@ -6,6 +6,7 @@ A Go package for Pulumi that manages an AWS organisation from one settings file:
 - who can sign in to each account, through IAM Identity Center
 - a deploy role that accepts one GitHub workflow, with no stored AWS key
 - member accounts on the "AWS sign-ins" page, if you use it
+- an email when the monthly cost passes a limit, or is forecast to
 - an audit trail of every account, kept in a separate account
 
 It refuses unsafe settings before it contacts AWS, and removing an account from the

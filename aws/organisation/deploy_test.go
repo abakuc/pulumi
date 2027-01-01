@@ -40,6 +40,7 @@ func example(t *testing.T) Settings {
 		t.Fatal(err)
 	}
 	// Each test turns on the stage it covers.
+	s.Budget.Enabled = false
 	s.IdentityCenter = IdentityCenter{}
 	s.AuditTrail.Enabled = false
 	return s
@@ -258,15 +259,23 @@ func TestMissingGroupIsRefused(t *testing.T) {
 
 func TestInvalidSettings(t *testing.T) {
 	for name, change := range map[string]func(*Settings){
-		"any repository":         func(s *Settings) { s.GitHub.Subject = "repo:example@1/*:environment:production" },
-		"any environment":        func(s *Settings) { s.GitHub.Subject = "repo:example@1/infra@2:ref:refs/heads/main" },
-		"any branch":             func(s *Settings) { s.GitHub.Workflow = "example/infra/.github/workflows/aws.yml@refs/heads/x" },
-		"no role name":           func(s *Settings) { s.GitHub.RoleName = "" },
-		"bad bucket prefix":      func(s *Settings) { audited(s); s.AuditTrail.BucketPrefix = "Audit_Trail" },
-		"no workflow":            func(s *Settings) { s.GitHub.Workflow = "" },
-		"trail without service":  func(s *Settings) { s.AuditTrail.Enabled = true; s.ServiceAccess = []string{"sso.amazonaws.com"} },
-		"trail in root account":  func(s *Settings) { audited(s); s.AuditTrail.Account = Management },
-		"trail without region":   func(s *Settings) { audited(s); s.AuditTrail.Region = "" },
+		"any repository":        func(s *Settings) { s.GitHub.Subject = "repo:example@1/*:environment:production" },
+		"any environment":       func(s *Settings) { s.GitHub.Subject = "repo:example@1/infra@2:ref:refs/heads/main" },
+		"any branch":            func(s *Settings) { s.GitHub.Workflow = "example/infra/.github/workflows/aws.yml@refs/heads/x" },
+		"no role name":          func(s *Settings) { s.GitHub.RoleName = "" },
+		"bad bucket prefix":     func(s *Settings) { audited(s); s.AuditTrail.BucketPrefix = "Audit_Trail" },
+		"no workflow":           func(s *Settings) { s.GitHub.Workflow = "" },
+		"trail without service": func(s *Settings) { s.AuditTrail.Enabled = true; s.ServiceAccess = []string{"sso.amazonaws.com"} },
+		"trail in root account": func(s *Settings) { audited(s); s.AuditTrail.Account = Management },
+		"trail without region":  func(s *Settings) { audited(s); s.AuditTrail.Region = "" },
+		"budget without limit":  func(s *Settings) { s.Budget.Enabled = true; s.Budget.MonthlyUSD = 0 },
+		"budget without email":  func(s *Settings) { s.Budget.Enabled = true; s.Budget.Emails = nil },
+		"budget with bad email": func(s *Settings) { s.Budget.Enabled = true; s.Budget.Emails = []string{"Me <me@example.com>"} },
+		"budget email twice": func(s *Settings) {
+			s.Budget.Enabled = true
+			s.Budget.Emails = []string{"a@example.com", "a@example.com"}
+		},
+		"budget without name":    func(s *Settings) { s.Budget.Enabled = true; s.Budget.Name = "" },
 		"page without service":   func(s *Settings) { paged(s); s.ServiceAccess = []string{"sso.amazonaws.com"} },
 		"page without centre":    func(s *Settings) { paged(s); s.IdentityCenter = IdentityCenter{} },
 		"page for management":    func(s *Settings) { paged(s); s.SignInPage.Access[0].Accounts = []string{Management} },
@@ -495,5 +504,36 @@ func TestSignInPage(t *testing.T) {
 	other := &mocks{instances: 1, elsewhere: true}
 	if run(other, "example", s) == nil || len(other.ofType("aws:accountaccess/entitlement:Entitlement")) != 0 {
 		t.Error("used another account's application")
+	}
+}
+
+func TestBudget(t *testing.T) {
+	s := example(t)
+	s.Budget.Enabled = true
+	m := &mocks{instances: 1}
+	if err := run(m, "example", s); err != nil {
+		t.Fatal(err)
+	}
+	b, ok := m.ofType("aws:budgets/budget:Budget")["budget"]
+	in := b.Inputs
+	if !ok || in["accountId"].StringValue() != testAccount || in["limitAmount"].StringValue() != "100" || in["limitUnit"].StringValue() != "USD" ||
+		in["timeUnit"].StringValue() != "MONTHLY" || in["budgetType"].StringValue() != "COST" || in["costFilters"].HasValue() || !strings.Contains(b.Provider, "::management::") {
+		t.Fatal("wrong budget", in)
+	}
+	kinds := []string{}
+	for _, n := range in["notifications"].ArrayValue() {
+		o := n.ObjectValue()
+		kinds = append(kinds, o["notificationType"].StringValue())
+		if o["threshold"].NumberValue() != 100 || o["comparisonOperator"].StringValue() != "GREATER_THAN" || !strings.Contains(o["subscriberEmailAddresses"].String(), "billing@example.com") {
+			t.Error("wrong notification", o)
+		}
+	}
+	if !reflect.DeepEqual(kinds, []string{"ACTUAL", "FORECASTED"}) {
+		t.Error("wrong notifications", kinds)
+	}
+	s.Budget = Budget{}
+	m = &mocks{instances: 1}
+	if err := run(m, "example", s); err != nil || len(m.ofType("aws:budgets/budget:Budget")) != 0 {
+		t.Error("a budget that is off was made", err)
 	}
 }

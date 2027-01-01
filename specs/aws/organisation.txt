@@ -31,11 +31,18 @@ AWS-PAGE-001 (approved by the owner on 1 January 2027): a member account is adde
 the AWS sign-ins page only for a declared user or group, with the policies and session
 length of a declared permission set. Its role accepts only the account access application
 of this organisation's management account. Removing the setting removes the access.
-  Checked by: unit tests. Floci 2.7.0 is not used for this.
+  Checked by: unit tests; Floci for the roles. Floci 2.7.0 has no account access manager,
+  so the test uses a stand-in that keeps the links and checks nothing.
+AWS-BUDGET-001 (proposed on 1 January 2027, not yet approved): if a budget is set, the
+named people get an email when the month's cost of all accounts together passes the
+limit, and when AWS forecasts that it will. It only warns. It never stops or changes
+anything.
+  Checked by: unit tests; Floci for the stored settings. Floci sends no email.
 AWS-REPEAT-001: deploying unchanged settings changes nothing.
   Checked by: Floci.
 
 Limits
+- AWS updates cost figures a few times a day, so a budget email can come hours late.
 - The deploy role is an administrator of the management account. Anyone who can approve
   the GitHub environment can control the organisation.
 - An administrator of the storing account can still delete audit records.
