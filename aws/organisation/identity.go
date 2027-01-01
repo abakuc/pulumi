@@ -86,7 +86,7 @@ func principalID(ctx *pulumi.Context, provider *aws.Provider, store string, g gr
 			IdentityStoreId: store,
 			AlternateIdentifier: &identitystore.GetUserAlternateIdentifier{
 				UniqueAttribute: &identitystore.GetUserAlternateIdentifierUniqueAttribute{
-					AttributePath: "UserName", AttributeValue: g.principal,
+					AttributePath: "userName", AttributeValue: g.principal,
 				},
 			},
 		}, pulumi.Provider(provider))
@@ -102,7 +102,7 @@ func principalID(ctx *pulumi.Context, provider *aws.Provider, store string, g gr
 		IdentityStoreId: store,
 		AlternateIdentifier: &identitystore.GetGroupAlternateIdentifier{
 			UniqueAttribute: &identitystore.GetGroupAlternateIdentifierUniqueAttribute{
-				AttributePath: "DisplayName", AttributeValue: g.principal,
+				AttributePath: "displayName", AttributeValue: g.principal,
 			},
 		},
 	}, pulumi.Provider(provider))
