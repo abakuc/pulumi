@@ -61,3 +61,12 @@ config:
       name: example-organisation
       bucketPrefix: example-audit-trail
       sessionName: example-infra
+    # Also list accounts on the "AWS sign-ins" page, which doesn't show permission sets.
+    # Needs account-access.amazonaws.com in serviceAccess, and deploys only from GitHub.
+    signInPage:
+      enabled: false
+      sessionName: example-infra
+      access:
+        - user: admin@example.com
+          permissionSet: administrator
+          accounts: [builder, logs]

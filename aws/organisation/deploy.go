@@ -87,7 +87,13 @@ func Deploy(ctx *pulumi.Context, s Settings) error {
 	if !s.IdentityCenter.Enabled {
 		return nil
 	}
-	return deployIdentity(ctx, provider, s, ids)
+	if err := deployIdentity(ctx, provider, s, ids); err != nil {
+		return err
+	}
+	if !s.SignInPage.Enabled {
+		return nil
+	}
+	return deploySignInPage(ctx, provider, s, ids, organization)
 }
 
 // liveEmail finds an adopted account and checks it is the one the inventory names.

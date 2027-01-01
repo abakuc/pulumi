@@ -27,6 +27,11 @@ are refused.
 AWS-AUDIT-001: the trail covers every account and Region, validates its log files, and
 writes to a private, versioned bucket in a member account. Only that trail may write.
   Checked by: unit tests; Floci for the trail and bucket settings.
+AWS-PAGE-001 (proposed on 1 January 2027, not yet approved): a member account is added to
+the AWS sign-ins page only for a declared user or group, with the policies and session
+length of a declared permission set. Its role accepts only the account access application
+of this organisation's management account. Removing the setting removes the access.
+  Checked by: unit tests. Floci 2.7.0 is not used for this.
 AWS-REPEAT-001: deploying unchanged settings changes nothing.
   Checked by: Floci.
 
