@@ -253,6 +253,8 @@ func (a *accountAccess) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		reply(map[string]any{"applications": []any{map[string]any{"applicationArn": application, "createdAt": date, "updatedAt": date}}})
 	case r.Method == "GET" && r.URL.Path == "/applications/"+application:
 		reply(map[string]any{"identitySource": map[string]any{"identityCenter": map[string]any{"instanceArn": a.instance}}, "status": "ACTIVE", "createdAt": date, "updatedAt": date})
+	case r.Method == "GET" && strings.HasPrefix(r.URL.Path, "/tags/"):
+		reply(map[string]any{"tags": map[string]any{}})
 	case r.Method == "POST" && r.URL.Path == "/entitlements":
 		var in struct {
 			ApplicationArn string
