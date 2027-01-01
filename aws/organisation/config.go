@@ -33,6 +33,7 @@ type Settings struct {
 	GitHub         GitHub                   `json:"github"`
 	AuditTrail     AuditTrail               `json:"auditTrail"`
 	SignInPage     SignInPage               `json:"signInPage"`
+	Budget         Budget                   `json:"budget"`
 }
 
 // Account is created, or adopted when ID is set.
@@ -118,7 +119,10 @@ func (s Settings) Validate() error {
 	if err := s.validateAuditTrail(); err != nil {
 		return err
 	}
-	return s.validateSignInPage()
+	if err := s.validateSignInPage(); err != nil {
+		return err
+	}
+	return s.Budget.validate()
 }
 
 func (s Settings) validateAccounts() error {
