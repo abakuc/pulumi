@@ -33,7 +33,7 @@ length of a declared permission set. Its role accepts only the account access ap
 of this organisation's management account. Removing the setting removes the access.
   Checked by: unit tests; Floci for the roles. Floci 2.7.0 has no account access manager,
   so the test uses a stand-in that keeps the links and checks nothing.
-AWS-BUDGET-001 (proposed on 1 January 2027, not yet approved): if a budget is set, the
+AWS-BUDGET-001 (approved by the owner on 1 January 2027): if a budget is set, the
 named people get an email when the month's cost of all accounts together passes the
 limit, and when AWS forecasts that it will. It only warns. It never stops or changes
 anything.
