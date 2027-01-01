@@ -31,8 +31,12 @@ func TestFloci(t *testing.T) {
 	}
 	// Floci reads a 12-digit access key as the account that is calling.
 	profile := func(name, account string) string {
-		return "[profile " + name + "]\nregion = us-east-1\nendpoint_url = " + endpoint +
-			"\naws_access_key_id = " + account + "\naws_secret_access_key = floci\n"
+		// S3 needs the address, so that bucket names stay in the path. S3 Control puts the
+		// account before the host, which needs a name.
+		return "[profile " + name + "]\nregion = us-east-1\nservices = floci" +
+			"\nendpoint_url = " + strings.Replace(endpoint, "127.0.0.1", "localhost", 1) +
+			"\naws_access_key_id = " + account + "\naws_secret_access_key = floci\n" +
+			"[services floci]\ns3 =\n  endpoint_url = " + endpoint + "\n"
 	}
 	const manager = "111122223333"
 	config := write("aws-config", profile("example-management", manager))
