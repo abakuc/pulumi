@@ -53,6 +53,7 @@ type mocks struct {
 	missing   string
 	manager   string // overrides the organisation's management account
 	renamed   bool   // an adopted account has another name in AWS
+	elsewhere bool   // the sign-in application belongs to another account
 }
 
 func (m *mocks) NewResource(a pulumi.MockResourceArgs) (string, resource.PropertyMap, error) {
@@ -100,6 +101,13 @@ func (m *mocks) Call(a pulumi.MockCallArgs) (resource.PropertyMap, error) {
 			return nil, fmt.Errorf("ResourceNotFoundException")
 		}
 		return resource.NewPropertyMapFromMap(map[string]any{"displayName": name, "groupId": "group-" + name}), nil
+	}
+	if a.Token == "aws:accountaccess/getApplication:getApplication" {
+		owner := testAccount
+		if m.elsewhere {
+			owner = "999999999999"
+		}
+		return resource.NewPropertyMapFromMap(map[string]any{"arn": "arn:aws:account-access:us-east-1:" + owner + ":application/app"}), nil
 	}
 	return nil, fmt.Errorf("unexpected call %s", a.Token)
 }
@@ -259,6 +267,12 @@ func TestInvalidSettings(t *testing.T) {
 		"trail without service":  func(s *Settings) { s.AuditTrail.Enabled = true; s.ServiceAccess = []string{"sso.amazonaws.com"} },
 		"trail in root account":  func(s *Settings) { audited(s); s.AuditTrail.Account = Management },
 		"trail without region":   func(s *Settings) { audited(s); s.AuditTrail.Region = "" },
+		"page without service":   func(s *Settings) { paged(s); s.ServiceAccess = []string{"sso.amazonaws.com"} },
+		"page without centre":    func(s *Settings) { paged(s); s.IdentityCenter = IdentityCenter{} },
+		"page for management":    func(s *Settings) { paged(s); s.SignInPage.Access[0].Accounts = []string{Management} },
+		"page grants nothing":    func(s *Settings) { paged(s); s.SignInPage.Access = nil },
+		"page without session":   func(s *Settings) { paged(s); s.SignInPage.SessionName = "" },
+		"page for unknown":       func(s *Settings) { paged(s); s.SignInPage.Access[0].Accounts = []string{"x"} },
 		"no management account":  func(s *Settings) { s.ManagementAccountID = "" },
 		"no profile":             func(s *Settings) { s.Profile = "" },
 		"bad region":             func(s *Settings) { s.Region = "auto" },
@@ -414,5 +428,72 @@ func TestAuditTrail(t *testing.T) {
 	}
 	if !strings.Contains(trail.Provider, "::management::") || !trail.RegisterRPC.GetProtect() {
 		t.Fatal("trail must belong to the management account", trail.Provider)
+	}
+}
+
+func paged(s *Settings) {
+	s.SignInPage.Enabled = true
+	s.IdentityCenter.Enabled = true
+	s.ServiceAccess = append(s.ServiceAccess, accountAccessService)
+}
+
+func TestSignInPage(t *testing.T) {
+	s := example(t)
+	paged(&s)
+	s.SignInPage.Access = append(s.SignInPage.Access, Access{Group: "platform-admins", PermissionSet: "administrator", Accounts: []string{"builder"}})
+	entitlements := func(s Settings) (*mocks, map[string]pulumi.MockResourceArgs) {
+		m := &mocks{instances: 1}
+		if err := run(m, "example", s); err != nil {
+			t.Fatal(err)
+		}
+		return m, m.ofType("aws:accountaccess/entitlement:Entitlement")
+	}
+	if _, early := entitlements(s); len(early) != 2 {
+		t.Fatal("a group was used before it was synced", early)
+	}
+	s.IdentityCenter.GroupsSynced = true
+	m, got := entitlements(s)
+	if len(got) != 3 {
+		t.Fatal("wrong entitlements", got)
+	}
+	for name, want := range map[string][2]string{
+		"sign-in-admin@example.com-administrator-builder": {"user-admin@example.com", "arn:sign-in-administrator-builder"},
+		"sign-in-admin@example.com-administrator-logs":    {"user-admin@example.com", "arn:sign-in-administrator-logs"},
+		"sign-in-platform-admins-administrator-builder":   {"group-platform-admins", "arn:sign-in-administrator-builder"},
+	} {
+		if in := got[name].Inputs["entitlement"].String(); !strings.Contains(in, want[0]) || !strings.Contains(in, want[1]) || !strings.Contains(got[name].Provider, "::management::") {
+			t.Error("wrong entitlement", name, in)
+		}
+	}
+	roles := 0
+	for name, r := range m.ofType("aws:iam/role:Role") {
+		account, ok := strings.CutPrefix(name, "sign-in-administrator-")
+		if !ok {
+			continue
+		}
+		roles++
+		var trust struct{ Statement []map[string]any }
+		if err := json.Unmarshal([]byte(r.Inputs["assumeRolePolicy"].StringValue()), &trust); err != nil {
+			t.Fatal(err)
+		}
+		want := []map[string]any{{"Effect": "Allow", "Principal": map[string]any{"Service": "account-access.amazonaws.com"},
+			"Action": []any{"sts:AssumeRole", "sts:SetContext"},
+			"Condition": map[string]any{"StringEquals": map[string]any{
+				"aws:SourceAccount": testAccount, "aws:SourceArn": "arn:aws:account-access:us-east-1:" + testAccount + ":application/app"}}}}
+		if !reflect.DeepEqual(trust.Statement, want) || !strings.Contains(r.Provider, "::sign-in-"+account+"::") || r.Inputs["maxSessionDuration"].NumberValue() != 3600 {
+			t.Error("wrong role", name, trust, r.Provider)
+		}
+		provider := m.ofType("pulumi:providers:aws")["sign-in-"+account].Inputs
+		if !strings.Contains(provider["allowedAccountIds"].String(), "account-"+account+"-id") {
+			t.Error("role could be made in another account", provider)
+		}
+	}
+	if roles != 2 {
+		t.Error("expected one role for each account", roles)
+	}
+
+	other := &mocks{instances: 1, elsewhere: true}
+	if run(other, "example", s) == nil || len(other.ofType("aws:accountaccess/entitlement:Entitlement")) != 0 {
+		t.Error("used another account's application")
 	}
 }

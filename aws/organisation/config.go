@@ -32,6 +32,7 @@ type Settings struct {
 	Access         []Access                 `json:"access"`
 	GitHub         GitHub                   `json:"github"`
 	AuditTrail     AuditTrail               `json:"auditTrail"`
+	SignInPage     SignInPage               `json:"signInPage"`
 }
 
 // Account is created, or adopted when ID is set.
@@ -114,7 +115,10 @@ func (s Settings) Validate() error {
 	if err := s.GitHub.validate(); err != nil {
 		return err
 	}
-	return s.validateAuditTrail()
+	if err := s.validateAuditTrail(); err != nil {
+		return err
+	}
+	return s.validateSignInPage()
 }
 
 func (s Settings) validateAccounts() error {
@@ -186,10 +190,12 @@ func (g grant) name() string {
 	return "access-" + g.principal + "-" + g.permissionSet + "-" + g.account
 }
 
-func (s Settings) grants() ([]grant, error) {
+func (s Settings) grants() ([]grant, error) { return s.grantsFrom(s.Access) }
+
+func (s Settings) grantsFrom(access []Access) ([]grant, error) {
 	var out []grant
 	seen := map[string]bool{}
-	for _, a := range s.Access {
+	for _, a := range access {
 		principal, user := a.Group, a.User != ""
 		if user {
 			principal = a.User

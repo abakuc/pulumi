@@ -5,6 +5,7 @@ A Go package for Pulumi that manages an AWS organisation from one settings file:
 - member accounts, adopting the ones you already have
 - who can sign in to each account, through IAM Identity Center
 - a deploy role that accepts one GitHub workflow, with no stored AWS key
+- member accounts on the "AWS sign-ins" page, if you use it
 - an audit trail of every account, kept in a separate account
 
 It refuses unsafe settings before it contacts AWS, and removing an account from the
@@ -35,7 +36,8 @@ Before the first deployment:
    update or replacement.
 3. Deploy once from an administrator's machine with `auditTrail.enabled: false`. This
    creates the GitHub role.
-4. Turn on the audit trail and deploy from GitHub. The root user can't manage it.
+4. Turn on the audit trail, and `signInPage` if you want it, then deploy from GitHub.
+   The root user can't manage either.
 
 The deploy role is an administrator of your management account. Protect the GitHub
 `production` environment with required reviewers, and limit it to `main`.
