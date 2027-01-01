@@ -1,0 +1,63 @@
+# Every ID, name and address here is made up. Replace them with your own.
+config:
+  example-aws:settings:
+    managementAccountId: "111122223333"
+    profile: example-management
+    region: us-east-1 # where Identity Center runs
+    # Every AWS service allowed to work across the organisation. Read yours first:
+    # deploying switches off any service or policy type missing from these two lists.
+    serviceAccess: [cloudtrail.amazonaws.com, sso.amazonaws.com]
+    policyTypes: [RESOURCE_CONTROL_POLICY, SERVICE_CONTROL_POLICY]
+    # An account with an id already exists and is adopted; AWS supplies its email.
+    accounts:
+      identity:
+        name: Example Identity
+        id: "222233334444"
+      ledger:
+        name: LEDGER
+        id: "333344445555"
+      builder:
+        name: BUILDER
+        email: aws+builder@example.com
+      logs:
+        name: LOGS
+        email: aws+logs@example.com
+    identityCenter:
+      enabled: true # Identity Center is on and permission sets are available
+      groupsSynced: true # the groups below exist in Identity Center
+    permissionSets:
+      administrator:
+        name: Administrator
+        description: Full access, for account administrators
+        sessionDuration: PT1H
+        managedPolicies: ['arn:aws:iam::aws:policy/AdministratorAccess']
+      readonly:
+        name: ReadOnly
+        description: Read-only access
+        sessionDuration: PT8H
+        managedPolicies: ['arn:aws:iam::aws:policy/ReadOnlyAccess']
+    # "management" is the organisation's own account.
+    access:
+      - user: admin@example.com
+        permissionSet: administrator
+        accounts: [builder, logs]
+      - group: platform-admins
+        permissionSet: administrator
+        accounts: [management, identity, ledger, builder, logs]
+      - group: platform-readonly
+        permissionSet: readonly
+        accounts: [identity, ledger, builder, logs]
+    # The only GitHub job that may deploy. The numbers are GitHub's permanent owner and
+    # repository IDs; the repository must use immutable subjects.
+    github:
+      subject: repo:example@1001/infra@2002:environment:production
+      workflow: example/infra/.github/workflows/aws.yml@refs/heads/main
+      roleName: example-infra-deploy
+      roleDescription: Applies the AWS project from GitHub after approval
+    auditTrail:
+      enabled: true
+      account: logs
+      region: eu-west-2
+      name: example-organisation
+      bucketPrefix: example-audit-trail
+      sessionName: example-infra

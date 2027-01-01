@@ -1,0 +1,60 @@
+name: AWS organisation module
+on:
+  pull_request:
+    paths: [aws/**, specs/aws/**, .github/workflows/aws.yml]
+  push:
+    branches: [main]
+    paths: [aws/**, specs/aws/**, .github/workflows/aws.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GOWORK: 'off'
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: aws
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: aws/go.sum
+      - run: go test -race ./...
+      - run: go vet -tags floci ./...
+      - run: test -z "$(gofmt -l .)"
+  # Deploys the example to an AWS emulator. No AWS account or credentials are used.
+  floci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      floci:
+        image: floci/floci:2.7.0@sha256:a1e100040c3930a17ac3cf475a26688bd9c11b87ddfed37a3064259312338687
+        env:
+          FLOCI_DEFAULT_ACCOUNT_ID: '111122223333'
+        ports:
+          - 127.0.0.1:4566:4566
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: aws/go.sum
+      - uses: pulumi/actions@8582a9e8cc630786854029b4e09281acd6794b58
+        with:
+          pulumi-version: '3.270.0'
+      - run: pulumi plugin install resource aws 7.52.0
+      - name: Wait for Floci
+        run: curl -fsS --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:4566/_floci/health
+      - name: Deploy, repeat, and try to remove an account
+        working-directory: aws
+        env:
+          FLOCI_ENDPOINT: http://127.0.0.1:4566
+        run: go test -tags floci -run TestFloci -v -timeout 20m ./organisation

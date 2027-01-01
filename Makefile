@@ -19,6 +19,10 @@ sdk: schema
 	$(PULUMI) package gen-sdk schema.json --language all --out "$(SDK_OUT)"
 	@for language in go nodejs python dotnet java; do cp LICENSE "$(SDK_OUT)/$$language/LICENSE"; done
 
+.PHONY: test-aws
+test-aws:
+	cd aws && GOWORK=off $(GO) test -race ./... && GOWORK=off $(GO) vet -tags floci ./...
+
 .PHONY: plan status
 plan:
 	@test -n "$(DATABASE)" -a -n "$(RUN_ID)" -a -n "$(PROVIDERS)" || (echo "Set DATABASE outside source, fresh RUN_ID and installed pinned PROVIDERS"; exit 1)

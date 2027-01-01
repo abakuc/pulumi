@@ -1,0 +1,43 @@
+AWS organisation module: behavioural requirements. PROPOSED, not approved.
+Each ID is stable. "Checked by" says what the evidence is; nothing here is a claim
+about AWS itself. Code: aws/organisation. Limits are at the end.
+
+AWS-ADOPT-001: an organisation or account that already exists is imported, never
+created again. An adopted account's name must match AWS. The stack refuses to run
+against an organisation managed by another account.
+  Checked by: unit tests; Floci.
+AWS-SERVICES-001: every trusted service and policy type is listed. Settings without
+Identity Center or service control policies are refused, because deploying them would
+stop sign-in or remove every account's limits.
+  Checked by: unit tests.
+AWS-RETAIN-001: removing an account from the settings never closes it. Organisation,
+accounts, audit records and trail are protected and retained.
+  Checked by: model aws-account-retention; unit tests; Floci.
+AWS-CREDENTIAL-001: AWS credentials come only from the named profile, and only for the
+named management account. Keys in the environment are never used.
+  Checked by: unit tests.
+AWS-ACCESS-001: every grant names a declared permission set and account, and an existing
+user or group. A missing user or group fails; the module creates neither.
+  Checked by: unit tests; Floci for the accepted case.
+AWS-SIGNIN-001: the deploy role accepts a GitHub token only when the audience, the
+subject (repository with permanent IDs, and the production environment) and the workflow
+file on main all match. Settings with a wildcard, another environment or another branch
+are refused.
+  Checked by: model aws-deploy-signin; unit tests that evaluate the emitted policy.
+AWS-AUDIT-001: the trail covers every account and Region, validates its log files, and
+writes to a private, versioned bucket in a member account. Only that trail may write.
+  Checked by: unit tests; Floci for the trail and bucket settings.
+AWS-REPEAT-001: deploying unchanged settings changes nothing.
+  Checked by: Floci.
+
+Limits
+- The deploy role is an administrator of the management account. Anyone who can approve
+  the GitHub environment can control the organisation.
+- An administrator of the storing account can still delete audit records.
+- The root user can't assume the role that manages the audit bucket, so that part must
+  be deployed from a role.
+- Floci 2.7.0 stores the organisation setting of a trail without acting on it, and has no
+  condition key for GitHub's job_workflow_ref. So Floci is no evidence that member
+  accounts' records arrive, or for AWS-SIGNIN-001. Both need real AWS.
+- The models cover only the finite abstractions written in them, not the Go code, Pulumi
+  or AWS.

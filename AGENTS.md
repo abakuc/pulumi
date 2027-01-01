@@ -12,6 +12,7 @@ Read the README, `docs/discovery.txt`, the owning `specs/` files and `proofs/REA
 
 - `make test`: race-enabled Go tests and vet for `provider/` and `engineering/`.
 - `make build`, `make schema` and `make sdk`.
+- `make test-aws`: tests and vet for the separate `aws/` module. Its Floci test runs in CI.
 
 ## Rules
 

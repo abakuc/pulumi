@@ -1,0 +1,43 @@
+-- allium: 3
+-- AWS-RETAIN-001. A deployment may declare an account or stop declaring it.
+-- "kept" records that the resource is protected and retained when it is removed.
+enum Flag { no | yes }
+enum Cloud { absent | open }
+entity Account {
+    declared: Flag
+    cloud: Cloud
+    kept: Flag
+}
+given { account: Account }
+rule Declare {
+    when: Declare(retained)
+    requires: account.cloud = absent
+    requires: retained = yes
+    ensures: account.declared = yes
+    ensures: account.cloud = open
+    ensures: account.kept = retained
+}
+rule Withdraw {
+    when: Withdraw(retained)
+    requires: account.cloud = open
+    requires: retained = yes
+    ensures: account.declared = no
+    ensures: account.cloud = open
+    ensures: account.kept = retained
+}
+invariant OpenAccountsAreKept {
+    account.cloud = absent or account.kept = yes
+}
+invariant DeclaredIsOpen {
+    account.declared = no or account.cloud = open
+}
+surface AccountSurface {
+    facing view: Account
+    exposes:
+        view.declared
+        view.cloud
+        view.kept
+    provides:
+        Declare(retained: Flag)
+        Withdraw(retained: Flag)
+}
