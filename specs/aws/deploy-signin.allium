@@ -1,0 +1,40 @@
+-- allium: 3
+-- AWS-SIGNIN-001. Each flag says whether one token claim equals the configured value.
+enum Flag { no | yes }
+enum Stage { idle | admitted }
+entity SignIn {
+    stage: Stage
+    audience: Flag
+    subject: Flag
+    workflow: Flag
+}
+given { signin: SignIn }
+rule Admit {
+    when: Admit(audience, subject, workflow)
+    requires: audience = yes
+    requires: subject = yes
+    requires: workflow = yes
+    ensures: signin.stage = admitted
+    ensures: signin.audience = audience
+    ensures: signin.subject = subject
+    ensures: signin.workflow = workflow
+}
+invariant AdmittedAudience {
+    signin.stage != admitted or signin.audience = yes
+}
+invariant AdmittedSubject {
+    signin.stage != admitted or signin.subject = yes
+}
+invariant AdmittedWorkflow {
+    signin.stage != admitted or signin.workflow = yes
+}
+surface SignInSurface {
+    facing view: SignIn
+    exposes:
+        view.stage
+        view.audience
+        view.subject
+        view.workflow
+    provides:
+        Admit(audience: Flag, subject: Flag, workflow: Flag)
+}

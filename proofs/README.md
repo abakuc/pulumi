@@ -57,3 +57,7 @@ derivation and retained tombstone truth remain platform and implementation dutie
 No existing model or control was removed to admit this model. The evidence record
 binds the exact tested source revision; this documentation update changes no model
 input, initial valuation, control or implementation.
+
+AWS organisation module: `aws-organisation.candidate.json` lists two finite models,
+deploy sign-in and account retention. An independent enumeration passes locally. They are
+not registered with the proof gate, so they are not MODEL_CHECKED or FORMALLY_PROVEN.

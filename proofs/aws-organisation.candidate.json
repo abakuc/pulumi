@@ -1,0 +1,72 @@
+[
+  {
+    "name": "aws-deploy-signin",
+    "repo": "pulumi",
+    "source": "specs/aws/deploy-signin.allium",
+    "initial": "specs/aws/deploy-signin.initial.json",
+    "source_sha256": "sha256:d4d58bbd022f7924e3d07c1cdcee42f0564da469a9a5e43a7a130fc89e21d28c",
+    "initial_sha256": "sha256:731fe086ea60c847ef91664d7b6b89d1a5aac9ce5ace5ffda5e3b61f0d47a5f0",
+    "required_yes": {
+      "Admit": [
+        "audience",
+        "subject",
+        "workflow"
+      ]
+    },
+    "stutter": [],
+    "mutations": [
+      {
+        "rule": "Admit",
+        "remove": "    requires: audience = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Admit",
+        "remove": "    requires: subject = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Admit",
+        "remove": "    requires: workflow = yes\n",
+        "bend_rejects": true
+      }
+    ]
+  },
+  {
+    "name": "aws-account-retention",
+    "repo": "pulumi",
+    "source": "specs/aws/account-retention.allium",
+    "initial": "specs/aws/account-retention.initial.json",
+    "source_sha256": "sha256:d9f8ac9c8d95e2ea0578defe76791afe7a92d1da17387a32c415f43929e29467",
+    "initial_sha256": "sha256:0aeddbe24564cd1864dbaa8dccb23c9a7d28d744e10ad48c08d23a659af1a566",
+    "required_yes": {
+      "Declare": [
+        "retained"
+      ],
+      "Withdraw": [
+        "retained"
+      ]
+    },
+    "required_state": {
+      "Declare": {
+        "cloud": "absent"
+      },
+      "Withdraw": {
+        "cloud": "open"
+      }
+    },
+    "stutter": [],
+    "mutations": [
+      {
+        "rule": "Declare",
+        "remove": "    requires: retained = yes\n",
+        "bend_rejects": true
+      },
+      {
+        "rule": "Withdraw",
+        "remove": "    requires: retained = yes\n",
+        "bend_rejects": true
+      }
+    ]
+  }
+]

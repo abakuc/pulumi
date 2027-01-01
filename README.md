@@ -22,5 +22,11 @@ This repository contains provider-specific material only. Abakuc retains control
 plane authority; customer stacks and state remain customer-owned. Infrastructure
 recovery must use the independent foundation stacks, not this provider.
 
+## AWS organisation module
+
+[`aws/`](aws/README.md) is a separate Go module, independent of the provider above. It
+manages an AWS organisation: accounts, sign-in access, a deploy role for one GitHub
+workflow, and an audit trail. It is unreleased.
+
 Status: experimental provider candidate, not release-ready. Licensed under MIT;
 see LICENSE. Licence approval does not imply production qualification.
