@@ -1,4 +1,4 @@
-AWS organisation module: behavioural requirements. PROPOSED, not approved.
+AWS organisation module: behavioural requirements. Approved by the owner on 1 January 2027.
 Each ID is stable. "Checked by" says what the evidence is; nothing here is a claim
 about AWS itself. Code: aws/organisation. Limits are at the end.
 
