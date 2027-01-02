@@ -1,5 +1,5 @@
-On-demand GitHub runners: design and behavioural requirements. Proposed on 2 January 2027.
-Nothing here is built. It needs the owner's approval first. Each ID is stable.
+On-demand GitHub runners: design and behavioural requirements. Approved by the
+owner on 2 January 2027. Nothing here is built yet. Each ID is stable.
 
 Purpose
 GitHub Enterprise Cloud includes a fixed monthly amount of Actions usage for private
@@ -116,5 +116,5 @@ Limits
   GitHub-hosted runner stays there.
 
 What approval means
-It approves the design and a first trial of step 1 within a spending limit that the owner
-names. It doesn't approve the live trial or moving any job.
+It approves the design and a first trial of step 1, within the spending limit that the
+owner named. It doesn't approve the live trial or moving any job.
