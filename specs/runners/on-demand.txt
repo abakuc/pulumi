@@ -1,0 +1,120 @@
+On-demand GitHub runners: design and behavioural requirements. Proposed on 2 January 2027.
+Nothing here is built. It needs the owner's approval first. Each ID is stable.
+
+Purpose
+GitHub Enterprise Cloud includes a fixed monthly amount of Actions usage for private
+repositories. This module moves chosen jobs to OVH machines when most of that amount is
+used. The machines exist only while there is work. On the 1st of the month the jobs go
+back to GitHub.
+
+It covers a small part of what CloudSnorkel/cdk-github-runners does, and shares no code
+with it: one cloud, one operating system and no setup pages, image service or warm
+machines. The parts are:
+
+  Pulumi component (Go)     runner group, organisation webhook, Worker, settings, secrets
+  Worker (TypeScript)       watches usage, and creates and deletes machines
+  Agent on a machine (Go)   runs each job in a clean environment
+
+Nothing runs all the time. GitHub's own Go client for runner scale sets would need a
+program that is always listening, so this design uses webhooks.
+
+How it works
+1. A job that may move is written as: runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
+   With no variable, it runs on GitHub. Every other job always runs on GitHub.
+2. Each hour the Worker reads the month's usage. Past the switch point it sets the
+   variable, and new jobs ask for the OVH label.
+3. GitHub tells the Worker that a job is waiting. The Worker creates a machine if the
+   existing ones are full and both limits allow it.
+4. The agent asks the Worker for a registration that works for one job, starts a clean
+   environment, runs the job and destroys the environment.
+5. OVH charges for each hour that is started. An idle machine is therefore kept until
+   shortly before its next hour starts, and then deleted. A stopped machine is still
+   charged, so machines are never just stopped.
+
+Requirements
+RUNNER-SWITCH-001: jobs move at the switch point, a share of the included amount, and go
+back at the start of the month. Only private repositories count towards it, because
+public ones are free. If usage can't be read, nothing changes and the owner is told.
+  Checked by: unit tests with recorded usage reports.
+RUNNER-SCOPE-001: only listed private repositories can use the runners. A public
+repository is refused when the settings are read and again when a job arrives. Jobs that
+deploy, sign evidence, use a protected environment or need ARM stay on GitHub.
+  Checked by: unit tests; a check of the workflow files; readback of the runner group.
+RUNNER-WEBHOOK-001: a message counts only with GitHub's valid signature. It is a hint,
+not an instruction: the Worker reads the job from GitHub before acting. A repeated
+message has no second effect. Every five minutes the Worker also looks for waiting jobs
+whose message was lost.
+  Checked by: unit tests; the rig, with lost, repeated, late and forged messages.
+RUNNER-CLEAN-001: no job can see another job's files, processes, network or secrets, or
+change what a later job gets. Every job starts from the same image and its environment
+is destroyed afterwards, whatever happened.
+  Checked by: the rig and the live trial, with a job that tries to leave something behind.
+RUNNER-SECRET-001: the OVH and GitHub App keys exist only in the Worker. A machine gets a
+credential for itself alone, which ends with the machine. It can only ask for a one-job
+registration and report its state. Neither credential nor registration appears in logs.
+  Checked by: unit tests; the rig.
+RUNNER-COST-001: before a machine is created, its full first hour is reserved from the
+month's spending limit. So is each further hour, before it starts. No reservation means
+no machine, and the machine is deleted before an hour it has no reservation for. The
+number of machines has its own limit.
+  Checked by: model runner-machine; unit tests; the rig.
+RUNNER-DELETE-001: every machine has a latest time of deletion, set when it is created.
+Every five minutes the Worker compares its own list with OVH's. It deletes machines that
+are idle, too old or not on its list. Deletion counts only when OVH no longer lists the
+machine.
+  Checked by: model runner-machine; the rig; readback in the live trial.
+RUNNER-UNKNOWN-001: if OVH doesn't confirm a creation or deletion, the result is unknown.
+An unknown machine counts as running, for cost and for the number. No other machine is
+created until it is resolved, and the owner is told after 15 minutes.
+  Checked by: model runner-machine; the rig, with an error at each call to OVH.
+RUNNER-FALLBACK-001: if the spending limit is reached, or no machine can be created for
+15 minutes, new jobs go back to GitHub and the owner is told. Jobs that already wait for
+OVH can't be moved. They are listed for the owner, who can start them again.
+  Checked by: unit tests; the rig.
+RUNNER-IMAGE-001: machines start from a prepared image. Every download in it is pinned by
+digest. It is rebuilt when a pin changes, and a job that fails only on the new image
+stops its use. An out-of-date runner program is replaced before GitHub refuses it.
+  Checked by: the build; the chosen jobs, run on both the image and GitHub.
+RUNNER-SAME-001: a job gives the same result on OVH and on GitHub. A job joins the list
+only after it has passed on both, and has failed on both with a planted fault.
+  Checked by: the live trial.
+RUNNER-REPEAT-001: deploying unchanged settings changes nothing. Removing the module
+first sends jobs back to GitHub and deletes every machine.
+  Checked by: unit tests; the rig.
+
+Settings
+Switch point, spending limit, number of machines, machine size, region, repositories and
+owner's address. They belong to the installation and are not in this repository. There
+are no defaults for the spending limit or the number of machines.
+
+Tests
+- Model runner-machine: every order of create, confirm, run, idle, delete and unknown,
+  for the cost, deletion and unknown requirements.
+- The rig runs the real Worker in workerd against stand-ins for GitHub and OVH. It fails
+  each call in turn and restarts the Worker at each step. Afterwards, no machine is left
+  and the recorded cost is at least what the OVH stand-in charged.
+- The live trial uses one machine and its own small spending limit, and needs its own
+  approval.
+
+Order of work
+1. Find out whether OVH machines can run a virtual machine for each job. The jobs use
+   Docker, administrator rights and network isolation, so a container is not enough. If
+   they can't, stop and choose again: one machine for each job would meet
+   RUNNER-CLEAN-001, but short jobs would then cost more than they do on GitHub.
+2. Model, Worker, agent and rig.
+3. Image, and the comparison of jobs on both.
+4. Live trial, then the switch. Each needs its own approval.
+
+Limits
+- GitHub's usage figures arrive late, so the switch point must leave room.
+- GitHub fails a job that has waited for 24 hours.
+- A job's own secrets are on the OVH machine while it runs, as they are on GitHub's.
+- The machines can reach the internet, as GitHub's can.
+- The spending limit counts machines at OVH's listed price. It is not an OVH billing
+  limit, and leaves out storage of the image, traffic charges and VAT.
+- The machines don't qualify as independent evidence. Anything that requires a
+  GitHub-hosted runner stays there.
+
+What approval means
+It approves the design and a first trial of step 1 within a spending limit that the owner
+names. It doesn't approve the live trial or moving any job.
